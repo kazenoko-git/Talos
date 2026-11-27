@@ -36,6 +36,8 @@ def main():
                               signs[mapping >> 4], drive))
     scores = []
     for fixture, result in zip(episodes, report["episodes"], strict=True):
+        assert fixture["task"] == result["task"]
+        assert fixture["label"] == result["label"]
         captured_history = result.get("spike_history")
         if "spike_history_hex" in result:
             captured_history = [[(int(value, 16) >> i) & 1 for i in range(64)]
@@ -84,10 +86,17 @@ def main():
         scores.append(dict(task=task, label=fixture["label"], rtl_prediction=int(prediction),
                            software_prediction=int(expected), correct=int(prediction) == fixture["label"]))
     report["benchmark_scores"] = scores
+    report["accuracy"] = {}
+    for task in dict.fromkeys(row["task"] for row in scores):
+        subset = [row for row in scores if row["task"] == task]
+        report["accuracy"][task] = dict(
+            episodes=len(subset), rtl_correct=sum(row["correct"] for row in subset),
+            software_correct=sum(row["software_prediction"] == row["label"] for row in subset),
+            matching_predictions=sum(row["rtl_prediction"] == row["software_prediction"] for row in subset))
     report["readout_note"] = (
         "Counts at step 72 are reconstructed from the captured step-73 totals by removing the "
-        "checked final spike. Ridge readouts use membrane values verified equal at step 72. "
-        "Coincidence uses the checked per-step spike history.")
+        "checked final spike. New reports capture the actual membrane values at step 72. "
+        "Coincidence uses the captured RTL spike history when available.")
     path.write_text(json.dumps(report, indent=2) + "\n")
     for task in dict.fromkeys(row["task"] for row in scores):
         rows = [r for r in scores if r["task"] == task]
