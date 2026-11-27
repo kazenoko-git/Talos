@@ -1,4 +1,5 @@
 """Replay a frozen episode batch in four independent quad-SPI RTL instances."""
+import argparse
 import concurrent.futures
 import hashlib
 import json
@@ -32,12 +33,15 @@ def run_shard(index, fixture):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--shards", type=int, choices=range(1, 13), default=4)
+    args = parser.parse_args()
     fixture_path = FOLDER / "episodes.json"
     fixture = json.loads(fixture_path.read_text())
-    size = (len(fixture["episodes"]) + 3) // 4
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+    size = (len(fixture["episodes"]) + args.shards - 1) // args.shards
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.shards) as executor:
         futures = []
-        for index in range(4):
+        for index in range(args.shards):
             shard = dict(fixture, episodes=fixture["episodes"][index * size:(index + 1) * size])
             futures.append(executor.submit(run_shard, index, shard))
         reports = [future.result() for future in futures]
@@ -48,7 +52,7 @@ def main():
     result = dict(image_sha256=reports[0]["image_sha256"],
                   fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),
                   clock_hz=reports[0]["clock_hz"], simulator="Verilator",
-                  shards=4, episodes=episodes, steps=sum(r["steps"] for r in reports),
+                  shards=args.shards, episodes=episodes, steps=sum(r["steps"] for r in reports),
                   exact_spikes=True, exact_membranes=True)
     (FOLDER / "results.json").write_text(json.dumps(result, indent=2) + "\n")
     print("Verified", len(episodes), "episodes and", result["steps"], "steps", flush=True)
