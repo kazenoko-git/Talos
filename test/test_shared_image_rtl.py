@@ -9,6 +9,7 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles, Timer
 from cocotb_tools.runner import get_runner
+from cocotb.utils import get_sim_time
 
 from test_spiking_system import Host
 from software.reference.spiking_oracle import Network, Neuron
@@ -32,6 +33,8 @@ def decode_image(image):
 async def shared_image(d):
     image = (FIXTURES / "shared64x8.bin").read_bytes()
     fixture_path = Path(os.environ.get("SHARED_EPISODES", FIXTURES / "shared64x8_episodes.json"))
+    if not fixture_path.is_absolute():
+        fixture_path = ROOT / fixture_path
     fixture = json.loads(fixture_path.read_text())
     assert hashlib.sha256(image).hexdigest() == fixture["image_sha256"]
     d.clk.value = 0
@@ -52,6 +55,7 @@ async def shared_image(d):
         assert await host.mem_read(address) == value
     assert int(d.u_memory.quad.value) == 1
     report = []
+    step_times_ns = []
     for episode in fixture["episodes"]:
         await host.write(0, 8)
         await host.write(0, 2)
@@ -62,6 +66,7 @@ async def shared_image(d):
         membrane_at_query = None
         frames = episode["frames"] + [0]  # Final XOR output is sampled at step 73.
         for step, frame in enumerate(frames):
+            begin_ns = get_sim_time(unit="ns")
             membrane, spikes = net.step(frame)
             await host.write(1, frame & 255)
             await host.write(2, frame >> 8)
@@ -84,6 +89,7 @@ async def shared_image(d):
             if step == 71:
                 membrane_at_query = list(struct.unpack("<64h", raw))
             await host.write(0, 8)
+            step_times_ns.append(float(get_sim_time(unit="ns") - begin_ns))
         report.append(dict(task=episode["task"], label=episode["label"],
                            xor_output=history[-1][63], spike_counts=counts,
                            membrane_at_query=membrane_at_query,
@@ -91,12 +97,18 @@ async def shared_image(d):
                                               for frame in history]))
         d._log.info("Verified %s label %s", episode["task"], episode["label"])
     path = Path(os.environ.get("SHARED_REPORT", ROOT / "reports/shared-image-rtl/results.json"))
+    if not path.is_absolute():
+        path = ROOT / path
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(dict(image_sha256=fixture["image_sha256"],
                                     clock_hz=40000000, fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),
                                     episodes=report,
                                     steps=len(report) * 73, exact_spikes=True,
-                                    exact_membranes=True), indent=2) + "\n")
+                                    exact_membranes=True,
+                                    protocol_step_ns=dict(minimum=min(step_times_ns),
+                                                          maximum=max(step_times_ns),
+                                                          mean=sum(step_times_ns) / len(step_times_ns)),
+                                    timing_scope="Simulated host SPI at 2.5 MHz, core at 40 MHz; includes input/start, fixed compute wait, status/spike reads and acknowledge. Excludes physical MCU/software delays and diagnostic membrane SPI reads."), indent=2) + "\n")
 
 
 def test_shared_runner():
