@@ -1,0 +1,45 @@
+{
+  "episodes": [
+    {
+      "test_window": 79,
+      "label": 0,
+      "rtl_prediction": 0,
+      "software_prediction": 0
+    },
+    {
+      "test_window": 133,
+      "label": 1,
+      "rtl_prediction": 1,
+      "software_prediction": 1
+    },
+    {
+      "test_window": 109,
+      "label": 2,
+      "rtl_prediction": 1,
+      "software_prediction": 1
+    },
+    {
+      "test_window": 31,
+      "label": 3,
+      "rtl_prediction": 3,
+      "software_prediction": 3
+    },
+    {
+      "test_window": 0,
+      "label": 4,
+      "rtl_prediction": 1,
+      "software_prediction": 1
+    },
+    {
+      "test_window": 55,
+      "label": 5,
+      "rtl_prediction": 5,
+      "software_prediction": 5
+    }
+  ],
+  "exact_sensor_spike_counts": true,
+  "matching_predictions": 6,
+  "exact_spikes": true,
+  "exact_membranes": true,
+  "scope": "Six representative sensor windows; not the full held-out dataset."
+}
