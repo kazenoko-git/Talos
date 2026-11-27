@@ -1,0 +1,4 @@
+`verilator_config
+public_flat_rw -module "tb_spiking_system" -var "*"
+public_flat_rw -module "spi_sram_model" -var "mem"
+public_flat_rw -module "spi_sram_model" -var "quad"
