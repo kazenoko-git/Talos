@@ -10,7 +10,7 @@ module tt_um_kazenoko_talos2 #(parameter RAM_QUAD=1)(
  wire miso,irq,busy,sck,cs,mosi;
  wire core_reset_n=rst_n && ena;
  wire [3:0] qout,qoe;
- talos_spiking_core #(.NEURONS(64),.FANIN(8),.CACHE_NEURONS(0),.RAM_QUAD(RAM_QUAD)) u_core(.clk(clk),.rst_n(core_reset_n),.host_sck(ui_in[0]),.host_mosi(ui_in[1]),
+ talos_spiking_core #(.RAM_QUAD(RAM_QUAD),.NEURONS(64),.FANIN(8),.CACHE_NEURONS(0)) u_core(.clk(clk),.rst_n(core_reset_n),.host_sck(ui_in[0]),.host_mosi(ui_in[1]),
    .host_cs_n(ui_in[2]),.host_miso(miso),.irq(irq),.busy(busy),
    .ram_sck(sck),.ram_cs_n(cs),.ram_mosi(mosi),.ram_miso(uio_in[2]),
    .ram_qin({uio_in[5:4],uio_in[2:1]}),.ram_qout(qout),.ram_qoe(qoe));
