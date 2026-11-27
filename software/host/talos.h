@@ -3,6 +3,9 @@
 #define TALOS_H
 #include <stddef.h>
 #include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
 /* Callback holds CS low for the complete buffer, transfers mode-0 MSB-first,
  * then raises CS. Return 0 on success. Respect the documented SCK pulse limits. */
 typedef int (*talos_spi_transfer)(void *,const uint8_t *,uint8_t *,size_t);
@@ -23,4 +26,7 @@ int talos_start(talos_device *d,uint16_t events);
 int talos_result(talos_device *d,uint64_t *spikes,uint16_t *sequence);
 int talos_write_memory(talos_device *d,uint32_t address,const uint8_t *data,size_t length);
 int talos_read_memory(talos_device *d,uint32_t address,uint8_t *data,size_t length);
+#ifdef __cplusplus
+}
+#endif
 #endif
