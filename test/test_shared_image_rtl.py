@@ -102,13 +102,17 @@ async def shared_image(d):
 def test_shared_runner():
     simulator = os.environ.get("SIM", "icarus")
     runner = get_runner(simulator)
-    build = ROOT / "build" / ("shared_image_rtl_" + simulator + os.environ.get("SHARED_SHARD", ""))
+    wrapper = os.environ.get("SHARED_WRAPPER", "0") == "1"
+    top = "tb_submission_system" if wrapper else "tb_spiking_system"
+    build = ROOT / "build" / (top + "_" + simulator + os.environ.get("SHARED_SHARD", ""))
     sources = [ROOT / "src" / name for name in
                ("lif_update.v", "spiking_engine.v", "spi_ram.v", "host_spi.v", "talos_spiking_core.v")]
-    sources += [ROOT / "test/spi_sram_model.v", ROOT / "test/tb_spiking_system.v"]
-    runner.build(sources=sources, hdl_toplevel="tb_spiking_system",
-                 parameters=dict(NEURONS=64, FANIN=8, CACHE_NEURONS=0, RAM_QUAD=1),
+    sources += [ROOT / "test/spi_sram_model.v", ROOT / ("test/" + top + ".v")]
+    if wrapper:
+        sources.append(ROOT / "src/project.v")
+    runner.build(sources=sources, hdl_toplevel=top,
+                 parameters={} if wrapper else dict(NEURONS=64, FANIN=8, CACHE_NEURONS=0, RAM_QUAD=1),
                  build_args=["-Wno-fatal"] if simulator == "verilator" else [],
                  build_dir=build, always=True, timescale=("1ns", "1ps"))
-    runner.test(hdl_toplevel="tb_spiking_system", test_module="test_shared_image_rtl",
+    runner.test(hdl_toplevel=top, test_module="test_shared_image_rtl",
                 test_dir=ROOT / "test", build_dir=build, results_xml=str(build / "results.xml"))
