@@ -1,6 +1,7 @@
 """Verify the frozen shared 64×8 image through host SPI and quad SRAM pins."""
 import hashlib
 import json
+import os
 import struct
 from pathlib import Path
 
@@ -30,14 +31,15 @@ def decode_image(image):
 @cocotb.test()
 async def shared_image(d):
     image = (FIXTURES / "shared64x8.bin").read_bytes()
-    fixture = json.loads((FIXTURES / "shared64x8_episodes.json").read_text())
+    fixture_path = Path(os.environ.get("SHARED_EPISODES", FIXTURES / "shared64x8_episodes.json"))
+    fixture = json.loads(fixture_path.read_text())
     assert hashlib.sha256(image).hexdigest() == fixture["image_sha256"]
     d.clk.value = 0
     d.rst_n.value = 0
     d.host_sck.value = 0
     d.host_cs_n.value = 1
     d.host_mosi.value = 0
-    cocotb.start_soon(Clock(d.clk, 25, unit="ns").start())
+    cocotb.start_soon(Clock(d.clk, 25, unit="ns", impl="gpi").start())
     await ClockCycles(d.clk, 5)
     d.rst_n.value = 1
     await ClockCycles(d.clk, 400)
@@ -56,6 +58,8 @@ async def shared_image(d):
         assert (await host.wait_idle()) & 4
         net = Network(decode_image(image))
         counts = [0] * 64
+        history = []
+        membrane_at_query = None
         frames = episode["frames"] + [0]  # Final XOR output is sampled at step 73.
         for step, frame in enumerate(frames):
             membrane, spikes = net.step(frame)
@@ -72,26 +76,37 @@ async def shared_image(d):
             # Inspect the behavioral SRAM after the actual SQI writeback.
             raw = bytes(int(d.u_memory.mem[1024 + i].value) for i in range(128))
             assert struct.unpack("<64h", raw) == membrane, (episode["task"], step)
-            counts = [a + b for a, b in zip(counts, spikes)]
+            actual_spikes = [(packed[i // 8] >> (i % 8)) & 1 for i in range(64)]
+            history.append(actual_spikes)
+            counts = [a + b for a, b in zip(counts, actual_spikes)]
+            if step == 71:
+                membrane_at_query = list(struct.unpack("<64h", raw))
             await host.write(0, 8)
         report.append(dict(task=episode["task"], label=episode["label"],
-                           xor_output=net.spikes[63], spike_counts=counts))
+                           xor_output=history[-1][63], spike_counts=counts,
+                           membrane_at_query=membrane_at_query,
+                           spike_history_hex=[format(sum(b << i for i, b in enumerate(frame)), "016x")
+                                              for frame in history]))
         d._log.info("Verified %s label %s", episode["task"], episode["label"])
-    path = ROOT / "reports/shared-image-rtl/results.json"
+    path = Path(os.environ.get("SHARED_REPORT", ROOT / "reports/shared-image-rtl/results.json"))
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(dict(image_sha256=fixture["image_sha256"],
-                                    clock_hz=40000000, episodes=report,
+                                    clock_hz=40000000, fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),
+                                    episodes=report,
                                     steps=len(report) * 73, exact_spikes=True,
                                     exact_membranes=True), indent=2) + "\n")
 
 
 def test_shared_runner():
-    runner = get_runner("icarus")
-    build = ROOT / "build/shared_image_rtl"
+    simulator = os.environ.get("SIM", "icarus")
+    runner = get_runner(simulator)
+    build = ROOT / "build" / ("shared_image_rtl_" + simulator + os.environ.get("SHARED_SHARD", ""))
     sources = [ROOT / "src" / name for name in
                ("lif_update.v", "spiking_engine.v", "spi_ram.v", "host_spi.v", "talos_spiking_core.v")]
     sources += [ROOT / "test/spi_sram_model.v", ROOT / "test/tb_spiking_system.v"]
     runner.build(sources=sources, hdl_toplevel="tb_spiking_system",
                  parameters=dict(NEURONS=64, FANIN=8, CACHE_NEURONS=0, RAM_QUAD=1),
+                 build_args=["-Wno-fatal"] if simulator == "verilator" else [],
                  build_dir=build, always=True, timescale=("1ns", "1ps"))
     runner.test(hdl_toplevel="tb_spiking_system", test_module="test_shared_image_rtl",
                 test_dir=ROOT / "test", build_dir=build, results_xml=str(build / "results.xml"))
