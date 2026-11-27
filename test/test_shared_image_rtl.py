@@ -7,7 +7,7 @@ from pathlib import Path
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles
+from cocotb.triggers import ClockCycles, Timer
 from cocotb_tools.runner import get_runner
 
 from test_spiking_system import Host
@@ -67,7 +67,9 @@ async def shared_image(d):
             await host.write(2, frame >> 8)
             await host.write(0, 1)
             # Poll infrequently while computation runs at the real quad divider.
-            await ClockCycles(d.clk, 23400)
+            # Let the simulator run the unchanged clock and SRAM logic without
+            # waking Python on every core edge during this fixed delay.
+            await Timer(23400 * 25, unit="ns")
             status = await host.wait_idle()
             assert status & 8 and not status & 32
             packed = await host.read(8, 8)
