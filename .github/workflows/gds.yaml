@@ -1,0 +1,111 @@
+name: gds
+
+on:
+  push:
+    branches: [talos_2]
+    paths-ignore: ['reports/**', '**/*.md']
+  pull_request:
+    branches: [talos_2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gds-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PDK: gf180mcuD
+  PDK_ROOT: /home/runner/pdk
+  TT_ARGS: --pdk gf180mcuD
+
+jobs:
+  gds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - name: Checkout pinned Tiny Tapeout tools
+        uses: actions/checkout@v6
+        with:
+          repository: TinyTapeout/tt-support-tools
+          ref: 21568ef7dc774bfadfd3ff6793f36f8437d088b2
+          path: tt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: tt/requirements.txt
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin pngquant ghdl-llvm
+          pip install -r tt/requirements.txt
+          pip install librelane==3.0.14
+      - name: Generate pin configuration and select 5 V libraries
+        run: |
+          ./tt/tt_tool.py --create-user-config $TT_ARGS
+          python scripts/configure_submission.py
+      - name: Build GDS at 40 MHz
+        run: ./tt/tt_tool.py --harden $TT_ARGS
+      - name: Routing and cell summaries
+        run: |
+          ./tt/tt_tool.py --print-stats $TT_ARGS >> "$GITHUB_STEP_SUMMARY"
+          ./tt/tt_tool.py --print-cell-category $TT_ARGS >> "$GITHUB_STEP_SUMMARY"
+      - name: Package Tiny Tapeout submission
+        run: ./tt/tt_tool.py --create-tt-submission $TT_ARGS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tt_submission
+          if-no-files-found: error
+          path: |
+            src/*
+            docs/*
+            tt_submission/*
+            info.yaml
+            LICENSE
+      - name: Render layout preview
+        run: ./tt/tt_tool.py --create-png $TT_ARGS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gds_render
+          if-no-files-found: error
+          path: gds_render.png
+      - name: Retain build logs and configuration
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: GDS_logs
+          path: |
+            runs/wokwi/**
+            src/config*.json
+            src/user_config.json
+
+  precheck:
+    needs: gds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: TinyTapeout/tt-gds-action/precheck@df73a1e7b52e940423ff55f9354b2b8140d38cb7 # ttgf26c
+        with:
+          tools-ref: 21568ef7dc774bfadfd3ff6793f36f8437d088b2
+
+  gl_test:
+    needs: gds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: TinyTapeout/tt-gds-action/gl_test@df73a1e7b52e940423ff55f9354b2b8140d38cb7 # ttgf26c
+
+  viewer:
+    needs: [gds, precheck, gl_test]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: TinyTapeout/tt-gds-action/viewer@df73a1e7b52e940423ff55f9354b2b8140d38cb7 # ttgf26c
