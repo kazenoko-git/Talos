@@ -1,0 +1,280 @@
+{
+  "experiment": "talos2_gf180_3v3_27mhz_slew_closure",
+  "branch": "talos_2",
+  "target_clock_period_ns": 37.037,
+  "target_clock_mhz": 27.0,
+  "max_transition_constraint_ns": 2.8,
+  "rsz_corners": [
+    "max_ss_125C_3v00"
+  ],
+  "violation_corner_enforcement": {
+    "TIMING_VIOLATION_CORNERS": [
+      "*"
+    ],
+    "SETUP_VIOLATION_CORNERS": [
+      "*"
+    ],
+    "HOLD_VIOLATION_CORNERS": [
+      "*"
+    ],
+    "MAX_SLEW_VIOLATION_CORNERS": [
+      "*"
+    ],
+    "MAX_CAP_VIOLATION_CORNERS": [
+      "*"
+    ]
+  },
+  "tools": {
+    "FLOW_NAME": "LibreLane",
+    "FLOW_VERSION": "3.0.17",
+    "OPENROAD": "dcf36133a369abc8f3c5e5738cd4d82e4903c0e0",
+    "YOSYS": "0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf)",
+    "KLAYOUT_PRECHECK": "0.30.7",
+    "KLAYOUT_PYTHON": "0.30.14",
+    "GDSTK": "0.9.52",
+    "YOWASP_YOSYS": "0.63 (git sha1 70a11c6bf)",
+    "MAGIC": "8.3.623",
+    "VERILATOR": "5.044 2026-01-01 rev v5.040",
+    "PDK": "gf180mcuD",
+    "PDK_VERSION_OPEN_PDKS": "54435919abffb937387ec956209f9cf5fd2dfbee",
+    "TT_SUPPORT_TOOLS_PNR": "7d2d2ef5261eb1df16d0bc342834d48a8a276881",
+    "TT_SUPPORT_TOOLS_PRECHECK": "21568ef7dc774bfadfd3ff6793f36f8437d088b2",
+    "TT_GDS_ACTION": "df73a1e7b52e940423ff55f9354b2b8140d38cb7",
+    "GATE_SIM_IVERILOG": "13.0 (stable)",
+    "GATE_SIM_COCOTB": "2.1.0"
+  },
+  "before_verify_27mhz": {
+    "setup_ws_ns": 0.6670610919110369,
+    "hold_ws_ns": 0.15760881934550353,
+    "slew_violations": 33,
+    "cap_violations": 0,
+    "fanout_violations": 0,
+    "stdcell_area_um2": 117948,
+    "stdcell_utilization": 0.527292,
+    "stdcell_count": 5535
+  },
+  "after_closure_27mhz": {
+    "setup_ws_ns": 2.042355675721165,
+    "hold_ws_ns": 0.17129231851100438,
+    "slew_violations": 0,
+    "cap_violations": 0,
+    "fanout_violations": 0,
+    "stdcell_area_um2": 136004,
+    "stdcell_utilization": 0.60801,
+    "stdcell_count": 5569,
+    "route_drc_errors": 0,
+    "magic_drc_errors": 0,
+    "route_antenna_violations": 0,
+    "antenna_violating_nets": 0,
+    "antenna_violating_pins": 0,
+    "lvs_errors": 0,
+    "power_estimated_nom_tt_w": 0.00823705643415451,
+    "corners": {
+      "nom_tt_025C_3v30": {
+        "setup_ws_ns": 19.12744505811407,
+        "hold_ws_ns": 0.5116145429894465,
+        "slew_violations": 0,
+        "cap_violations": 0,
+        "fanout_violations": 0
+      },
+      "nom_ss_125C_3v00": {
+        "setup_ws_ns": 2.285290243948202,
+        "hold_ws_ns": 1.3187740162063701,
+        "slew_violations": 0,
+        "cap_violations": 0,
+        "fanout_violations": 0
+      },
+      "nom_ff_n40C_3v60": {
+        "setup_ws_ns": 20.28584646569927,
+        "hold_ws_ns": 0.1766693508159418,
+        "slew_violations": 0,
+        "cap_violations": 0,
+        "fanout_violations": 0
+      },
+      "min_tt_025C_3v30": {
+        "setup_ws_ns": 19.169399055133567,
+        "hold_ws_ns": 0.5024707459000295,
+        "slew_violations": 0,
+        "cap_violations": 0,
+        "fanout_violations": 0
+      },
+      "min_ss_125C_3v00": {
+        "setup_ws_ns": 2.4907046019522827,
+        "hold_ws_ns": 1.3022805424860715,
+        "slew_violations": 0,
+        "cap_violations": 0,
+        "fanout_violations": 0
+      },
+      "min_ff_n40C_3v60": {
+        "setup_ws_ns": 20.31074210750756,
+        "hold_ws_ns": 0.17129231851100438,
+        "slew_violations": 0,
+        "cap_violations": 0,
+        "fanout_violations": 0
+      },
+      "max_tt_025C_3v30": {
+        "setup_ws_ns": 19.077262975981768,
+        "hold_ws_ns": 0.522832014702906,
+        "slew_violations": 0,
+        "cap_violations": 0,
+        "fanout_violations": 0
+      },
+      "max_ss_125C_3v00": {
+        "setup_ws_ns": 2.042355675721165,
+        "hold_ws_ns": 1.3389454368666662,
+        "slew_violations": 0,
+        "cap_violations": 0,
+        "fanout_violations": 0
+      },
+      "max_ff_n40C_3v60": {
+        "setup_ws_ns": 20.256090711440926,
+        "hold_ws_ns": 0.18330093517418677,
+        "slew_violations": 0,
+        "cap_violations": 0,
+        "fanout_violations": 0
+      }
+    }
+  },
+  "official_precheck": {
+    "passed": true,
+    "checks_count": 12,
+    "checks": [
+      {
+        "name": "KLayout pin label overlapping drawing",
+        "time_s": 0.87,
+        "passed": true
+      },
+      {
+        "name": "KLayout zero area",
+        "time_s": 0.86,
+        "passed": true
+      },
+      {
+        "name": "KLayout Checks",
+        "time_s": 0.02,
+        "passed": true
+      },
+      {
+        "name": "Pin check",
+        "time_s": 0.03,
+        "passed": true
+      },
+      {
+        "name": "Boundary check",
+        "time_s": 0.02,
+        "passed": true
+      },
+      {
+        "name": "Power pin check",
+        "time_s": 0.0,
+        "passed": true
+      },
+      {
+        "name": "Layer check",
+        "time_s": 0.02,
+        "passed": true
+      },
+      {
+        "name": "Cell name check",
+        "time_s": 0.01,
+        "passed": true
+      },
+      {
+        "name": "KLayout GF180MCU DRC",
+        "time_s": 1.75,
+        "passed": true
+      },
+      {
+        "name": "Antenna check",
+        "time_s": 1.78,
+        "passed": true
+      },
+      {
+        "name": "Analog pin check",
+        "time_s": 0.0,
+        "passed": true
+      },
+      {
+        "name": "Verilog syntax check",
+        "time_s": 0.71,
+        "passed": true
+      }
+    ],
+    "metal_density_excluded": true,
+    "note": "gf180mcu.drc runs with decks='all,-density,-antenna' plus dedicated 'antenna' deck; metal fill/density is deferred to assembled chip finishing."
+  },
+  "gate_level_test": {
+    "tests": 1,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "wall_time_s": 194.324,
+    "scope": "Functional unit-delay (#1) simulation without SDF back-annotation"
+  },
+  "tuning_config": {
+    "PL_TARGET_DENSITY_PCT": 68,
+    "CLOCK_PERIOD": 37.037,
+    "PL_RESIZER_HOLD_SLACK_MARGIN": 0.5,
+    "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.1,
+    "RUN_LINTER": 1,
+    "LINTER_INCLUDE_PDK_MODELS": 1,
+    "CLOCK_PORT": "clk",
+    "RUN_KLAYOUT_XOR": 0,
+    "RUN_KLAYOUT_DRC": 0,
+    "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": 0,
+    "TOP_MARGIN_MULT": 1,
+    "BOTTOM_MARGIN_MULT": 1,
+    "LEFT_MARGIN_MULT": 6,
+    "RIGHT_MARGIN_MULT": 6,
+    "FP_SIZING": "absolute",
+    "GRT_ALLOW_CONGESTION": 1,
+    "FP_IO_HLENGTH": 2,
+    "FP_IO_VLENGTH": 2,
+    "FP_PDN_VPITCH": 38.87,
+    "RUN_CTS": 1,
+    "FP_PDN_MULTILAYER": 0,
+    "MAGIC_DEF_LABELS": 0,
+    "MAGIC_WRITE_LEF_PINONLY": 1,
+    "RSZ_CORNERS": [
+      "max_ss_125C_3v00"
+    ],
+    "RUN_POST_GRT_DESIGN_REPAIR": true,
+    "MAX_TRANSITION_CONSTRAINT": 2.8,
+    "DESIGN_REPAIR_MAX_SLEW_PCT": 28,
+    "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 48,
+    "EXTRA_EXCLUDED_CELLS": [
+      "gf180mcu_fd_sc_mcu7t5v0__dly*",
+      "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1",
+      "gf180mcu_fd_sc_mcu7t5v0__buf_1"
+    ],
+    "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 42,
+    "CTS_SINK_CLUSTERING_SIZE": 8,
+    "CTS_SINK_CLUSTERING_MAX_DIAMETER": 60,
+    "CTS_SINK_BUFFER_MAX_CAP_DERATE_PCT": 60,
+    "CTS_DISTANCE_BETWEEN_BUFFERS": 60,
+    "TIMING_VIOLATION_CORNERS": [
+      "*"
+    ],
+    "SETUP_VIOLATION_CORNERS": [
+      "*"
+    ],
+    "HOLD_VIOLATION_CORNERS": [
+      "*"
+    ],
+    "MAX_SLEW_VIOLATION_CORNERS": [
+      "*"
+    ],
+    "MAX_CAP_VIOLATION_CORNERS": [
+      "*"
+    ],
+    "RUN_POST_GRT_RESIZER_TIMING": true,
+    "GPL_CELL_PADDING": 2,
+    "DPL_CELL_PADDING": 0,
+    "PL_RESIZER_SETUP_SLACK_MARGIN": 2.5,
+    "GRT_RESIZER_SETUP_SLACK_MARGIN": 2.5,
+    "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 140,
+    "DESIGN_REPAIR_MAX_CAP_PCT": 25,
+    "DESIGN_REPAIR_MAX_WIRE_LENGTH": 0,
+    "SYNTH_BUFFER_CELL": "gf180mcu_fd_sc_mcu7t5v0__buf_2/I/Z"
+  }
+}

@@ -1,0 +1,10 @@
+bff08319ba5bf8462a0675ef58a1725b87f4b31be90de13b98d2bc81274127c3  build/pnr/voltage-comparison/3v3/closure-27mhz/runs/wokwi/final/def/tt_um_kazenoko_talos2.def
+ea5f5be7108661b67d1c00f14956f7b817751593037ac4b683851ba738a8a319  build/pnr/voltage-comparison/3v3/closure-27mhz/runs/wokwi/final/gds/tt_um_kazenoko_talos2.gds
+0d4d4b95c9d8711eb80691f83db9a9a72a41ae555fdeb150d0f6973e54be0bb2  build/pnr/voltage-comparison/3v3/closure-27mhz/runs/wokwi/final/lef/tt_um_kazenoko_talos2.lef
+f2a7965b6f1e5db68b8abfd1e4d96eb9fa0ad08ac31a1b62e6158e9b8ba9b721  build/pnr/voltage-comparison/3v3/closure-27mhz/runs/wokwi/final/metrics.json
+754b61d6585de90e910824f06f76c98c8e73d26531b971b1e084c72d48196068  build/pnr/voltage-comparison/3v3/closure-27mhz/runs/wokwi/final/nl/tt_um_kazenoko_talos2.nl.v
+47c6323a2305c9ff2d024e819bb90ae58a126358765603e0171397db66befda8  build/pnr/voltage-comparison/3v3/closure-27mhz/runs/wokwi/final/pnl/tt_um_kazenoko_talos2.pnl.v
+e0e10b872112082136fe5bf4df9434aecafaf34510270d67ef212763b5001b04  build/pnr/voltage-comparison/3v3/closure-27mhz/runs/wokwi/final/spef/max/tt_um_kazenoko_talos2.max.spef
+f2307b12c7b8565f26d1a586f4448e813ff402ef60cbd9303cce1a4f997a3952  build/pnr/voltage-comparison/3v3/closure-27mhz/runs/wokwi/final/spef/min/tt_um_kazenoko_talos2.min.spef
+73a0dde1ebacd41abe5867a7ac19d256ac5b4c11f5e3051cec2aa9e7cdb0828a  build/pnr/voltage-comparison/3v3/closure-27mhz/runs/wokwi/final/spef/nom/tt_um_kazenoko_talos2.nom.spef
+77ff0b88d82d67b045be92ba00cdcde58c4ab6091ae5442b1e59cd09baa9cbe8  build/pnr/voltage-comparison/3v3/closure-27mhz/runs/wokwi/resolved.json
