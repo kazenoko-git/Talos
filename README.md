@@ -11,6 +11,7 @@ The frozen image reached 70.89% on a held-out smartphone activity dataset, below
 - [Larger physical FPGA replay](reports/fpga-fabricfox-batch/README.md): 704 episodes / 51,392 steps, including paired marker loss, matched software exactly.
 - [FPGA build and initial replay](fpga/fabricfox/README.md).
 - [Current validation and open signoff checks](reports/submission-validation/README.md).
+- [Passing fabrication CI and layout viewer](reports/fabrication-ci-2026-11-28/README.md): GDS, precheck, gate simulation, RTL tests and datasheet passed.
 - [Fabrication workflows and density-fill handoff](docs/fabrication.md).
 - [Submission datasheet source](docs/info.md).
 - [Full 30k XOR RTL comparison](reports/shared-image-rtl-30k/README.md).
