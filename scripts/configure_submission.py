@@ -17,7 +17,10 @@ def main():
     base = json.loads((ROOT / "src/config.json").read_text())
     assert user["DESIGN_NAME"] == "tt_um_kazenoko_talos2"
     assert len(user["VERILOG_FILES"]) == 6
-    assert user["DIE_AREA"] == [0, 0, 711.2, 325.36], user["DIE_AREA"]
+    area = user["DIE_AREA"]
+    if isinstance(area, str):
+        area = [float(value) for value in area.split()]
+    assert area == [0, 0, 711.2, 325.36], area
     assert user["RT_MAX_LAYER"] == "Metal4"
     assert base["CLOCK_PERIOD"] == 25
     assert base["RSZ_CORNERS"] == ["max_ss_125C_4v50"]
