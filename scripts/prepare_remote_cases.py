@@ -35,6 +35,7 @@ for index, episode in enumerate(fixture['episodes']):
     path.write_text(source)
     manifest.append(dict(index=index, task=episode['task'], label=episode['label'], steps=len(frames),
                          expected_spikes_hex=expected.hex(), final_membrane_hex=final.hex(),
+                         query_membrane_hex=membranes[71*128:72*128].hex(),
                          checks_every_membrane=index == 0, source=str(path.relative_to(ROOT))))
 (out / 'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
 print('Prepared',len(manifest),'episodes')
