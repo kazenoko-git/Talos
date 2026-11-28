@@ -8,11 +8,16 @@ module tb;
  wire [3:0] qin, qout, qoe;
  wire host_miso = uo[0], irq = uo[1], busy = uo[2];
  wire ram_miso;
+`ifdef GL_TEST
+ // The manufactured netlist exposes inout power pins, which require nets.
+ wire VPWR = 1'b1;
+ wire VGND = 1'b0;
+`endif
  assign qout = {uio_out[5:4], uio_out[2:1]};
  assign qoe = {uio_oe[5:4], uio_oe[2:1]};
  tt_um_kazenoko_talos2 user_project (
 `ifdef GL_TEST
-   .VPWR(1'b1), .VGND(1'b0),
+   .VPWR(VPWR), .VGND(VGND),
 `endif
    .ui_in({5'b0, host_cs_n, host_mosi, host_sck}), .uo_out(uo),
    .uio_in({2'b0, qin[3:2], 1'b0, qin[1:0], 1'b0}),
