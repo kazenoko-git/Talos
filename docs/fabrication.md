@@ -19,7 +19,8 @@ The shared Tiny Tapeout actions are pinned to `ttgf26c` commit
 `df73a1e7b52e940423ff55f9354b2b8140d38cb7`, and `tt-support-tools` to
 `21568ef7dc774bfadfd3ff6793f36f8437d088b2`. LibreLane is 3.0.14.
 The actual PDK revision is recorded in each submission artifact's `pdk.json`.
-The earlier local PNR report remains separate evidence and used an older PDK.
+The earlier local PNR report remains separate evidence; compare its recorded
+PDK revision with the CI artifact rather than assuming they match.
 
 The GDS job follows the upstream action's commands but adds
 `scripts/configure_submission.py` after `tt_tool.py --create-user-config`.
