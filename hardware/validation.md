@@ -5,9 +5,9 @@ No physical FPGA, SRAM, carrier, host MCU, or power measurement has been complet
 
 ## Remote FPGA
 
-[LabsLand](https://labsland.com/en/labs/fpga-llstd1/) provides physical DE1-SoC/DE2-115 boards and custom HDL access with a license. Its free demo runs a preloaded design. The [individual license conditions](https://datasheets.labsland.com/licenses/LCAL0001) say automated software cannot use that license. Do not automate an individual account; obtain an eligible lab arrangement or perform permitted manual operation.
+Hack Club recommends [fpgas.online](https://fpgas.online/). Its Tiny Tapeout FPGA service has a custom iCE40UP5K upload flow and available no-login board pages. See the [FabricFox build and replay instructions](../fpga/fabricfox/README.md). The selected Talos build fits, passes FPGA place/route at 20 MHz, and passed all 22 local emulator replay episodes. A remote RP2350 board-controller probe succeeded; the Talos bitstream has not yet been loaded because Ardia requires the user to select the upload file manually.
 
-Before selecting a service, confirm custom designs, available board resources, accessible clock/reset, test-data loading/results retrieval, and the actual connections to an external serial SRAM. A physical FPGA using internal memory to emulate the SRAM can validate synthesized logic, but cannot validate the external SRAM's electrical timing or the carrier. No suitable service account or external SRAM wiring is currently confirmed.
+The initial FPGA build uses a 2 KiB FPGA-local SRAM emulator around the unchanged ASIC RTL. A successful physical replay will validate synthesized logic and the real host GPIO/SPI connection. External 23LC1024 wiring/electrical timing and the carrier still require a board with that physical memory attached. FPGA power is not fabricated ASIC power.
 
 ## Proposed carrier electrical connections
 
