@@ -2,12 +2,13 @@
 
 A programmable **spiking neuromorphic processor** targeting 64 persistent leaky-integrate-and-fire neurons in a requested 2×2 GF180 tile allocation. Neurons retain membrane state, communicate through programmable ternary synapses, leak over time, fire at threshold, and reset.
 
-**Status: 64×8 LIF core, cache off, quad-SPI SRAM, routed at a 40 MHz target.** The default submission wrapper now selects this configuration. The full 30k XOR batch across five marker-loss levels matched software exactly in RTL simulation. Physical FPGA, external SRAM, carrier and power measurements remain pending. Final density fill and shuttle integration still need signoff.
+**Status: 64×8 LIF core, cache off, quad-SPI SRAM, routed at a 40 MHz target.** The default submission wrapper now selects this configuration. The full 30k XOR batch across five marker-loss levels matched software exactly in RTL simulation. A 22-sequence physical FPGA replay also passed at a reported 20 MHz using FPGA-local memory and an RP2350 SPI host. External SRAM, carrier and ASIC/system power measurements remain pending. Final density fill and shuttle integration still need signoff.
 
 The frozen image reached 70.89% on a held-out smartphone activity dataset, below simple host feature baselines. No general speed, energy or classification advantage over ESP32/Arduino/Raspberry Pi has been established.
 
 ## Start here
 
+- [Physical FPGA replay](fpga/fabricfox/README.md): 1606 steps with exact software agreement.
 - [Current validation and open signoff checks](reports/submission-validation/README.md).
 - [Full 30k XOR RTL comparison](reports/shared-image-rtl-30k/README.md).
 - [Real sensor data and host feature baselines](reports/real-activity/README.md).

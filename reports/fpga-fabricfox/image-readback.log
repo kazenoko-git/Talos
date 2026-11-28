@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "<stdin>", line 100, in <module>
+  File "<stdin>", line 68, in upload
+  File "<stdin>", line 53, in mem_write
+  File "<stdin>", line 49, in address
+  File "<stdin>", line 28, in wr
+  File "<stdin>", line 13, in _byte
+  File "microcotb/types/handle.py", line 204, in value
+  File "microcotb/types/ioport.py", line 80, in get_signal_val_binstr
+KeyboardInterrupt: 
+>
+MicroPython 970468103d on 2026-09-08; TinyTapeout RP2350B Core with RP2350
+Type "help()" for more information.
+>>> 
+raw REPL; CTRL-B to exit
+>OKttboard.pins.pins: [32;1mSetting mode to ASIC_RP_CONTROL[0m
+ttboard.pins.pins: [33;1mTrying to control ui_in1 but possible contention (it is reading HIGH)[0m
+ttboard.pins.pins: [33;1mTrying to control ui_in3 but possible contention (it is reading HIGH)[0m
+ttboard.pins.pins: [33;1mTrying to control ui_in2 but possible contention (it is reading HIGH)[0m
+ttboard.pins.pins: [31;1mFollowing pins have not be set as outputs owing to contention: ui_in1,ui_in3,ui_in2[0m
+ttboard.demoboard: [32;1mClocking at 20000000Hz[0m
+tt.clk_freq=20000000
+tt.mode=ASIC_RP_CONTROL
+ttboard.demoboard: [32;1mClocking at 20000000Hz[0m
+tt.clk_freq=20000000
+ttboard.demoboard: [32;1mChanging reset to output mode[0m
+tt.clk_once=10
+tt.reset_project=1
+ttboard.demoboard: [32;1mClocking at 20000000Hz[0m
+tt.clk_freq=20000000
+TALOS_UPLOAD_PROGRESS 256
+TALOS_UPLOAD_PROGRESS 512
+TALOS_UPLOAD_PROGRESS 768
+TALOS_UPLOAD_PROGRESS 1024
+TALOS_IMAGE_OK 1152
+>

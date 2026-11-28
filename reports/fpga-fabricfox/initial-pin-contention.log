@@ -1,0 +1,29 @@
+
+>>> 
+>>> 
+MicroPython 970468103d on 2026-09-08; TinyTapeout RP2350B Core with RP2350
+Type "help()" for more information.
+>>> 
+raw REPL; CTRL-B to exit
+>OKttboard.demoboard: [33;1mWas auto-clocking @ 100 but stopping for mode change[0m
+ttboard.pins.pins: [32;1mSetting mode to ASIC_RP_CONTROL[0m
+ttboard.pins.pins: [33;1mTrying to control ui_in1 but possible contention (it is reading HIGH)[0m
+ttboard.pins.pins: [33;1mTrying to control ui_in3 but possible contention (it is reading HIGH)[0m
+ttboard.pins.pins: [33;1mTrying to control ui_in2 but possible contention (it is reading HIGH)[0m
+ttboard.pins.pins: [31;1mFollowing pins have not be set as outputs owing to contention: ui_in1,ui_in3,ui_in2[0m
+ttboard.demoboard: [32;1mClocking at 100Hz[0m
+tt.clk_freq=100
+tt.mode=ASIC_RP_CONTROL
+ttboard.demoboard: [32;1mSetting RP2040 system clock to 120000000Hz[0m
+ttboard.demoboard: [32;1mClocking at 20000000Hz[0m
+tt.clk_freq=20000000
+ttboard.demoboard: [32;1mChanging reset to output mode[0m
+tt.clk_once=10
+tt.reset_project=1
+ttboard.demoboard: [32;1mClocking at 20000000Hz[0m
+tt.clk_freq=20000000
+Traceback (most recent call last):
+  File "<stdin>", line 100, in <module>
+  File "<stdin>", line 65, in upload
+AssertionError: ('dimensions', b'\x00\x00')
+>

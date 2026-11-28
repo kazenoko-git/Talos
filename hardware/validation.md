@@ -1,13 +1,13 @@
 # Hardware validation and carrier prerequisites
 
 The selected ASIC core is 64×8, cache off, 40 MHz target, quad SRAM at 10 MHz.
-No physical FPGA, SRAM, carrier, host MCU, or power measurement has been completed.
+Physical FPGA logic validation has passed on the remote FabricFox board with its RP2350 host. Physical external SRAM, the custom carrier, and ASIC/system power measurements remain pending.
 
 ## Remote FPGA
 
-Hack Club recommends [fpgas.online](https://fpgas.online/). Its Tiny Tapeout FPGA service has a custom iCE40UP5K upload flow and available no-login board pages. See the [FabricFox build and replay instructions](../fpga/fabricfox/README.md). The selected Talos build fits, passes FPGA place/route at 20 MHz, and passed all 22 local emulator replay episodes. A remote RP2350 board-controller probe succeeded; the Talos bitstream has not yet been loaded because Ardia requires the user to select the upload file manually.
+Hack Club recommends [fpgas.online](https://fpgas.online/). Its Tiny Tapeout FPGA service has a custom iCE40UP5K upload flow and available no-login board pages. See the [FabricFox build and replay instructions](../fpga/fabricfox/README.md). The selected Talos build fits, passes FPGA place/route at 20 MHz, and passed all 22 local emulator replay episodes. Arc successfully uploaded the Talos bitstream. All 22 representative sequences passed on the physical board at a reported 20 MHz, with all 1606 spike vectors and query/final membrane values matching software; the first sequence also checked every membrane after every step.
 
-The initial FPGA build uses a 2 KiB FPGA-local SRAM emulator around the unchanged ASIC RTL. A successful physical replay will validate synthesized logic and the real host GPIO/SPI connection. External 23LC1024 wiring/electrical timing and the carrier still require a board with that physical memory attached. FPGA power is not fabricated ASIC power.
+The initial FPGA build uses a 2 KiB FPGA-local SRAM emulator around the unchanged ASIC RTL. The physical replay validates synthesized logic and the real host GPIO/SPI connection. External 23LC1024 wiring/electrical timing and the carrier still require a board with that physical memory attached. FPGA power is not fabricated ASIC power.
 
 ## Proposed carrier electrical connections
 

@@ -1,0 +1,8 @@
+
+MicroPython 970468103d on 2026-09-08; TinyTapeout RP2350B Core with RP2350
+Type "help()" for more information.
+>>> 
+raw REPL; CTRL-B to exit
+>OKtt.clk_freq=0
+TALOS_TESTS_FINISHED_CLOCK_STOPPED
+>
