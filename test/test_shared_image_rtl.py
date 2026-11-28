@@ -114,12 +114,13 @@ async def shared_image(d):
 def test_shared_runner():
     simulator = os.environ.get("SIM", "icarus")
     runner = get_runner(simulator)
-    wrapper = os.environ.get("SHARED_WRAPPER", "0") == "1"
-    top = "tb_submission_system" if wrapper else "tb_spiking_system"
+    fpga = os.environ.get("SHARED_FPGA", "0") == "1"
+    wrapper = fpga or os.environ.get("SHARED_WRAPPER", "0") == "1"
+    top = "tb_fpga_system" if fpga else "tb_submission_system" if wrapper else "tb_spiking_system"
     build = ROOT / "build" / (top + "_" + simulator + os.environ.get("SHARED_SHARD", ""))
     sources = [ROOT / "src" / name for name in
                ("lif_update.v", "spiking_engine.v", "spi_ram.v", "host_spi.v", "talos_spiking_core.v")]
-    sources += [ROOT / "test/spi_sram_model.v", ROOT / ("test/" + top + ".v")]
+    sources += [ROOT / ("fpga/fabricfox/sram_emulator.v" if fpga else "test/spi_sram_model.v"), ROOT / ("test/" + top + ".v")]
     if wrapper:
         sources.append(ROOT / "src/project.v")
     runner.build(sources=sources, hdl_toplevel=top,
