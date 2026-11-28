@@ -38,6 +38,8 @@ On board `fpga-4`, Arc uploaded `tt_um_talos2_spi456`. The RP2350 configured a r
 
 All **22 representative sequences / 1606 steps passed**. Every 64-bit spike vector matched the scalar software oracle. Every query-time and final 64-neuron membrane vector matched; the first 73-step sequence additionally checked every membrane after every step. The eight clean tasks and XOR first-marker-only, second-marker-only and marker-free examples all produced the same readout predictions as software, with 22/22 correct on this small fixture. This is not a physical replay of the full 30k batch.
 
+The raw image-readback transcript begins with the interruption of the previous slow SDK run, followed by the successful native-SPI run and `TALOS_IMAGE_OK 1152`. Serial transcripts preserve their original control bytes and line endings.
+
 Raw case transcripts, the expected trace manifest, bitstream/source hashes, initial failed pin check, image readback and parsed results are under `reports/fpga-fabricfox/`. Recheck the archived physical evidence without connecting to a board:
 
 ```sh
