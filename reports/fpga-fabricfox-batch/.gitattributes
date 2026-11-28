@@ -1,0 +1,3 @@
+# Raw serial captures preserve CRLF, ANSI and REPL control bytes.
+*.log binary
+transcripts/*.log binary
