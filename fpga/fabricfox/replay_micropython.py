@@ -5,10 +5,10 @@ import time
 def _byte(value):
     result = 0
     for bit in range(7, -1, -1):
-        low = ((value >> bit) & 1) << 1
+        low = ((value >> bit) & 1) << 5
         tt.ui_in.value = low
         time.sleep_us(1)
-        tt.ui_in.value = low | 1
+        tt.ui_in.value = low | 16
         time.sleep_us(1)
         result = (result << 1) | (int(tt.uo_out.value) & 1)
     tt.ui_in.value = low
@@ -20,7 +20,7 @@ def _begin():
 
 def _end():
     time.sleep_us(1)
-    tt.ui_in.value = 4
+    tt.ui_in.value = 64
     time.sleep_us(1)
 
 def wr(reg, value):
