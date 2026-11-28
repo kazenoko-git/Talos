@@ -27,10 +27,17 @@ def main():
     gds = ROOT / 'build/pnr/cts40/40MHz-engine/64x8/final/gds/tt_um_kazenoko_talos2.gds'
     payload = dict(source_hashes=hashes, gds_sha256=hashlib.sha256(gds.read_bytes()).hexdigest(),
                    klayout=drc, core_clock_hz=40000000, approved_for_fabrication=False,
-                   open_checks=['Resolve density fill at shuttle integration and rerun final assembled-chip DRC.',
+                   density_scope=dict(
+                       standalone_tile_clean=False,
+                       upstream_project_precheck_excludes_density=True,
+                       reason='Tiny Tapeout adds metal fill after project precheck; final assembly must be checked.',
+                       upstream_tools_commit='21568ef7dc774bfadfd3ff6793f36f8437d088b2',
+                       final_assembly_density_verified=False),
+                   physical_fpga_report='reports/fpga-fabricfox-batch/results.json',
+                   open_checks=['Confirm Hack Club uses the post-precheck metal-fill flow and obtain final assembled-chip density DRC.',
                                 'Confirm organizer submission flow, module pinout, and carrier electrical requirements.',
-                                'Physical FPGA and SRAM validation require a suitable board/service account.',
-                                'Measure real ASIC/board power and host performance after hardware is available.'])
+                                'Validate physical external SRAM and carrier wiring; FPGA-local memory replay is complete.'],
+                   post_fabrication_checks=['Measure real ASIC/board power and host performance after hardware is available.'])
     (REPORT / 'results.json').write_text(json.dumps(payload, indent=2) + '\n')
     print(json.dumps(payload, indent=2))
 
