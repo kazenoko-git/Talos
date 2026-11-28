@@ -45,9 +45,14 @@ for expected in manifest['episodes']:
  rows.append(dict(index=expected['index'],task=key,label=expected['label'],fpga_prediction=actual,software_prediction=software,
                   spike_history_hex=spikes,query_membrane_hex=query,final_membrane_hex=final))
 run=json.loads((OUT/'run.json').read_text());assert run.get('complete')
+finish=(OUT/'finish.log').read_bytes()
+config_sha=hashlib.sha256(image[:1024]).hexdigest()
+assert ('TALOS_CONFIGURATION_OK 1024 '+config_sha).encode() in finish
+assert b'TALOS_BATCH_FINISHED_CLOCK_STOPPED' in finish
 payload=dict(run=run,image_sha256=manifest['image_sha256'],episodes=len(rows),steps=len(rows)*73,
  exact_spikes=True,exact_query_membranes=True,exact_final_membranes=True,
  matching_predictions=sum(r['fpga_prediction']==r['software_prediction'] for r in rows),accuracy=dict(accuracy),
+ configuration_unchanged=True,configuration_sha256=config_sha,board_clock_stopped=True,
  transcript_sha256=transcript_hashes,results=rows,
  scope='Real FPGA at SDK-reported 20 MHz with FPGA-local serial/SQI memory; no external SRAM or ASIC power claim.')
 (OUT/'results.json').write_text(json.dumps(payload,indent=2)+'\n')
