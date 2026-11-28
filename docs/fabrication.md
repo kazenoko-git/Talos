@@ -55,6 +55,19 @@ metal coverage. These are metal coverage requirements, not standard-cell
 placement utilization. Adding RAM or logic to fill spare area is not the remedy.
 The same archived run reported no main-geometry or antenna items.
 
+A separate polygon-union measurement of that archived GDS gives the following
+drawn-metal coverage over the whole tile (not a new rule-deck run):
+
+| Layer | Coverage |
+|---|---:|
+| Metal 1 | 36.68% |
+| Metal 2 | 9.69% |
+| Metal 3 | 9.34% |
+| Metal 4 | 8.32% |
+
+The [measurement record](../reports/submission-validation/metal-coverage.json)
+includes the exact GDS hash, tool version and method. No fill was added.
+
 The pinned [official GF180 precheck](https://github.com/TinyTapeout/tt-support-tools/blob/21568ef7dc774bfadfd3ff6793f36f8437d088b2/precheck/precheck.py#L164-L170)
 explicitly excludes density because metal fill is added after project precheck.
 It separately checks antenna. We use that upstream policy without modifying or

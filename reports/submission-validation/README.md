@@ -24,6 +24,13 @@ Ran the installed GF180MCU D KLayout deck against the selected routed GDS, with 
 
 Each density item requires greater than 30% metal coverage across the die. This run treats the standalone tile GDS as the complete design. Resolve how the shuttle supplies fill and recheck the assembled chip; the isolated tile is **not a clean full-density signoff**. No density exceptions were silently disabled and no unverified fill was added. Raw databases/logs and source/GDS hashes are retained here. Regenerate the source/artifact audit with `.venv/bin/python scripts/audit_submission.py`.
 
+Update, 28 November: the pinned official Tiny Tapeout GF180 project precheck
+explicitly excludes density because fill is added after project precheck.
+See [the fabrication handoff](../../docs/fabrication.md#density-what-still-needs-to-happen)
+for the upstream source, measured drawn-metal coverage and final assembly
+checks. The five archived density findings remain unchanged; a passing project
+precheck does not certify assembled-chip density.
+
 ## Power evidence
 
 The prior routed flow's nominal extracted `report_power` estimates **23.468 mW** at 40 MHz, 5 V, 25 °C: sequential 13.588 mW, clock 9.289 mW, combinational 0.592 mW. This is a tool estimate using assumed activity, not a task-driven waveform or physical measurement. SRAM, pads, host, regulators and level conversion are excluded. It is not evidence for a microwatt system. The raw report is `power/nominal.rpt`.
