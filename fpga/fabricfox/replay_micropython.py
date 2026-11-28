@@ -2,25 +2,28 @@
 # Run on the remote board's RP2350. Its existing `tt` SDK object drives SPI.
 import time
 
+from machine import Pin, SoftSPI
+
+def init_spi():
+    global _spi, _cs
+    # TTDBv3: ui4=GPIO21, ui5=GPIO22, ui6=GPIO23, uo0=GPIO33.
+    # These ui pins passed the SDK's contention checks on the selected board.
+    _cs = Pin(23, Pin.OUT, value=1)
+    _spi = SoftSPI(baudrate=250000, polarity=0, phase=0,
+                   sck=Pin(21), mosi=Pin(22), miso=Pin(33))
+
 def _byte(value):
-    result = 0
-    for bit in range(7, -1, -1):
-        low = ((value >> bit) & 1) << 5
-        tt.ui_in.value = low
-        time.sleep_us(1)
-        tt.ui_in.value = low | 16
-        time.sleep_us(1)
-        result = (result << 1) | (int(tt.uo_out.value) & 1)
-    tt.ui_in.value = low
-    return result
+    data = bytearray([value])
+    _spi.write_readinto(data, data)
+    return data[0]
 
 def _begin():
-    tt.ui_in.value = 0
+    _cs.value(0)
     time.sleep_us(1)
 
 def _end():
     time.sleep_us(1)
-    tt.ui_in.value = 64
+    _cs.value(1)
     time.sleep_us(1)
 
 def wr(reg, value):
@@ -66,6 +69,8 @@ def upload(image):
     assert rd(37)[0] == 33
     for pos, value in enumerate(image):
         mem_write(pos, value)
+        if pos % 256 == 255:
+            print('TALOS_UPLOAD_PROGRESS', pos+1)
     for pos, value in enumerate(image):
         assert mem_read(pos) == value, ('readback', pos)
     wr(0, 8)
@@ -89,4 +94,10 @@ def replay(case_id, frames, expected, membranes=None):
             for n in range(128):
                 assert mem_read(1024+n) == membranes[step*128+n], ('membrane', case_id, step, n)
             wr(0, 8)
+        if step == 71:
+            query = bytes(mem_read(1024+n) for n in range(128))
+            wr(0, 8)
+            print('TALOS_QUERY_OK', case_id, query.hex())
+        if step % 16 == 15:
+            print('TALOS_STEP_PROGRESS', case_id, step+1)
     print('TALOS_CASE_OK', case_id, len(frames), history.hex())
