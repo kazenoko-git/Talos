@@ -62,3 +62,24 @@ and manifest hashes. Review the selected board and loaded design before resuming
 
 Screenshots are native Arc captures. The comparison page is a local report
 rendered from verified results, not a modification of the service's website.
+
+## Results — 28 November 2026
+
+All 704 predictions matched software, with zero spike, query-membrane or final-membrane mismatches across 51,392 steps. All 64 clean cases were correct (eight per task).
+
+| XOR marker-loss probability | Correct per 128 | FPGA accuracy | Software accuracy |
+|---|---:|---:|---:|
+| 0% | 128 | 100.00% | 100.00% |
+| 10% | 126 | 98.44% | 98.44% |
+| 25% | 121 | 94.53% | 94.53% |
+| 50% | 114 | 89.06% | 89.06% |
+| 100% | 110 | 85.94% | 85.94% |
+
+The run took 658.5 seconds including host diagnostics and network transfers. All 1024 graph/parameter bytes were read back again afterward and matched the original configuration (SHA-256 `132076ebacea150fbe25a3df78c15d09d3195fe793f866da79fead3c348f2902`). The board clock was stopped afterward.
+
+- [Standalone comparison report](report.html)
+- [Results and trace hashes](results.json)
+- [Live board screenshot](screenshots/live-fpga.jpg)
+- [Comparison screenshot](screenshots/comparison.jpg)
+
+This fresh 128-stream XOR sample is smaller than the software/RTL 30k study. Its percentages should not be treated as a precise estimate of population accuracy or as a physical full-30k replay.
