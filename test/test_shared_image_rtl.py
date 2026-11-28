@@ -53,7 +53,8 @@ async def shared_image(d):
         await host.mem_write(address, value)
     for address, value in enumerate(image):
         assert await host.mem_read(address) == value
-    assert int(d.u_memory.quad.value) == 1
+    memory = d.u_fpga.u_memory if os.environ.get("SHARED_FPGA", "0") == "1" else d.u_memory
+    assert int(memory.quad.value) == 1
     report = []
     step_times_ns = []
     for episode in fixture["episodes"]:
@@ -81,7 +82,7 @@ async def shared_image(d):
             expected = sum(value << i for i, value in enumerate(spikes))
             assert int.from_bytes(bytes(packed), "little") == expected, (episode["task"], step)
             # Inspect the behavioral SRAM after the actual SQI writeback.
-            raw = bytes(int(d.u_memory.mem[1024 + i].value) for i in range(128))
+            raw = bytes(int(memory.mem[1024 + i].value) for i in range(128))
             assert struct.unpack("<64h", raw) == membrane, (episode["task"], step)
             actual_spikes = [(packed[i // 8] >> (i % 8)) & 1 for i in range(64)]
             history.append(actual_spikes)
@@ -121,6 +122,8 @@ def test_shared_runner():
     sources = [ROOT / "src" / name for name in
                ("lif_update.v", "spiking_engine.v", "spi_ram.v", "host_spi.v", "talos_spiking_core.v")]
     sources += [ROOT / ("fpga/fabricfox/sram_emulator.v" if fpga else "test/spi_sram_model.v"), ROOT / ("test/" + top + ".v")]
+    if fpga:
+        sources.append(ROOT / "fpga/fabricfox/top.v")
     if wrapper:
         sources.append(ROOT / "src/project.v")
     runner.build(sources=sources, hdl_toplevel=top,
