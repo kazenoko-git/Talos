@@ -2,10 +2,10 @@ name: gds
 
 on:
   push:
-    branches: [talos2-3v3]
+    branches: [main, talos2-3v3, talos_2]
     paths-ignore: ['reports/**', '**/*.md']
   pull_request:
-    branches: [talos2-3v3]
+    branches: [main, talos2-3v3, talos_2]
   workflow_dispatch:
 
 permissions:
@@ -43,11 +43,11 @@ jobs:
           sudo apt-get install -y librsvg2-bin pngquant ghdl-llvm
           pip install -r tt/requirements.txt
           pip install librelane==3.0.14
-      - name: Generate pin configuration and select 3.3 V libraries
+      - name: Generate pin configuration and select branch supply
         run: |
           ./tt/tt_tool.py --create-user-config $TT_ARGS
           python scripts/configure_submission.py
-      - name: Build GDS at 27 MHz
+      - name: Build GDS with branch timing settings
         run: ./tt/tt_tool.py --harden $TT_ARGS
       - name: Routing and cell summaries
         run: |
@@ -101,7 +101,7 @@ jobs:
 
   viewer:
     needs: [gds, precheck, gl_test]
-    if: github.ref == 'refs/heads/talos_2' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
