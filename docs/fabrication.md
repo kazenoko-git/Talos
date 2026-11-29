@@ -1,6 +1,6 @@
 # Fabrication workflow
 
-The `talos_2` branch runs three GitHub Actions workflows:
+The repository contains three GitHub Actions workflows:
 
 - `test`: reference, spiking engine, SPI/SQI system, portable C driver and
   submission-pin regressions. Publishes the submission waveform and test XML.
@@ -9,9 +9,15 @@ The `talos_2` branch runs three GitHub Actions workflows:
   Deploys the layout viewer only after precheck and gate simulation pass.
 - `docs`: validates `info.yaml` and `docs/info.md`, then builds the datasheet PDF.
 
-The flow preserves the selected 64x8 configuration: cache disabled, quad SRAM,
-2x2 tiles, 25 ns core clock, 5 V supply, nine extracted timing corners. It does
-not change the neuron RTL, frozen image or FPGA pin adapter.
+The selected design is 64×8, INT16 membranes, cache disabled and quad SRAM in 2×2 tiles. `main` selects 5 V / 25 ns (40 MHz); `talos2-3v3` selects 3.3 V / 37.037 ns (approximately 27 MHz). Each supply configuration declares nine extracted timing corners. All three workflow definitions target `main`, `talos2-3v3` and `talos_2`. Only `main` deploys the public layout viewer, preventing alternative builds from replacing it. Check GitHub Actions for the results of each published revision. Submission-pin simulation reads the selected branch clock period from `src/config.json`.
+
+The preserved [5 V CI results](../reports/fabrication-ci-2026-11-28/README.md) and [clean 3.3 V closure/precheck](../reports/voltage-comparison/3v3/closure-27mhz/review.md) remain separate dated evidence.
+
+The voltage variants do not change the neuron RTL, frozen image or FPGA pin adapter.
+
+## Measured core area
+
+The preserved 5 V / 40 MHz CI result reports approximately 113,235 µm² of standard cells (50.62% core utilization). The clean 3.3 V / 27 MHz result reports approximately 136,004 µm² (60.80%). These are standard-cell areas, not free rectangular space or final-chip density. The allocated outline is 711.2 × 325.36 µm. Use the linked reports for exact metrics, corners and artifact hashes; the older planning estimates are [archived](archive/spiking-planning-2026-10-22/README.md).
 
 ## Reproducibility
 
@@ -28,7 +34,7 @@ Upstream GF180 tools generate a 3.3 V `user_config.json`, which takes precedence
 over `src/config.json`. Our explicit `config/gf180-5v.json` changes those generated
 supply/corner entries to the selected 5 V contract. The script checks design
 name, source count, die size, routing layer and 40 MHz settings before doing so.
-It does not alter the shared tools' source or weaken DRC/timing checks.
+The 3.3 V branch uses `config/gf180-3v3.json` and the preserved clean 27 MHz physical settings instead. These are supply characterizations of the same cell family. The script does not alter shared tools or weaken DRC/timing checks.
 
 The default `test/Makefile` runs `test/test_submission.py` on `test/tb.v`.
 `GATES=yes` switches only the design implementation to the routed netlist and
@@ -45,8 +51,7 @@ PATH="$PWD/.venv/bin:$PATH" make -C test
 .venv/bin/python -m cocotb_tools.check_results test/results.xml
 ```
 
-The older dense unit tests remain available with `make -C test DUT=ternary_pe`
-and `DUT=output_scaler`; they are not the submission test.
+The abandoned dense unit tests and their Makefile selectors have been removed locally.
 
 ## Density: what still needs to happen
 
@@ -77,17 +82,19 @@ our isolated tile or the final assembled chip passed density.
 
 For the Hack Club fabrication handoff:
 
-1. Confirm their assembler uses the expected post-precheck GF180 metal-fill
+1. Confirm with the integration team that the final assembly uses a post-precheck GF180 metal-fill
    stage, including fill over/around user macros and the selected metal stack.
 2. Let that stage add legal dummy metal; keep our project tile unmodified unless
-   the assembler requests project-level fill.
+   the integration team requests project-level fill.
 3. Obtain the final assembled-chip geometry, antenna and density results after
    fill. If project-level fill is requested instead, add it with the applicable
    GF180 rules and rerun DRC, extraction and timing before accepting the result.
 
 No dummy metal was added in this task. The five archived density findings are
 retained as evidence, not relabelled as clean. Final assembly signoff remains
-the assembler's responsibility and has not been demonstrated by project CI.
+the final chip integration team's responsibility and has not been demonstrated by project CI.
 
 The carrier's physical SRAM test and electrical design are separate pending
 items. FPGA-local memory tests do not prove those interfaces on a real carrier.
+
+Source formatting and copyright edits change source hashes even when logic tokens match. Preserve archived source manifests; do not relabel the old artifacts as builds of the cleaned source. A fresh submission build must bind its own source hashes and artifacts.
