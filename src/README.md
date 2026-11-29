@@ -1,5 +1,5 @@
-# RTL workspace
+# Spiking RTL workspace
 
-Write Talos 2 RTL here after freezing the numerical contract. No Talos 1 reservoir logic is copied into this project.
+The working source list is `project.v`, `talos_spiking_core.v`, `spiking_engine.v`, `lif_update.v`, `host_spi.v`, and `spi_ram.v`. See [the implementation guide](../docs/spiking-build.md) for the memory format, protocol and limitations. The submission wrapper selects 64 neurons, eight incoming slots, quad SRAM and no cache. One pipelined engine updates persistent external INT16 neuron states and publishes a complete spike bitmap.
 
-Before the first simulation/submission, add the new top-level module (proposed name `tt_um_kazenoko_talos2`), reset/output-enable behavior, `info.yaml`, a reviewed `src/config.json`, the testbench, and matching simulator source lists. The 2×2 area budget is selected; operating frequency and final pin assignments are not yet verified. Do not enable fabrication workflows against an incomplete placeholder design.
+The abandoned dense-accelerator modules and empty compute-core placeholder have been removed. Their history remains in Git.
