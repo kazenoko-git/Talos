@@ -2,8 +2,7 @@
 
 Status: design exploration, 13 October 2026. No Talos 2 RTL or frequency target has been signed off.
 
-Direction update: the user has clarified that a custom carrier board is allowed, with a PCB grant from the HackClub event, and that Talos 2 should be a broadly programmable NPU with potential tiny language-model support. The four-lane reservoir below is now a historical candidate, not the preferred starting architecture. See [the programmable NPU direction](talos2-programmable-npu-direction.md). The Talos 1 measurements remain relevant baseline evidence.
-
+Direction correction, 22 October 2026: Talos 2 must preserve stateful spiking neurons and programmable ternary recurrence. This document preserves the initial candidate and Talos 1 physical evidence; the four-lane arrangement below is an experiment, not a measured final implementation. Use [the current spiking architecture](talos2-spiking-architecture.md), [benchmark review](talos1-benchmark-review.md), and [implementation plan](talos2-implementation-plan.md). Historical 3.3 V timing data below must not be treated as signoff for the newly reported 5 V integration.
 ## Constraints and intent
 
 - Target approximately 64 neurons and better practical performance with microcontroller hosts.
