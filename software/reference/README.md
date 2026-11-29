@@ -1,5 +1,16 @@
-# Reference models and export
+# Reference models & image exporter
 
-The current scalar `spiking_oracle.py` maintains real LIF state and spikes across steps. `spiking_image.py` exports the implemented sparse row-major memory image; `test_spiking_image.py` checks exact bytes. See [the working build](../../docs/spiking-build.md). The abandoned dense oracle and packing helpers have been removed; their history remains in Git.
+Bit-exact software reference for the frozen Talos 2 `SNN-0x21` numerical contract:
 
-Tests: `.venv/bin/python -m pytest -q software/reference/test_spiking_oracle.py software/reference/test_spiking_image.py`. Complete RTL comparisons: `make test-spiking`. Harder temporal/recurrence ablations additionally use NumPy from `scripts/requirements-analysis.txt`.
+- **`spiking_oracle.py`**: Scalar LIF simulator maintaining persistent INT16 membranes, ceil-magnitude shift leak, and previous-step ternary recurrence.
+- **`spiking_image.py`**: Exports validated little-endian 1,152-byte (`64×8`) sparse row-major SRAM images (`512 B` graph + `512 B` params + `128 B` membranes).
+- **`test_spiking_oracle.py` / `test_spiking_image.py`**: Golden-byte and numerical edge-case tests.
+
+Run reference tests:
+
+```sh
+.venv/bin/python -m pytest -q software/reference/test_spiking_oracle.py software/reference/test_spiking_image.py
+make test-spiking   # full RTL vs. software comparisons
+```
+
+See the [numerical contract](../../docs/numerical-contract.md) and [implementation guide](../../docs/spiking-build.md). *(Abandoned dense oracle helpers were removed; Git history preserves them.)*

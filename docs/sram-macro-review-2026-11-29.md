@@ -1,35 +1,31 @@
 # Shared SRAM macro review — 29 November 2026
 
-Inspected `/Users/ivansamuel/Downloads/final-gds-files/`: three GDS/LEF/Verilog macro families and alternative test-chip wrappers. No Liberty timing libraries or electrical datasheet are included.
+Inspected the downloaded shared-chip SRAM macro archive (`final-gds-files/`): three GDS/LEF/Verilog macro families and alternative test-chip wrappers. No Liberty timing libraries or electrical datasheet are included in that archive.
 
 ## Voltage families
 
-The upstream generator at commit `2ce18dbe27df529a08bd67099f419e75fd43b69c` explicitly maps:
+The upstream generator at commit `2ce18dbe27df529a08bd67099f419e75fd43b69c` ([gen_views.py](https://gitlab.com/Chips4Makers/arrakeen-sram-testchip/-/blob/2ce18dbe27df529a08bd67099f419e75fd43b69c/scripts/gen_views.py)) maps:
 
-| Files | Generator description |
+| Macro family | Upstream generator description |
 | --- | --- |
-| TestChip_Blocks | 3.3 V, regular design rules |
-| TestChipR_Blocks | 3.3 V, SRAM-specific design rules (`sram_rules=True`) |
-| TestChip5V_Blocks | 5 V SRAM factories |
+| `TestChip_Blocks` | 3.3 V, regular design rules |
+| `TestChipR_Blocks` | 3.3 V, SRAM-specific design rules (`sram_rules=True`) |
+| `TestChip5V_Blocks` | 5 V SRAM factories |
 
-Source: https://gitlab.com/Chips4Makers/arrakeen-sram-testchip/-/blob/2ce18dbe27df529a08bd67099f419e75fd43b69c/scripts/gen_views.py
+The `R` suffix denotes SRAM-specific design rules, not an on-chip voltage regulator. The upstream README also refers to the third test-chip design as 5.5 V; an electrical operating range still requires a datasheet rather than relying on filenames.
 
-The R family denotes the SRAM-rule variant here, not evidence of a voltage regulator. The upstream README also calls the third test-chip design 5.5 V; an electrical operating range still needs a datasheet, rather than treating filenames as voltage ratings.
+Each family supplies single-port and dual-port macros at `128×8` (128 B), `256×16` (512 B), and `512×32` (2 KiB) with byte write enables. LEF files expose `vdd`/`vss`; functional Verilog models do not establish voltage safety or timing closure.
 
-Each family supplies single-port and dual-port macros at 128×8 (128 bytes), 256×16 (512 bytes), and 512×32 (2 KiB), with byte write enables. LEF exposes vdd/vss; functional models do not establish voltage safety or timing closure.
-
-## Area examples
-
-Single-port 2 KiB LEF outlines:
+## Single-port 2 KiB LEF outlines
 
 | Family | Width × height (µm) |
-| --- | --- |
+| --- | ---: |
 | Base | 569.320 × 245.215 |
 | R | 523.240 × 245.175 |
 | 5V | 724.280 × 356.840 |
 
-These are physical parallel SRAM macros, not drop-in quad-SPI memory devices. The files do not specify the Hack Club shared-chip controller, accessible capacity, pin allocation, or selected supply.
+These are parallel on-die SRAM macros, not drop-in quad-SPI memory devices, and the archive does not specify any shared-chip controller, accessible capacity, pin allocation, or final shuttle supply.
 
-## Talos decision
+## Impact on Talos 2
 
-This archive establishes available macro variants, not the final shared-chip supply. Ask the integrator which macro is selected, the actual Talos tile VPWR voltage, and whether SRAM has a separate supply and level shifting. Keep the existing carrier-board RAM architecture and both voltage-result sets unchanged pending that answer. No RTL, layout, or voltage configuration was changed during this review.
+This macro archive confirms available macro variants, **not** the final shared-chip supply. Talos 2 keeps external carrier-board QSPI SRAM as its frozen baseline and retains both the 5 V (`main`) and 3.3 V (`talos2-3v3`) physical variants for organiser selection. No RTL, layout, or voltage configuration was changed during this review.
