@@ -1,6 +1,6 @@
 # 3.3 V vs 5 V Place-and-Route Comparison (`64×8` Spiking Architecture)
 
-This experiment runs a separate **3.3 V** GF180MCU D place-and-route evaluation of Talos 2's existing **64×8** spiking architecture (`CACHE_NEURONS=0`, quad-SPI SRAM, 2×2 tile `711.2 × 325.36 µm`) targeting **40 MHz (`25 ns`)**, and compares it against the passing **5 V** CI implementation ([run 46164994851](https://github.com/kazenoko-git/Talos/actions/runs/46164994851), archived in [fabrication-ci-2026-11-28](../fabrication-ci-2026-11-28/README.md)).
+This experiment runs a separate **3.3 V** GF180MCU D place-and-route evaluation of Talos 2's existing **64×8** spiking architecture (`CACHE_NEURONS=0`, quad-SPI SRAM, 2×2 tile `711.2 × 325.36 µm`) targeting **40 MHz (`25 ns`)**, and compares it against the passing **5 V** CI implementation ([run 46164994851](https://github.com/kazenoko-git/Talos/actions/runs/46164994851), archived in [fabrication-ci-2026-11-28](../../fabrication-ci-2026-11-28/README.md)).
 
 > [!NOTE]
 > All neuron RTL, pin mappings, tile geometry, and the repository's 5 V submission configuration (`src/config.json`, `config/gf180-5v.json`, `scripts/configure_submission.py`) remain unmodified. This experiment does not establish the shared chip's actual supply voltage; that remains an organizer clarification.

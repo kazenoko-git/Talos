@@ -1,5 +1,9 @@
-# Portable spiking host driver
+# Portable spiking host driver (`SNN-0x21`)
 
-`talos.c` / `talos.h` implement SNN-0x21 with a user-provided mode-0 SPI transfer callback and bounded polling. Upload the image, clear state, launch steps, wait for results and read/acknowledge spikes. See the [protocol](../../docs/spiking-build.md) and [carrier wiring and platform examples](../../hardware/validation.md).
+`talos.c` and `talos.h` implement the Talos 2 host protocol in portable C99 using a caller-supplied SPI Mode-0 transfer callback and bounded polling.
 
-Run `make test-host` for the host register-model regression. Linux replay and Arduino bring-up sources are available; physical MCU/carrier tests remain pending. The real-FPGA RP2350 replay is separate evidence.
+- **Core flow:** Check version (`0x21`) & capabilities (`64×8`) → upload 1,152-byte image → clear neuron state → write 16-bit input frame → start step → poll/wait for IRQ → read 8-byte spike bitmap → acknowledge.
+- **Platform helpers:** `linux_replay.c` (`spidev` replay harness) and Arduino bring-up generator (`scripts/prepare_arduino_bringup.py`).
+- **Regression test:** Run `make test-host` from the repository root to compile and run the host register-model testbench.
+
+See the [host protocol specification](../../docs/spiking-build.md) and [carrier wiring & platform bring-up](../../hardware/validation.md). Physical MCU/carrier testing remains separate from the remote RP2350 FPGA replay.
