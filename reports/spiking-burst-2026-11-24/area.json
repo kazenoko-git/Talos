@@ -1,0 +1,81 @@
+{
+  "results": [
+    {
+      "neurons": 32,
+      "fanin": 8,
+      "area_um2": 74360.20479999999,
+      "area_mm2": 0.0743602048,
+      "cells": {
+        "gf180mcu_fd_sc_mcu7t5v0__inv_1": 180,
+        "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 830,
+        "gf180mcu_fd_sc_mcu7t5v0__xor2_1": 196,
+        "gf180mcu_fd_sc_mcu7t5v0__and2_1": 136,
+        "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 341,
+        "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 324,
+        "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 291,
+        "gf180mcu_fd_sc_mcu7t5v0__or2_1": 74,
+        "gf180mcu_fd_sc_mcu7t5v0__xnor2_1": 56,
+        "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 222,
+        "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1": 418,
+        "gf180mcu_fd_sc_mcu7t5v0__dffsnq_1": 5
+      },
+      "sequential_cells": 423,
+      "command": "read_verilog src/lif_update.v src/spiking_engine.v src/spi_ram.v src/host_spi.v src/talos_spiking_core.v; chparam -set NEURONS 32 -set FANIN 8 talos_spiking_core; synth -flatten -noabc -top talos_spiking_core; dffunmap; dfflibmap -liberty build/area/gf180.lib; abc -liberty build/area/gf180.lib; clean; check; stat -liberty build/area/gf180.lib; write_json build/area/core_32_8.json"
+    },
+    {
+      "neurons": 32,
+      "fanin": 16,
+      "area_um2": 74184.5888,
+      "area_mm2": 0.07418458879999999,
+      "cells": {
+        "gf180mcu_fd_sc_mcu7t5v0__inv_1": 175,
+        "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 829,
+        "gf180mcu_fd_sc_mcu7t5v0__xor2_1": 203,
+        "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 352,
+        "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 297,
+        "gf180mcu_fd_sc_mcu7t5v0__and2_1": 128,
+        "gf180mcu_fd_sc_mcu7t5v0__xnor2_1": 45,
+        "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 297,
+        "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 232,
+        "gf180mcu_fd_sc_mcu7t5v0__or2_1": 79,
+        "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1": 418,
+        "gf180mcu_fd_sc_mcu7t5v0__dffsnq_1": 5
+      },
+      "sequential_cells": 423,
+      "command": "read_verilog src/lif_update.v src/spiking_engine.v src/spi_ram.v src/host_spi.v src/talos_spiking_core.v; chparam -set NEURONS 32 -set FANIN 16 talos_spiking_core; synth -flatten -noabc -top talos_spiking_core; dffunmap; dfflibmap -liberty build/area/gf180.lib; abc -liberty build/area/gf180.lib; clean; check; stat -liberty build/area/gf180.lib; write_json build/area/core_32_16.json"
+    },
+    {
+      "neurons": 64,
+      "fanin": 8,
+      "area_um2": 85094.7328,
+      "area_mm2": 0.0850947328,
+      "cells": {
+        "gf180mcu_fd_sc_mcu7t5v0__inv_1": 211,
+        "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 364,
+        "gf180mcu_fd_sc_mcu7t5v0__xor2_1": 211,
+        "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1017,
+        "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 382,
+        "gf180mcu_fd_sc_mcu7t5v0__and2_1": 122,
+        "gf180mcu_fd_sc_mcu7t5v0__or2_1": 90,
+        "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 364,
+        "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 251,
+        "gf180mcu_fd_sc_mcu7t5v0__xnor2_1": 48,
+        "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1": 482,
+        "gf180mcu_fd_sc_mcu7t5v0__dffsnq_1": 5
+      },
+      "sequential_cells": 487,
+      "command": "read_verilog src/lif_update.v src/spiking_engine.v src/spi_ram.v src/host_spi.v src/talos_spiking_core.v; chparam -set NEURONS 64 -set FANIN 8 talos_spiking_core; synth -flatten -noabc -top talos_spiking_core; dffunmap; dfflibmap -liberty build/area/gf180.lib; abc -liberty build/area/gf180.lib; clean; check; stat -liberty build/area/gf180.lib; write_json build/area/core_64_8.json"
+    }
+  ],
+  "source_sha256": {
+    "lif_update.v": "ced66f120ae9a133866cfb69610c4b5949a5aa483497c0a6559c2ec0a1c29baa",
+    "spiking_engine.v": "8f32a14f60b12e2231501da376356151a64e503d6281071b742061027d36d443",
+    "spi_ram.v": "1917503139a9b00a7bd885763fa48f17812cfc8bc42960cd54c86dde98b9ef3d",
+    "host_spi.v": "3500e7345a4bf744bded419d622a6867f3c84b5563cd19799765bb5adac3d252",
+    "talos_spiking_core.v": "41482e50cb41fd063b8a4f9a7709d02c3074455573fb7d36771201ffda03e5a1"
+  },
+  "liberty_sha256": "3d130919e2648e6b667f708645d1966501b1fb1e0a65e92bde183828b3ba6890",
+  "library_subset": true,
+  "corner": "tt_025C_5v00",
+  "scope": "complete RTL core, no pads/clock tree/place-route/timing closure"
+}
