@@ -1,10 +1,10 @@
 name: test
 on:
   push:
-    branches: [talos_2]
+    branches: [main, talos2-3v3, talos_2]
     paths-ignore: ['reports/**', '**/*.md']
   pull_request:
-    branches: [talos_2]
+    branches: [main, talos2-3v3, talos_2]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
           .venv/bin/pip install -r test/requirements.txt
       - name: Reference and spiking regressions
         run: make test-spiking test-host test-sqi
-      - name: Test submission pins at 40 MHz
+      - name: Test submission pins with branch clock settings
         run: |
           export PATH="$PWD/.venv/bin:$PATH"
           make -C test
