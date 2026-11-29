@@ -56,3 +56,5 @@ PYTHONPATH=. .venv/bin/python scripts/prepare_remote_cases.py
 ```
 
 The board clock was stopped after the completed run. The custom bitstream remains loaded. External SRAM electrical behavior, 40 MHz FPGA operation, carrier integration, ASIC power and a physical full-30k replay are not validated by this run.
+
+![TT FPGA emulation board 4 running Talos 2 bitstream](../../docs/images/fpga-board4.jpg)
