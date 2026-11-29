@@ -3,9 +3,15 @@
 The selected ASIC core is 64×8, cache off, 40 MHz target, quad SRAM at 10 MHz.
 Physical FPGA logic validation has passed on the remote FabricFox board with its RP2350 host. Physical external SRAM, the custom carrier, and ASIC/system power measurements remain pending.
 
+## Electrical boundary
+
+External carrier SRAM is the selected baseline; shared shuttle SRAM is optional. The repository offers 5 V / 40 MHz and 3.3 V / approximately 27 MHz physical variants. Neither variant establishes the eventual shared-chip supply or pad voltage. Confirm the selected tile and I/O rails before choosing translators or wiring the carrier. FPGA GPIO follows the FPGA board's own specification.
+
 ## Remote FPGA
 
 Hack Club recommends [fpgas.online](https://fpgas.online/). Its Tiny Tapeout FPGA service has a custom iCE40UP5K upload flow and available no-login board pages. See the [FabricFox build and replay instructions](../fpga/fabricfox/README.md). The selected Talos build fits, passes FPGA place/route at 20 MHz, and passed all 22 local emulator replay episodes. Arc successfully uploaded the Talos bitstream. All 22 representative sequences passed on the physical board at a reported 20 MHz, with all 1606 spike vectors and query/final membrane values matching software; the first sequence also checked every membrane after every step.
+
+The later [704-episode physical replay](../reports/fpga-fabricfox-batch/README.md) also matched software.
 
 The initial FPGA build uses a 2 KiB FPGA-local SRAM emulator around the unchanged ASIC RTL. The physical replay validates synthesized logic and the real host GPIO/SPI connection. External 23LC1024 wiring/electrical timing and the carrier still require a board with that physical memory attached. FPGA power is not fabricated ASIC power.
 

@@ -1,5 +1,5 @@
-# Integer reference and exporter
+# Reference models and export
 
-First deliverable: an independent unpacked ternary matrix-vector oracle with signed INT8 inputs, INT32 accumulation/bias, and explicitly defined output rounding/saturation.
+The current scalar `spiking_oracle.py` maintains real LIF state and spikes across steps. `spiking_image.py` exports the implemented sparse row-major memory image; `test_spiking_image.py` checks exact bytes. See [the working build](../../docs/spiking-build.md). The abandoned dense oracle and packing helpers have been removed; their history remains in Git.
 
-Then add the tiled packed representation and verify exact agreement with the oracle. Include a 5-output × 65-input case, −128 negation, bias applied once across chunks, invalid weight codes, output tails, and saturation boundaries. Keep direct mathematical evaluation independent of the RTL traversal.
+Tests: `.venv/bin/python -m pytest -q software/reference/test_spiking_oracle.py software/reference/test_spiking_image.py`. Complete RTL comparisons: `make test-spiking`. Harder temporal/recurrence ablations additionally use NumPy from `scripts/requirements-analysis.txt`.
