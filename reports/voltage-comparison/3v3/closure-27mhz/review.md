@@ -1,7 +1,12 @@
 # Independent verification — 29 November 2026
 
-**Verdict: nine-corner 27 MHz timing/electrical closure verified; full official
-precheck coverage is not established by the archived run.**
+**Initial review verdict: nine-corner 27 MHz timing/electrical closure verified; full official
+precheck coverage was not established by the archived `54435919` run.**
+
+**Corrected precheck update (resolved 29 November 2026): official Tiny Tapeout precheck
+with the action-pinned `e8daeda7` PDK deck passed all 12 checks across 739 geometry
+categories and 24 antenna categories on the unchanged closure GDS.** See the
+addendum below and [precheck-compatible/README.md](precheck-compatible/README.md).
 
 ## Checks performed
 
@@ -69,3 +74,17 @@ it is not a replacement for validating official precheck compatibility.
 The timing, slew and functional results above remain useful. Do not label this
 candidate fully prechecked until the corrected run completes. Final chip-wide
 metal density and the actual shared-chip supply remain separate confirmations.
+
+## Resolution addendum — 29 November 2026
+
+Follow-up executed cleanly under [precheck-compatible/](precheck-compatible/README.md):
+- Verified input artifact SHA256 hashes (`sources.sha256` and `artifacts.sha256`) unchanged; retained PnR PDK (`54435919abffb937387ec956209f9cf5fd2dfbee`) intact.
+- Inspected pinned `TinyTapeout/tt-gds-action@df73a1e7b52e940423ff55f9354b2b8140d38cb7` (`precheck/action.yml`) and separately staged its selected `gf180mcuD` revision `e8daeda73ca8f5814dbc0b11d1d05802251a3750` (`common.tar.zst` SHA256 `d7e4295eee4060d562527f84988b054f8123a2992b8d6d3884b09439b61e8e33`), whose `gf180mcu.drc` (`992ed4...`) accepts `variant`, `decks`, and `threads`.
+- Reran pinned `tt-support-tools` `21568ef7dc774bfadfd3ff6793f36f8437d088b2` precheck (`KLayout 0.30.7`, `klayout_py 0.30.14`, `gdstk 0.9.52`, `yowasp-yosys 0.63`) on the exact unchanged closure GDS, LEF, powered netlist, and `info.yaml`.
+- All **12/12** checks passed with zero errors or warnings in [precheck.log](precheck-compatible/precheck.log): `KLayout GF180MCU DRC` (`51.83 s`, connectivity enabled, `metal_top=11K`, `metal_level=5LM`, **739** categories, **0** violations) and `Antenna check` (`8.37 s`, `13` antenna decks, **24** `ANT.*` categories, **0** violations), plus pin-label overlap (`33` checks), zero-area (`0`), pin, boundary, power-pin, layer, cell-name, analog-pin, and Verilog syntax checks.
+
+Separate conclusions remain:
+1. Nine-corner 27 MHz timing/electrical closure (`+2.04236 ns` setup, `+0.17129 ns` hold, 0/0/0 slew/fanout/cap violations).
+2. Corrected official Tiny Tapeout GF180 project precheck (`12/12` passed across 739 geometry + 24 antenna categories).
+3. Final assembled-chip metal density (excluded by project precheck `decks=all,-density,-antenna`; deferred to chip-finishing dummy fill).
+4. Shared-chip actual supply voltage (unresolved organizer clarification).

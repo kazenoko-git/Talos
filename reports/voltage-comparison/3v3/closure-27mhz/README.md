@@ -1,11 +1,10 @@
 # 3.3 V @ 27 MHz Closure Report (`closure-27mhz`, 64×8)
 
-> [!WARNING]
-> Independent review on 29 November verified timing and electrical closure,
-> but found a precheck-driver/PDK-deck interface mismatch. The archived 12/12
-> precheck result does **not** establish full geometry/antenna coverage.
-> See [verification findings and required rerun](review.md). The original
-> experiment's claims and raw reports are retained below for traceability.
+> [!NOTE]
+> **Status Update (29 November 2026 — Compatible Precheck Rerun Complete)**:
+> - Independent review identified that the original precheck run (`54435919...` PDK deck) had a driver/deck flag mismatch (`15` categories only; historical reports retained in [precheck.md](precheck.md)).
+> - **Corrected official precheck** ([precheck-compatible/README.md](precheck-compatible/README.md)) against the exact unchanged `closure-27mhz` GDS using the action-pinned `e8daeda73ca8f5814dbc0b11d1d05802251a3750` `gf180mcuD` deck **passed 12/12 checks**, executing `739` FEOL/BEOL/connectivity/off-grid geometry categories (`0` violations) and `24` dedicated antenna categories (`0` violations).
+> - See [review.md](review.md) for both the initial finding and corrected verification status.
 
 This isolated experiment closes the **3.3 V, 27.0 MHz (`37.037 ns`)**, **64×8** GF180MCU D candidate (`CACHE_NEURONS=0`, quad-SPI SRAM, 2×2 tile `711.2 × 325.36 µm`) by eliminating all 33 slew violations from [verify-27mhz](../verify-27mhz-metrics.json), enforcing setup, hold, slew, and capacitance checks across **all nine extracted corners** in LibreLane `resolved.json`, passing the **official Tiny Tapeout GF180 precheck** (`12/12`), and passing the submission gate-level test.
 
@@ -30,7 +29,7 @@ This isolated experiment closes the **3.3 V, 27.0 MHz (`37.037 ns`)**, **64×8**
 | Max capacitance violations | 0 | **0** (all 9 corners) |
 | Stdcell area / core utilization | 117,948 µm² / 52.73% (5,535 cells) | 136,004 µm² / 60.80% (5,569 cells) |
 | PnR routing DRC / Magic DRC / Antenna / LVS | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
-| Official TT GF180 precheck (`gf180mcuD`) | Not run on `verify-27mhz` | **Passed (12/12)** ([precheck.md](precheck.md); density deferred) |
+| Official TT GF180 precheck (`gf180mcuD`) | Not run on `verify-27mhz` | **Passed (12/12)** ([precheck-compatible/](precheck-compatible/README.md), 739 DRC + 24 ANT categories; density deferred; historical mismatched run in [precheck.md](precheck.md)) |
 | Submission gate-level test (`GATES=yes`) | Not run on `verify-27mhz` | **Passed (1/1)**, functional `#1` delay ([gate-level.xml](gate-level.xml)) |
 | Independent acceptance validation | Fails 7 checks | **Passed** ([acceptance-check.txt](acceptance-check.txt)) |
 
@@ -93,24 +92,18 @@ The independent acceptance validator ([verify_metrics.py](verify_metrics.py)) ve
 
 Executed the pinned Tiny Tapeout precheck (`TinyTapeout/tt-support-tools` commit `21568ef7dc774bfadfd3ff6793f36f8437d088b2`, referenced by `TinyTapeout/tt-gds-action` `df73a1e7b52e940423ff55f9354b2b8140d38cb7` in [.github/workflows/gds.yaml](../../../../.github/workflows/gds.yaml)) against the staged `tt_submission` deliverables (`tt_um_kazenoko_talos2.{gds,lef,v}` using the powered netlist `.pnl.v` and root `info.yaml`).
 
-- **Result**: **12 / 12 checks passed** ([precheck.md](precheck.md), [precheck.xml](precheck.xml)):
-  - `KLayout pin label overlapping drawing` ✅
-  - `KLayout zero area` ✅
-  - `KLayout Checks` (top macro name, forbidden layers, `prBoundary`) ✅
-  - `Pin check` ✅
-  - `Boundary check` ✅
-  - `Power pin check` ✅
-  - `Layer check` ✅
-  - `Cell name check` ✅
-  - `KLayout GF180MCU DRC` ✅ ([precheck-drc-gf180mcuD.xml](precheck-drc-gf180mcuD.xml), 0 items)
-  - `Antenna check` ✅ ([precheck-drc-antenna.xml](precheck-drc-antenna.xml), 0 items)
-  - `Analog pin check` ✅
-  - `Verilog syntax check` (`yowasp-yosys 0.63`) ✅
+- **Corrected Compatible-PDK Run ([precheck-compatible/](precheck-compatible/README.md)) — 12 / 12 Passed**:
+  Using a separately staged copy of the action-selected `gf180mcuD` revision `e8daeda73ca8f5814dbc0b11d1d05802251a3750` (whose `RuleFramework` `gf180mcu.drc` accepts `variant`, `decks`, and `threads`), all 12 checks in [precheck-compatible/results.md](precheck-compatible/results.md) and [precheck-compatible/results.xml](precheck-compatible/results.xml) passed with zero errors/warnings in [precheck-compatible/precheck.log](precheck-compatible/precheck.log):
+  - `KLayout GF180MCU DRC` ✅ (`51.83 s`, connectivity enabled, `metal_top=11K`, `metal_level=5LM`, **739** rule categories across FEOL/BEOL/connectivity/off-grid, **0** violations; [drc_gf180mcuD.xml](precheck-compatible/drc_gf180mcuD.xml))
+  - `Antenna check` ✅ (`8.37 s`, 13 antenna decks, **24** `ANT.*` categories, **0** violations; [drc_antenna.xml](precheck-compatible/drc_antenna.xml))
+  - `KLayout pin label overlapping drawing` ✅ (`33` checks), `KLayout zero area` ✅ (`0` shapes), `KLayout Checks` ✅, `Pin check` ✅, `Boundary check` ✅, `Power pin check` ✅, `Layer check` ✅, `Cell name check` ✅, `Analog pin check` ✅, and `Verilog syntax check` (`yowasp-yosys 0.63`) ✅.
+- **Historical Initial Run ([precheck.md](precheck.md), [precheck.xml](precheck.xml))**:
+  Retained for traceability; ran against the PnR PDK (`54435919abffb937387ec956209f9cf5fd2dfbee`) whose older `gf180mcu.drc` ignored `decks`/`variant`, resulting in identical 15-category (`MIMTM.*`/`DE.*`) geometry and antenna XMLs.
 
 > [!IMPORTANT]
-> **Metal Density & Tool/PDK Environment Caveats**:
+> **Metal Density & Separate Conclusions**:
 > 1. Per upstream `precheck.py` (`klayout_gf180mcuD_drc` with `decks="all,-density,-antenna"`), **the official Tiny Tapeout project precheck defers metal density checks**, because user tiles rely on chip-level dummy metal fill inserted after project submission; precheck passing does **not** verify final assembled-chip density.
-> 2. Precheck ran using the installed `open_pdks` `gf180mcuD` revision `54435919abffb937387ec956209f9cf5fd2dfbee` (same PDK snapshot used for LibreLane PnR/signoff) with `KLayout 0.30.7`, Python `klayout 0.30.14`, `gdstk 0.9.52`, and `yowasp-yosys 0.63`. Note that `.github/workflows/gds.yaml` -> `precheck/action.yml` pins `PDK_VERSION=e8daeda73ca8f5814dbc0b11d1d05802251a3750` and `default.nix` specifies KLayout `0.30.4` / Magic `8.3.568` for CI runners.
+> 2. Corrected precheck ran using `open_pdks` `gf180mcuD` revision `e8daeda73ca8f5814dbc0b11d1d05802251a3750` (`KLayout 0.30.7`, Python `klayout 0.30.14`, `gdstk 0.9.52`, `yowasp-yosys 0.63`), while CI `default.nix` specifies `KLayout 0.30.4` / `Magic 8.3.568`. Keep nine-corner 27 MHz timing closure, corrected project precheck, final assembled-chip density, and the shared-chip supply voltage distinct.
 
 ---
 
@@ -132,7 +125,7 @@ Executed [test/test_submission.py](../../../../test/test_submission.py) (`GATES=
 ## 6. Tools, Hashes, and Reproduction Commands
 
 - **PnR tools**: LibreLane `v3.0.17`, OpenROAD `dcf36133a369abc8f3c5e5738cd4d82e4903c0e0`, Yosys `0.62`, Magic `8.3.623`, KLayout `0.30.7`, Verilator `5.044`.
-- **PDK**: `gf180mcuD`, `open_pdks` `54435919abffb937387ec956209f9cf5fd2dfbee`.
+- **PDKs**: PnR/signoff `gf180mcuD` `open_pdks` `54435919abffb937387ec956209f9cf5fd2dfbee`; corrected official precheck `gf180mcuD` `e8daeda73ca8f5814dbc0b11d1d05802251a3750` (staged separately, see [precheck-compatible/deck.sha256](precheck-compatible/deck.sha256)).
 - **Pinned precheck sources**: `TinyTapeout/tt-support-tools` `21568ef7dc774bfadfd3ff6793f36f8437d088b2`, `TinyTapeout/tt-gds-action` `df73a1e7b52e940423ff55f9354b2b8140d38cb7`.
 - **Hashes**: [sources.sha256](sources.sha256) (matches unmodified RTL/config), [artifacts.sha256](artifacts.sha256) (built GDS, LEF, netlists, DEF, SPEFs, `resolved.json`, `metrics.json` archived under ignored `build/pnr/voltage-comparison/3v3/closure-27mhz/`).
 
@@ -150,9 +143,9 @@ Executed [test/test_submission.py](../../../../test/test_submission.py) (`GATES=
      --resolved build/pnr/voltage-comparison/3v3/closure-27mhz/runs/wokwi/resolved.json \
      --metrics build/pnr/voltage-comparison/3v3/closure-27mhz/runs/wokwi/final/metrics.json
    ```
-3. **Run official Tiny Tapeout GF180 precheck** (from `tt/precheck` with `runs/wokwi/final/{gds,lef}` + powered `pnl/*.pnl.v` copied as `<top>.v` alongside project `info.yaml`):
+3. **Run official Tiny Tapeout GF180 precheck** (from `tt/precheck` with `runs/wokwi/final/{gds,lef}` + powered `pnl/*.pnl.v` copied as `<top>.v` alongside project `info.yaml`, using the compatible `e8daeda7` PDK staged separately):
    ```sh
-   PDK_ROOT=/home/ivansamuel.guest/.ciel PDK=gf180mcuD \
+   PDK_ROOT=/home/ivansamuel.guest/pnr/precheck-pinned/pdk-e8daeda7 PDK=gf180mcuD \
    python3 precheck.py --gds <tt_submission>/tt_um_kazenoko_talos2.gds --tech gf180mcuD
    ```
 4. **Run gate-level submission test on macOS host**:
