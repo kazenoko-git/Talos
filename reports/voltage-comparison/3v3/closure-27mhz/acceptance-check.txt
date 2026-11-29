@@ -1,0 +1,1 @@
+VALIDATION PASSED: all 9 corners enforced in resolved config; all setup/hold >= 0 and all slew/cap/fanout/DRC/antenna/LVS == 0.

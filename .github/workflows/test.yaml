@@ -1,0 +1,41 @@
+name: test
+on:
+  push:
+    branches: [talos_2]
+    paths-ignore: ['reports/**', '**/*.md']
+  pull_request:
+    branches: [talos_2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install simulation dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+          python -m venv .venv
+          .venv/bin/pip install -r test/requirements.txt
+      - name: Reference and spiking regressions
+        run: make test-spiking test-host test-sqi
+      - name: Test submission pins at 40 MHz
+        run: |
+          export PATH="$PWD/.venv/bin:$PATH"
+          make -C test
+          python -m cocotb_tools.check_results test/results.xml
+      - name: Retain waveforms and test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: |
+            test/tb.fst
+            test/results.xml
+            build/**/results.xml

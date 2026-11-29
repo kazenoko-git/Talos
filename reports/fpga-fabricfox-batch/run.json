@@ -1,0 +1,13 @@
+{
+  "board": "fpga-4",
+  "design": "tt_um_talos2_spi456",
+  "core_clock_hz": 20000000,
+  "host_spi_hz": 250000,
+  "image_sha256": "9b1ea257a58fb12e97ea252f2a724d3efe6ef98f9e0586d0250837f8c25d4d2c",
+  "manifest_sha256": "839934ff5cfdd700c96a0d7e5946d69aca529aef4b8a3f1b8e714a8b3792e655",
+  "bitstream_sha256": "bda56f970500cdad2f8e8e351e2668ef65bdb1f46f458a7e9875dd1d250f4377",
+  "wall_seconds": 658.5161217909772,
+  "complete": true,
+  "episodes": 704,
+  "steps": 51392
+}

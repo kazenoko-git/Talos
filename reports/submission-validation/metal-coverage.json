@@ -1,0 +1,38 @@
+{
+  "gds_sha256": "31e81142eca9211e3f04dfbde248a42f2d99e285db743551996c086530f7e3a7",
+  "top": "tt_um_kazenoko_talos2",
+  "klayout_version": "0.29.12",
+  "die_area_um2": 231396.032,
+  "method": "Hierarchical drawn-metal polygon union, clipped to whole tile bounding box; no dummy fill added.",
+  "scope": "Coverage measurement of archived tile, not a new DRC run or final chip density signoff.",
+  "layers": [
+    {
+      "layer": "Metal1",
+      "gds_layer": 34,
+      "datatype": 0,
+      "area_um2": 84873.81097500001,
+      "die_coverage_pct": 36.67902610145018
+    },
+    {
+      "layer": "Metal2",
+      "gds_layer": 36,
+      "datatype": 0,
+      "area_um2": 22433.6472,
+      "die_coverage_pct": 9.694914388160294
+    },
+    {
+      "layer": "Metal3",
+      "gds_layer": 42,
+      "datatype": 0,
+      "area_um2": 21612.463600000003,
+      "die_coverage_pct": 9.340032071077173
+    },
+    {
+      "layer": "Metal4",
+      "gds_layer": 46,
+      "datatype": 0,
+      "area_um2": 19253.393600000003,
+      "die_coverage_pct": 8.320537493054331
+    }
+  ]
+}

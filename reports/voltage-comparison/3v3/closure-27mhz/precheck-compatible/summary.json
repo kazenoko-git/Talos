@@ -1,0 +1,133 @@
+{
+  "driver_repo": "TinyTapeout/tt-support-tools",
+  "driver_commit": "21568ef7dc774bfadfd3ff6793f36f8437d088b2",
+  "action_repo": "TinyTapeout/tt-gds-action",
+  "action_commit": "df73a1e7b52e940423ff55f9354b2b8140d38cb7",
+  "pdk": "gf180mcuD",
+  "pdk_version": "e8daeda73ca8f5814dbc0b11d1d05802251a3750",
+  "common_tar_zst_sha256": "d7e4295eee4060d562527f84988b054f8123a2992b8d6d3884b09439b61e8e33",
+  "tools": {
+    "klayout": "0.30.7",
+    "klayout_python": "0.30.14",
+    "gdstk": "0.9.52",
+    "yowasp_yosys": "0.63 (git sha1 70a11c6bf)"
+  },
+  "input_sha256": {
+    "info.yaml": "03569f60730d07b7b29a422654af4cd75ce48929983864ab17140cc0bd90e231",
+    "tt_um_kazenoko_talos2.gds": "ea5f5be7108661b67d1c00f14956f7b817751593037ac4b683851ba738a8a319",
+    "tt_um_kazenoko_talos2.lef": "0d4d4b95c9d8711eb80691f83db9a9a72a41ae555fdeb150d0f6973e54be0bb2",
+    "tt_um_kazenoko_talos2.pnl.v": "47c6323a2305c9ff2d024e819bb90ae58a126358765603e0171397db66befda8"
+  },
+  "checks": [
+    {
+      "name": "KLayout pin label overlapping drawing",
+      "time_s": 0.9,
+      "passed": true
+    },
+    {
+      "name": "KLayout zero area",
+      "time_s": 0.91,
+      "passed": true
+    },
+    {
+      "name": "KLayout Checks",
+      "time_s": 0.02,
+      "passed": true
+    },
+    {
+      "name": "Pin check",
+      "time_s": 0.02,
+      "passed": true
+    },
+    {
+      "name": "Boundary check",
+      "time_s": 0.02,
+      "passed": true
+    },
+    {
+      "name": "Power pin check",
+      "time_s": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Layer check",
+      "time_s": 0.01,
+      "passed": true
+    },
+    {
+      "name": "Cell name check",
+      "time_s": 0.01,
+      "passed": true
+    },
+    {
+      "name": "KLayout GF180MCU DRC",
+      "time_s": 51.83,
+      "passed": true
+    },
+    {
+      "name": "Antenna check",
+      "time_s": 8.37,
+      "passed": true
+    },
+    {
+      "name": "Analog pin check",
+      "time_s": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Verilog syntax check",
+      "time_s": 0.71,
+      "passed": true
+    }
+  ],
+  "rule_coverage": {
+    "drc_gf180mcuD": {
+      "decks_arg": "all,-density,-antenna",
+      "variant_arg": "gf180mcuD",
+      "metal_level": "5LM",
+      "metal_top": "11K",
+      "connectivity_enabled": true,
+      "categories_count": 739,
+      "items_count": 0
+    },
+    "drc_antenna": {
+      "decks_arg": "antenna",
+      "categories_count": 24,
+      "items_count": 0,
+      "categories": [
+        "ANT.8",
+        "ANT.16_i_ANT.2",
+        "ANT.16_ii_ANT.2",
+        "ANT.16_i_ANT.3",
+        "ANT.16_ii_ANT.3",
+        "ANT.16_i_ANT.4",
+        "ANT.16_ii_ANT.4",
+        "ANT.16_i_ANT.5",
+        "ANT.16_ii_ANT.5",
+        "ANT.16_iii_ANT.14_M4_MIMB",
+        "ANT.16_i_ANT.6",
+        "ANT.16_ii_ANT.6",
+        "ANT.16_iii_ANT.14_M5_MIMB",
+        "ANT.1",
+        "ANT.16_i_ANT.9",
+        "ANT.16_ii_ANT.9",
+        "ANT.16_i_ANT.10",
+        "ANT.16_ii_ANT.10",
+        "ANT.16_i_ANT.11",
+        "ANT.16_ii_ANT.11",
+        "ANT.16_iii_ANT.15_V3_MIMB",
+        "ANT.16_i_ANT.12",
+        "ANT.16_ii_ANT.12",
+        "ANT.16_iii_ANT.15_V4_MIMB"
+      ]
+    },
+    "drc_pin_label_purposes_overlapping_drawing": {
+      "items_count": 0
+    },
+    "drc_zero_area": {
+      "items_count": 0
+    },
+    "executed_deck_count": 176
+  },
+  "metal_density_excluded_by_precheck": true
+}

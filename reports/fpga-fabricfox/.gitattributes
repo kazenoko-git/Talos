@@ -1,0 +1,5 @@
+# Preserve raw serial bytes, including CRLF, ANSI codes and REPL control bytes.
+finish.log binary
+image-readback.log binary
+initial-pin-contention.log binary
+transcripts/*.log binary

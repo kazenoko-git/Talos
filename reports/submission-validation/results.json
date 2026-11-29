@@ -1,0 +1,76 @@
+{
+  "source_hashes": {
+    "src/host_spi.v": {
+      "expected": "3500e7345a4bf744bded419d622a6867f3c84b5563cd19799765bb5adac3d252",
+      "current": "3500e7345a4bf744bded419d622a6867f3c84b5563cd19799765bb5adac3d252",
+      "matches": true
+    },
+    "src/lif_update.v": {
+      "expected": "ea685f3865ca3289abd560385cc9da4fb986200f1122b69f3569c24b155b4757",
+      "current": "ea685f3865ca3289abd560385cc9da4fb986200f1122b69f3569c24b155b4757",
+      "matches": true
+    },
+    "src/project.v": {
+      "expected": "6e085c19ad6aaa07ca30ecdc0a089b86506844509e3db4bd2c0bfe7d5050e8f8",
+      "current": "6e085c19ad6aaa07ca30ecdc0a089b86506844509e3db4bd2c0bfe7d5050e8f8",
+      "matches": true
+    },
+    "src/spi_ram.v": {
+      "expected": "5669756923b4dce1cbcfc074bfa08bb27e54479d65863cf0652e8452120da6e7",
+      "current": "5669756923b4dce1cbcfc074bfa08bb27e54479d65863cf0652e8452120da6e7",
+      "matches": true
+    },
+    "src/spiking_engine.v": {
+      "expected": "6802a966fa80300b53d44aeea18d0c884ac67e5c7590f65711f7696678efcb78",
+      "current": "6802a966fa80300b53d44aeea18d0c884ac67e5c7590f65711f7696678efcb78",
+      "matches": true
+    },
+    "src/talos_spiking_core.v": {
+      "expected": "db4fd74c0921ed961533ddd1713543328c207d53613e91840ded08bb63eb92dd",
+      "current": "db4fd74c0921ed961533ddd1713543328c207d53613e91840ded08bb63eb92dd",
+      "matches": true
+    }
+  },
+  "gds_sha256": "31e81142eca9211e3f04dfbde248a42f2d99e285db743551996c086530f7e3a7",
+  "klayout": {
+    "tt_um_kazenoko_talos2_antenna": {
+      "items": 0,
+      "categories": {},
+      "sha256": "bd5c58cd95eef10fcf9e527825aac6b391dc20ed9cb020899e9a99d87757a562"
+    },
+    "tt_um_kazenoko_talos2_density": {
+      "items": 5,
+      "categories": {
+        "M2.4": 1,
+        "M3.4": 1,
+        "M4.4": 1,
+        "M5.4": 1,
+        "MT.3": 1
+      },
+      "sha256": "b10f5588c2663098bfefc49a3cfe8c3355266f3e1c85aae118f341050d4560a9"
+    },
+    "tt_um_kazenoko_talos2_main": {
+      "items": 0,
+      "categories": {},
+      "sha256": "2d087e2c2623e40e2448da60c3ccce16a16199391ea8f36c0526a315bd70519d"
+    }
+  },
+  "core_clock_hz": 40000000,
+  "approved_for_fabrication": false,
+  "density_scope": {
+    "standalone_tile_clean": false,
+    "upstream_project_precheck_excludes_density": true,
+    "reason": "Tiny Tapeout adds metal fill after project precheck; final assembly must be checked.",
+    "upstream_tools_commit": "21568ef7dc774bfadfd3ff6793f36f8437d088b2",
+    "final_assembly_density_verified": false
+  },
+  "physical_fpga_report": "reports/fpga-fabricfox-batch/results.json",
+  "open_checks": [
+    "Confirm Hack Club uses the post-precheck metal-fill flow and obtain final assembled-chip density DRC.",
+    "Confirm organizer submission flow, module pinout, and carrier electrical requirements.",
+    "Validate physical external SRAM and carrier wiring; FPGA-local memory replay is complete."
+  ],
+  "post_fabrication_checks": [
+    "Measure real ASIC/board power and host performance after hardware is available."
+  ]
+}

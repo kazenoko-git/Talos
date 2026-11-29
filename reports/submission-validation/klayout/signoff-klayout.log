@@ -1,0 +1,873 @@
+/home/ivansamuel.guest/.ciel/gf180mcuD/libs.tech/klayout/tech/drc/run_drc.py:698: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now_str = datetime.utcnow().strftime("drc_run_%Y_%m_%d_%H_%M_%S")
+27-Nov-2026 23:02:34 | INFO    | Your Klayout version is: KLayout 0.30.7
+27-Nov-2026 23:02:34 | INFO    | Running Global Foundries 180nm MCU /home/ivansamuel.guest/pnr/edge40/64x8/runs/wokwi/final/gds/tt_um_kazenoko_talos2.gds checks on design antenna on cell tt_um_kazenoko_talos2:
+2026-11-27 23:02:36 +0530: Memory Usage (408892K) : Starting running GF180MCU Klayout DRC runset on /home/ivansamuel.guest/pnr/edge40/64x8/runs/wokwi/final/gds/tt_um_kazenoko_talos2.gds
+2026-11-27 23:02:36 +0530: Memory Usage (408892K) : Ruby Version for klayout: 3.3.10
+2026-11-27 23:02:36 +0530: Memory Usage (417980K) : Loading database to memory is complete.
+2026-11-27 23:02:36 +0530: Memory Usage (417980K) : GF180MCU Klayout antenna DRC runset output at: /home/ivansamuel.guest/pnr/signoff-klayout/tt_um_kazenoko_talos2_antenna.lyrdb
+2026-11-27 23:02:36 +0530: Memory Usage (417980K) : Evaluate switches.
+2026-11-27 23:02:36 +0530: Memory Usage (417980K) : Number of threads to use 4
+2026-11-27 23:02:36 +0530: Memory Usage (417980K) : Verbose mode: false
+2026-11-27 23:02:36 +0530: Memory Usage (417980K) : deep mode is enabled.
+2026-11-27 23:02:36 +0530: Memory Usage (417980K) : METAL_TOP Selected is 11K
+2026-11-27 23:02:36 +0530: Memory Usage (417980K) : METAL_STACK Selected is 5LM
+2026-11-27 23:02:36 +0530: Memory Usage (417980K) : MIM Option selected: B
+2026-11-27 23:02:36 +0530: Memory Usage (417980K) : Read in polygons from layers.
+2026-11-27 23:02:36 +0530: Memory Usage (419772K) : nwell has 11550 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (419900K) : comp has 37266 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (419900K) : dualgate has 11550 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (420028K) : poly2 has 47089 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (420156K) : nplus has 11550 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (420156K) : pplus has 13166 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (420284K) : contact has 197066 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (420796K) : metal1 has 129687 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (420796K) : metal1_label has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (420796K) : metal1_slot has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (420924K) : metal1_blk has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (421564K) : via1 has 17144 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (421820K) : metal2 has 15516 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (421820K) : metal2_label has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (421948K) : metal2_slot has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (421948K) : metal2_blk has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (422332K) : via2 has 15275 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (422588K) : metal3 has 6424 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (422588K) : metal3_label has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (422716K) : metal3_slot has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (422716K) : metal3_blk has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (422844K) : via3 has 4702 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (422972K) : metal4 has 191 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (422972K) : metal4_label has 79 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (422972K) : metal4_slot has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (422972K) : metal4_blk has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (423100K) : via4 has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (423100K) : metal5 has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (423100K) : metal5_label has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (423228K) : metal5_slot has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (423228K) : metal5_blk has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (423228K) : res_mk has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (423356K) : fusetop has 0 polygons
+2026-11-27 23:02:36 +0530: Memory Usage (423356K) : No polygons on fusetop layer, MIM antenna checks will be skipped.
+2026-11-27 23:02:36 +0530: Memory Usage (423356K) : Starting GF180MCU ANTENNA layer derivations.
+2026-11-27 23:02:37 +0530: Memory Usage (441276K) : No polygons on thin_gate derived layer, thin gates antenna checks will be skipped.
+2026-11-27 23:02:37 +0530: Memory Usage (441916K) : Starting GF180MCU ANTENNA DRC rules.
+2026-11-27 23:02:37 +0530: Memory Usage (441916K) : Construct connectivity for POLY
+2026-11-27 23:02:37 +0530: Memory Usage (441916K) : Executing rule ANT.1
+2026-11-27 23:02:37 +0530: Memory Usage (442044K) : Construct connectivity for CONTACT
+2026-11-27 23:02:37 +0530: Memory Usage (442044K) : Executing rule ANT.8
+2026-11-27 23:02:37 +0530: Memory Usage (449596K) : Construct connectivity for METAL1
+2026-11-27 23:02:38 +0530: Memory Usage (449596K) : Executing rule ANT.16_ii_ANT.2
+2026-11-27 23:02:39 +0530: Memory Usage (473532K) : Construct connectivity for VIA1
+2026-11-27 23:02:39 +0530: Memory Usage (471240K) : Executing rule ANT.16_ii_ANT.9
+2026-11-27 23:02:40 +0530: Memory Usage (474696K) : Construct connectivity for METAL2
+2026-11-27 23:02:40 +0530: Memory Usage (474696K) : Executing rule ANT.16_ii_ANT.3
+2026-11-27 23:02:41 +0530: Memory Usage (475592K) : Construct connectivity for VIA2
+2026-11-27 23:02:41 +0530: Memory Usage (475592K) : Executing rule ANT.16_ii_ANT.10
+2026-11-27 23:02:42 +0530: Memory Usage (478920K) : Construct connectivity for METAL3
+2026-11-27 23:02:42 +0530: Memory Usage (478920K) : Executing rule ANT.16_ii_ANT.4
+2026-11-27 23:02:44 +0530: Memory Usage (478920K) : Construct connectivity for VIA3
+2026-11-27 23:02:44 +0530: Memory Usage (478920K) : Executing rule ANT.16_ii_ANT.11
+2026-11-27 23:02:45 +0530: Memory Usage (478920K) : Construct connectivity for METAL4
+2026-11-27 23:02:45 +0530: Memory Usage (478920K) : Executing rule ANT.16_ii_ANT.5
+2026-11-27 23:02:48 +0530: Memory Usage (478920K) : Construct connectivity for VIA4
+2026-11-27 23:02:48 +0530: Memory Usage (478920K) : Executing rule ANT.16_ii_ANT.12
+2026-11-27 23:02:50 +0530: Memory Usage (478920K) : Construct connectivity for METAL5
+2026-11-27 23:02:50 +0530: Memory Usage (478920K) : Executing rule ANT.16_ii_ANT.7
+2026-11-27 23:02:51 +0530: Memory Usage (478920K) : Antenna DRC total Run time: 15.303168989 seconds
+27-Nov-2026 23:02:52 | INFO    | Running Global Foundries 180nm MCU /home/ivansamuel.guest/pnr/edge40/64x8/runs/wokwi/final/gds/tt_um_kazenoko_talos2.gds checks on design density on cell tt_um_kazenoko_talos2:
+2026-11-27 23:02:52 +0530: Memory Usage (409152K) : Starting running GF180MCU Klayout DRC runset on /home/ivansamuel.guest/pnr/edge40/64x8/runs/wokwi/final/gds/tt_um_kazenoko_talos2.gds
+2026-11-27 23:02:52 +0530: Memory Usage (409152K) : Ruby Version for klayout: 3.3.10
+2026-11-27 23:02:52 +0530: Memory Usage (418624K) : Loading database to memory is complete.
+2026-11-27 23:02:52 +0530: Memory Usage (418624K) : GF180MCU Klayout density DRC runset output at: /home/ivansamuel.guest/pnr/signoff-klayout/tt_um_kazenoko_talos2_density.lyrdb
+2026-11-27 23:02:52 +0530: Memory Usage (418624K) : Evaluate switches.
+2026-11-27 23:02:52 +0530: Memory Usage (418624K) : Number of threads to use 4
+2026-11-27 23:02:52 +0530: Memory Usage (418624K) : Verbose mode: false
+2026-11-27 23:02:52 +0530: Memory Usage (419136K) : deep  mode is enabled.
+2026-11-27 23:02:52 +0530: Memory Usage (419136K) : METAL_TOP Selected is 11K
+2026-11-27 23:02:52 +0530: Memory Usage (419136K) : METAL_STACK Selected is 5LM
+2026-11-27 23:02:52 +0530: Memory Usage (419136K) : Read in polygons from layers.
+2026-11-27 23:02:52 +0530: Memory Usage (420544K) : comp_drawn has 37266 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (420544K) : comp_dummy has 0 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (420928K) : dualgate has 11550 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (420928K) : poly2_drawn has 47089 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (420928K) : poly2_dummy has 0 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (420928K) : contact has 197066 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (421440K) : metal1_drawn has 129687 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (421440K) : metal1_dummy has 0 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (421824K) : metal1_label has 0 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (421824K) : metal1_slot has 0 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (421824K) : metal1_blk has 0 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (422464K) : via1 has 17144 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (422720K) : metal2_drawn has 15516 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (422720K) : metal2_dummy has 0 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (423232K) : metal2_label has 0 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (423232K) : metal2_slot has 0 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (423232K) : metal2_blk has 0 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (423616K) : via2 has 15275 polygons
+2026-11-27 23:02:52 +0530: Memory Usage (423744K) : metal3_drawn has 6424 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (423872K) : metal3_dummy has 0 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424000K) : metal3_label has 0 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424128K) : metal3_slot has 0 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424128K) : metal3_blk has 0 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424256K) : via3 has 4702 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424256K) : metal4_drawn has 191 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424384K) : metal4_dummy has 0 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424512K) : metal4_label has 79 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424512K) : metal4_slot has 0 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424512K) : metal4_blk has 0 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424640K) : via4 has 0 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424640K) : metal5_drawn has 0 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424768K) : metal5_dummy has 0 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424768K) : metal5_label has 0 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424896K) : metal5_slot has 0 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424896K) : metal5_blk has 0 polygons
+2026-11-27 23:02:53 +0530: Memory Usage (424896K) : Starting GF180MCU DENSITY layer derivations.
+2026-11-27 23:02:53 +0530: Memory Usage (424896K) : Starting GF180MCU DENSITY DRC rules.
+2026-11-27 23:02:53 +0530: Memory Usage (424896K) : Executing rule DCF.1b
+2026-11-27 23:02:53 +0530: Memory Usage (426432K) : COMP ratio: 35.666533793457624 %
+2026-11-27 23:02:53 +0530: Memory Usage (426432K) : Executing rule DCF.1d
+2026-11-27 23:02:53 +0530: Memory Usage (426432K) : Executing rule PL.8
+2026-11-27 23:02:53 +0530: Memory Usage (426688K) : Poly2 ratio: 33.27212147267936 %
+2026-11-27 23:02:53 +0530: Memory Usage (426688K) : Executing rule M1.4
+2026-11-27 23:02:53 +0530: Memory Usage (452384K) : Metal1 ratio: 36.67902610145018 %
+2026-11-27 23:02:53 +0530: Memory Usage (452384K) : Executing rule M2.4
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : Metal2 ratio: 9.694914388160296 %
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : [ERROR] M2.4 : Metal2 coverage over the entire die shall be >30%
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : Executing rule M3.4
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : Metal3 ratio: 9.340032071077173 %
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : [ERROR] M3.4 : metal3 coverage over the entire die shall be >30%
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : Executing rule M4.4
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : Metal4 ratio: 8.320537493054331 %
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : [ERROR] M4.4 : metal4 coverage over the entire die shall be >30%
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : Executing rule M5.4
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : Metal5 ratio: 0.0 %
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : [ERROR] M5.4 : metal5 coverage over the entire die shall be >30%
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : Executing rule MT.3
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : MetalTop ratio: 0.0 %
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : [ERROR] MT.3 : MetalTop coverage over the entire die shall be >30%
+2026-11-27 23:02:53 +0530: Memory Usage (455840K) : DRC Total Run time 0.622520 seconds
+27-Nov-2026 23:02:53 | INFO    | ## Generating template with for the following rule tables: ['via4.drc', 'dummy_comp.drc', 'cup.drc', 'pres.drc', 'metal4.drc', 'efuse.drc', 'lres.drc', 'dummy_poly2.drc', 'via5.drc', 'via3_split.drc', 'mim_b.drc', 'ldnmos.drc', 'geom.drc', 'sram_3p3.drc', 'lvs_bjt.drc', 'via4_split.drc', 'metal1.drc', 'via1_split.drc', 'poly2.drc', 'dnwell_split.drc', 'esd.drc', 'via2.drc', 'metaltop_30k.drc', 'contact_split.drc', 'sab.drc', 'metal3.drc', 'via3.drc', 'nwell.drc', 'ldpmos.drc', 'dummy_metal5.drc', 'mim_a.drc', 'dummy_exclude.drc', 'dummy_metal3.drc', 'metal2.drc', 'hres.drc', 'via1.drc', 'dnwell.drc', 'nwell_split.drc', 'ymtp_mk.drc', 'metal1_split.drc', 'guard_ring.drc', 'nat.drc', 'lvpwell_split.drc', 'drc_bjt.drc', 'metal5.drc', 'metaltop.drc', 'sram_5p0.drc', 'dummy_metal1.drc', 'dummy_metal4.drc', 'ldpmos_split.drc', 'mcell.drc', 'dummy_metal2.drc', 'ldnmos_split.drc', 'nplus.drc', 'nat_split.drc', 'via2_split.drc', 'comp.drc', 'lvpwell.drc', 'pplus.drc', 'dualgate.drc', 'otp_mk.drc', 'contact.drc']
+27-Nov-2026 23:02:53 | INFO    | ## Your run dir located at: /home/ivansamuel.guest/pnr/signoff-klayout
+27-Nov-2026 23:02:53 | INFO    | Running Global Foundries 180nm MCU /home/ivansamuel.guest/pnr/edge40/64x8/runs/wokwi/final/gds/tt_um_kazenoko_talos2.gds checks on design main on cell tt_um_kazenoko_talos2:
+2026-11-27 23:02:54 +0530: Memory Usage (412816K) : Starting running GF180MCU Klayout DRC runset on /home/ivansamuel.guest/pnr/edge40/64x8/runs/wokwi/final/gds/tt_um_kazenoko_talos2.gds
+2026-11-27 23:02:54 +0530: Memory Usage (412816K) : Ruby Version for klayout: 3.3.10
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : Loading database to memory is complete.
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : GF180MCU Klayout DRC runset output at: /home/ivansamuel.guest/pnr/signoff-klayout/tt_um_kazenoko_talos2_main.lyrdb
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : Evaluate switches.
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : table_name selected  main
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : CONNECTIVITY_RULES enabled: true
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : Wedge enabled: false
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : Ball enabled: false
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : Gold enabled: false
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : MIM Option selected: B
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : Offgrid enabled:  true
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : Number of threads to use 4
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : Verbose mode: false
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : deep  mode is enabled for main table
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : METAL_TOP Selected is 11K
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : METAL_STACK Selected is 5LM
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : FEOL enabled: true
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : BEOL enabled: true
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : DUMMY enabled: false
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : SLOW_VIA enabled: false
+2026-11-27 23:02:54 +0530: Memory Usage (419600K) : Read in polygons from layers.
+2026-11-27 23:02:54 +0530: Memory Usage (421392K) : comp has 37266 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (421520K) : dnwell has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (421520K) : nwell has 11550 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (421648K) : lvpwell has 11550 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (421648K) : dualgate has 11550 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (421776K) : poly2 has 47089 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (421904K) : nplus has 11550 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (421904K) : pplus has 13166 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422032K) : sab has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422032K) : esd has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422032K) : resistor has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422160K) : fhres has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422160K) : fusetop has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422160K) : fusewindow_d has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422288K) : polyfuse has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422288K) : mvsd has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422288K) : mvpsd has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422416K) : nat has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422416K) : comp_dummy has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422416K) : poly2_dummy has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422544K) : schottky_diode has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422544K) : zener has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422544K) : res_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422672K) : opc_drc has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422800K) : v5_xtor has 11550 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422800K) : cap_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422800K) : mos_cap_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422928K) : ind_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422928K) : diode_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (422928K) : drc_bjt has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423056K) : lvs_bjt has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423056K) : mim_l_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423056K) : latchup_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423184K) : guard_ring_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423184K) : otp_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423184K) : mtpmark has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423312K) : neo_ee_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423312K) : sramcore has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423440K) : lvs_rf has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423440K) : lvs_drain has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423440K) : ind_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423568K) : hvpolyrs has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423568K) : lvs_io has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423568K) : probe_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423696K) : esd_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423696K) : lvs_source has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423696K) : well_diode_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423824K) : ldmos_xtor has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423824K) : plfuse has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423824K) : efuse_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423952K) : mcell_feol_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423952K) : ymtp_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (423952K) : dev_wf_mk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (424080K) : comp_label has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (424080K) : poly2_label has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (424208K) : mdiode has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (424208K) : ndmy has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (424208K) : pmndmy has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (424464K) : contact has 197066 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (424976K) : metal1_drawn has 129687 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (424976K) : metal1_dummy has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (425616K) : metal1_label has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (425616K) : metal1_slot has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (425616K) : metal1_blk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (426128K) : via1 has 17144 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (426384K) : metal2_drawn has 15516 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (426512K) : metal2_dummy has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (427024K) : metal2_label has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (427024K) : metal2_slot has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (427152K) : metal2_blk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (427408K) : via2 has 15275 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (427536K) : metal3_drawn has 6424 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (427664K) : metal3_dummy has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (427920K) : metal3_label has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (427920K) : metal3_slot has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (427920K) : metal3_blk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428048K) : via3 has 4702 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428176K) : metal4_drawn has 191 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428176K) : metal4_dummy has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428304K) : metal4_label has 79 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428304K) : metal4_slot has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428432K) : metal4_blk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428432K) : via4 has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428432K) : metal5_drawn has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428560K) : metal5_dummy has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428688K) : metal5_label has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428688K) : metal5_slot has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428688K) : metal5_blk has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428816K) : pad has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428816K) : ubmpperi has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428816K) : ubmparray has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428944K) : ubmeplate has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428944K) : metal1_res has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (428944K) : metal2_res has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (429072K) : metal3_res has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (429072K) : metal4_res has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (429200K) : metal5_res has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (429200K) : metal6_res has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (429328K) : pr_bndry has 11551 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (429328K) : border has 0 polygons
+2026-11-27 23:02:54 +0530: Memory Usage (429328K) : Total no. of polygons in the design is 552906
+2026-11-27 23:02:54 +0530: Memory Usage (429328K) : Starting deriving base layers.
+2026-11-27 23:02:55 +0530: Memory Usage (451472K) : Construct connectivity for the design.
+2026-11-27 23:02:55 +0530: Memory Usage (451600K) : Connectivity rules enabled, Netlist object will be generated.
+2026-11-27 23:02:57 +0530: Memory Usage (485520K) : Total area of the design is 231396.03199999998 um^2.
+2026-11-27 23:02:57 +0530: Memory Usage (485520K) : Starting GF180MCU DRC rules.
+2026-11-27 23:02:57 +0530: Memory Usage (485520K) : Running all FEOL rules
+2026-11-27 23:02:57 +0530: Memory Usage (485520K) : Running all BEOL rules
+2026-11-27 23:02:57 +0530: Memory Usage (485520K) : Executing rule V4.1
+2026-11-27 23:02:57 +0530: Memory Usage (485648K) : Executing rule V4.2a
+2026-11-27 23:02:57 +0530: Memory Usage (485648K) : Executing rule V4.2b
+2026-11-27 23:02:57 +0530: Memory Usage (485648K) : Executing rule V4.3b
+2026-11-27 23:02:57 +0530: Memory Usage (485648K) : Executing rule V4.3c
+2026-11-27 23:02:57 +0530: Memory Usage (486800K) : Executing rule V4.3d
+2026-11-27 23:02:57 +0530: Memory Usage (486928K) : Executing rule V4.4a
+2026-11-27 23:02:57 +0530: Memory Usage (486928K) : Executing rule V4.4b
+2026-11-27 23:02:57 +0530: Memory Usage (486928K) : Executing rule V4.4c
+2026-11-27 23:02:57 +0530: Memory Usage (486928K) : Executing rule CUP.2
+2026-11-27 23:02:57 +0530: Memory Usage (487312K) : Executing rule CUP.3
+2026-11-27 23:02:57 +0530: Memory Usage (487440K) : Starting PRES derivations
+2026-11-27 23:02:57 +0530: Memory Usage (489872K) : Executing rule PRES.1
+2026-11-27 23:02:57 +0530: Memory Usage (489872K) : Executing rule PRES.2
+2026-11-27 23:02:57 +0530: Memory Usage (489872K) : Executing rule PRES.3
+2026-11-27 23:02:57 +0530: Memory Usage (489872K) : Executing rule PRES.4
+2026-11-27 23:02:57 +0530: Memory Usage (489872K) : Executing rule PRES.5
+2026-11-27 23:02:57 +0530: Memory Usage (489872K) : Executing rule PRES.6
+2026-11-27 23:02:57 +0530: Memory Usage (489872K) : Executing rule PRES.7
+2026-11-27 23:02:57 +0530: Memory Usage (489872K) : Executing rule PRES.9a
+2026-11-27 23:02:58 +0530: Memory Usage (489872K) : Executing rule PRES.9b
+2026-11-27 23:02:58 +0530: Memory Usage (489872K) : Executing rule M4.1
+2026-11-27 23:02:58 +0530: Memory Usage (489872K) : Executing rule M4.2a
+2026-11-27 23:02:58 +0530: Memory Usage (490256K) : Executing rule M4.2b
+2026-11-27 23:02:58 +0530: Memory Usage (490256K) : Executing rule M4.3
+2026-11-27 23:02:58 +0530: Memory Usage (490256K) : Starting EFUSE derivations
+2026-11-27 23:02:58 +0530: Memory Usage (490256K) : Executing rule EF.01
+2026-11-27 23:02:58 +0530: Memory Usage (490256K) : Executing rule EF.02
+2026-11-27 23:02:58 +0530: Memory Usage (490380K) : Executing rule EF.03
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.04a
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.04b
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.04c
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.04d
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.05
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.06
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.07
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.08
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.09
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.10
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.11
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.12
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.13
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.14
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.15
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.16a
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.16b
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.17
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.18
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.19
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.20
+2026-11-27 23:02:58 +0530: Memory Usage (490508K) : Executing rule EF.21
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule EF.22a
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule EF.22b
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Starting LRES derivations
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule LRES.1
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule LRES.2
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule LRES.3
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule LRES.4
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule LRES.5
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule LRES.6
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule LRES.7
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule LRES.9a
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule LRES.9b
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : MIM Capacitor Option B section
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule MIMTM.1
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule MIMTM.2
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule MIMTM.3
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule MIMTM.4
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule MIMTM.5
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule MIMTM.6
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule MIMTM.7
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule MIMTM.8a
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule MIMTM.8b
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule MIMTM.9
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule MIMTM.10
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Executing rule MIMTM.11
+2026-11-27 23:02:58 +0530: Memory Usage (490500K) : Starting 10V LDNMOS derivations
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.1
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : CONNECTIVITY_RULES section
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.2a
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.2b
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.3a
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.3b
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.4a
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.4b
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.5ai
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.5aii
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.5b
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.5c
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.6
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.6a
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.7
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.7a
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : CONNECTIVITY_RULES section
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.8a
+2026-11-27 23:02:58 +0530: Memory Usage (490628K) : Executing rule MDN.8b
+2026-11-27 23:02:59 +0530: Memory Usage (490628K) : Executing rule MDN.9
+2026-11-27 23:02:59 +0530: Memory Usage (490628K) : Executing rule MDN.10a
+2026-11-27 23:02:59 +0530: Memory Usage (490628K) : Executing rule MDN.10b
+2026-11-27 23:02:59 +0530: Memory Usage (490628K) : Executing rule MDN.10c
+2026-11-27 23:02:59 +0530: Memory Usage (490628K) : Executing rule MDN.10d
+2026-11-27 23:03:00 +0530: Memory Usage (524348K) : Executing rule MDN.10ei
+2026-11-27 23:03:00 +0530: Memory Usage (524348K) : Executing rule MDN.10eii
+2026-11-27 23:03:00 +0530: Memory Usage (524348K) : Executing rule MDN.10f
+2026-11-27 23:03:00 +0530: Memory Usage (524348K) : Executing rule MDN.11
+2026-11-27 23:03:00 +0530: Memory Usage (524476K) : Executing rule MDN.12
+2026-11-27 23:03:00 +0530: Memory Usage (524476K) : Executing rule MDN.13a
+2026-11-27 23:03:00 +0530: Memory Usage (524476K) : Executing rule MDN.13b
+2026-11-27 23:03:00 +0530: Memory Usage (524476K) : Executing rule MDN.13c
+2026-11-27 23:03:00 +0530: Memory Usage (524604K) : Executing rule MDN.13d
+2026-11-27 23:03:00 +0530: Memory Usage (524472K) : Executing rule MDN.14
+2026-11-27 23:03:00 +0530: Memory Usage (524472K) : Executing rule MDN.15a
+2026-11-27 23:03:00 +0530: Memory Usage (524472K) : Executing rule MDN.15b
+2026-11-27 23:03:00 +0530: Memory Usage (524472K) : Executing rule MDN.17
+2026-11-27 23:03:00 +0530: Memory Usage (524472K) : OFFGRID-ANGLES section
+2026-11-27 23:03:00 +0530: Memory Usage (524472K) : Executing rule comp_OFFGRID
+2026-11-27 23:03:00 +0530: Memory Usage (524472K) : Executing rule dnwell_OFFGRID
+2026-11-27 23:03:00 +0530: Memory Usage (524472K) : Executing rule nwell_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (526520K) : Executing rule lvpwell_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (527160K) : Executing rule dualgate_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule poly2_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule nplus_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule pplus_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule sab_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule esd_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule resistor_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule fhres_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule fusetop_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule fusewindow_d_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule polyfuse_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule mvsd_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule mvpsd_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule nat_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule comp_dummy_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule poly2_dummy_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule schottky_diode_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule zener_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule res_mk_OFFGRID
+2026-11-27 23:03:01 +0530: Memory Usage (533432K) : Executing rule opc_drc_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (533432K) : Executing rule ndmy_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (533432K) : Executing rule pmndmy_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (533560K) : Executing rule v5_xtor_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (538936K) : Executing rule cap_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539064K) : Executing rule mos_cap_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539064K) : Executing rule ind_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539064K) : Executing rule diode_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539064K) : Executing rule drc_bjt_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539192K) : Executing rule lvs_bjt_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539192K) : Executing rule mim_l_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539192K) : Executing rule latchup_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539320K) : Executing rule guard_ring_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539320K) : Executing rule otp_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539320K) : Executing rule mtpmark_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539320K) : Executing rule neo_ee_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539448K) : Executing rule sramcore_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539448K) : Executing rule lvs_rf_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539448K) : Executing rule lvs_drain_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule ind_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule hvpolyrs_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule lvs_io_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule probe_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule esd_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule lvs_source_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule well_diode_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule ldmos_xtor_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule plfuse_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule efuse_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule mcell_feol_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule ymtp_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule dev_wf_mk_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule comp_label_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule poly2_label_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule mdiode_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule contact_OFFGRID
+2026-11-27 23:03:02 +0530: Memory Usage (539576K) : Executing rule metal1_OFFGRID
+2026-11-27 23:03:03 +0530: Memory Usage (573112K) : Executing rule metal1_slot_OFFGRID
+2026-11-27 23:03:03 +0530: Memory Usage (573112K) : Executing rule metal1_blk_OFFGRID
+2026-11-27 23:03:03 +0530: Memory Usage (573112K) : Executing rule metal1_label_OFFGRID
+2026-11-27 23:03:03 +0530: Memory Usage (573112K) : Executing rule via1_OFFGRID
+2026-11-27 23:03:03 +0530: Memory Usage (576184K) : Executing rule metal2_OFFGRID
+2026-11-27 23:03:03 +0530: Memory Usage (576184K) : Executing rule metal2_label_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576184K) : Executing rule metal2_slot_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576184K) : Executing rule metal2_blk_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576184K) : Executing rule via2_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal3_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal3_dummy_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal3_label_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal3_blk_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule via3_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal4_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal4_dummy_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal4_label_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal4_blk_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule via4_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal5_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal5_dummy_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal5_label_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal5_blk_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule pad_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule ubmpperi_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule ubmparray_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule ubmeplate_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal1_res_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal2_res_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal3_res_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal4_res_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal5_res_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule metal6_res_OFFGRID
+2026-11-27 23:03:04 +0530: Memory Usage (576568K) : Executing rule pr_bndry_OFFGRID
+2026-11-27 23:03:05 +0530: Memory Usage (576696K) : Executing rule border_OFFGRID
+2026-11-27 23:03:05 +0530: Memory Usage (576696K) : Starting 3.3V SRAM derivations
+2026-11-27 23:03:05 +0530: Memory Usage (576696K) : Executing rule S.DF.4c_LV
+2026-11-27 23:03:05 +0530: Memory Usage (576696K) : Executing rule S.DF.16_LV
+2026-11-27 23:03:05 +0530: Memory Usage (576696K) : Executing rule S.CO.3_LV
+2026-11-27 23:03:05 +0530: Memory Usage (576696K) : Executing rule S.CO.4_LV
+2026-11-27 23:03:05 +0530: Memory Usage (576696K) : Executing rule S.CO.6_ii_LV
+2026-11-27 23:03:05 +0530: Memory Usage (576824K) : Executing rule S.M1.1_LV
+2026-11-27 23:03:05 +0530: Memory Usage (576824K) : Executing rule LVS_BJT.1
+2026-11-27 23:03:05 +0530: Memory Usage (576824K) : Executing rule M1.1
+2026-11-27 23:03:06 +0530: Memory Usage (576824K) : Executing rule M1.2a
+2026-11-27 23:03:10 +0530: Memory Usage (605624K) : Executing rule M1.2b
+2026-11-27 23:03:11 +0530: Memory Usage (605624K) : Executing rule M1.3
+2026-11-27 23:03:11 +0530: Memory Usage (605624K) : Starting POLY2 derivations
+2026-11-27 23:03:11 +0530: Memory Usage (605624K) : Executing rule PL.1_LV
+2026-11-27 23:03:11 +0530: Memory Usage (605624K) : Executing rule PL.1_MV
+2026-11-27 23:03:11 +0530: Memory Usage (605624K) : Executing rule PL.1a_LV
+2026-11-27 23:03:11 +0530: Memory Usage (605624K) : Executing rule PL.1a_MV
+2026-11-27 23:03:11 +0530: Memory Usage (605624K) : Executing rule PL.2_LV
+2026-11-27 23:03:11 +0530: Memory Usage (605624K) : Executing rule PL.2_MV
+2026-11-27 23:03:12 +0530: Memory Usage (605880K) : Executing rule PL.3a
+2026-11-27 23:03:12 +0530: Memory Usage (605880K) : Executing rule PL.4_LV
+2026-11-27 23:03:12 +0530: Memory Usage (605880K) : Executing rule PL.4_MV
+2026-11-27 23:03:12 +0530: Memory Usage (605752K) : Executing rule PL.5a_LV
+2026-11-27 23:03:12 +0530: Memory Usage (605752K) : Executing rule PL.5a_MV
+2026-11-27 23:03:12 +0530: Memory Usage (605880K) : Executing rule PL.5b_LV
+2026-11-27 23:03:12 +0530: Memory Usage (605880K) : Executing rule PL.5b_MV
+2026-11-27 23:03:12 +0530: Memory Usage (605880K) : Executing rule PL.6
+2026-11-27 23:03:13 +0530: Memory Usage (605752K) : Executing rule PL.7_LV
+2026-11-27 23:03:13 +0530: Memory Usage (605752K) : Executing rule PL.7_MV
+2026-11-27 23:03:13 +0530: Memory Usage (605880K) : Executing rule PL.9
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule PL.11
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule PL.12
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Starting ESD derivations
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule ESD.1
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule ESD.2
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule ESD.3a
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule ESD.3b
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule ESD.4a
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule ESD.4b
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule ESD.5a
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule ESD.5b
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule ESD.6
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule ESD.7
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule ESD.8
+2026-11-27 23:03:14 +0530: Memory Usage (605880K) : Executing rule ESD.pl
+2026-11-27 23:03:15 +0530: Memory Usage (605880K) : Executing rule ESD.9
+2026-11-27 23:03:15 +0530: Memory Usage (605880K) : Executing rule ESD.10
+2026-11-27 23:03:15 +0530: Memory Usage (605880K) : Executing rule V2.1
+2026-11-27 23:03:15 +0530: Memory Usage (605880K) : Executing rule V2.2a
+2026-11-27 23:03:15 +0530: Memory Usage (605880K) : Executing rule V2.2b
+2026-11-27 23:03:15 +0530: Memory Usage (605880K) : Executing rule V2.3b
+2026-11-27 23:03:15 +0530: Memory Usage (608436K) : Executing rule V2.3c
+2026-11-27 23:03:15 +0530: Memory Usage (614196K) : Executing rule V2.3d
+2026-11-27 23:03:16 +0530: Memory Usage (630836K) : Executing rule V2.4a
+2026-11-27 23:03:17 +0530: Memory Usage (630964K) : Executing rule V2.4b
+2026-11-27 23:03:17 +0530: Memory Usage (630964K) : Executing rule V2.4c
+2026-11-27 23:03:18 +0530: Memory Usage (640052K) : Starting sab derivations
+2026-11-27 23:03:18 +0530: Memory Usage (640052K) : Executing rule SB.1
+2026-11-27 23:03:18 +0530: Memory Usage (640052K) : Executing rule SB.2
+2026-11-27 23:03:18 +0530: Memory Usage (640052K) : Executing rule SB.3
+2026-11-27 23:03:18 +0530: Memory Usage (640052K) : Executing rule SB.4
+2026-11-27 23:03:18 +0530: Memory Usage (640052K) : Executing rule SB.5a
+2026-11-27 23:03:18 +0530: Memory Usage (640180K) : Executing rule SB.5b
+2026-11-27 23:03:18 +0530: Memory Usage (640180K) : Executing rule SB.6
+2026-11-27 23:03:18 +0530: Memory Usage (640180K) : Executing rule SB.7
+2026-11-27 23:03:18 +0530: Memory Usage (640180K) : Executing rule SB.8
+2026-11-27 23:03:18 +0530: Memory Usage (640180K) : Executing rule SB.9
+2026-11-27 23:03:18 +0530: Memory Usage (640180K) : Executing rule SB.10
+2026-11-27 23:03:18 +0530: Memory Usage (640180K) : Executing rule SB.11
+2026-11-27 23:03:18 +0530: Memory Usage (640180K) : Executing rule SB.12
+2026-11-27 23:03:18 +0530: Memory Usage (640180K) : Executing rule SB.13
+2026-11-27 23:03:18 +0530: Memory Usage (640180K) : Executing rule SB.14a
+2026-11-27 23:03:18 +0530: Memory Usage (640180K) : Executing rule SB.14b
+2026-11-27 23:03:18 +0530: Memory Usage (640180K) : Executing rule SB.15a
+2026-11-27 23:03:19 +0530: Memory Usage (640180K) : Executing rule SB.15b
+2026-11-27 23:03:19 +0530: Memory Usage (640180K) : Executing rule SB.16
+2026-11-27 23:03:19 +0530: Memory Usage (640180K) : Executing rule M3.1
+2026-11-27 23:03:19 +0530: Memory Usage (640180K) : Executing rule M3.2a
+2026-11-27 23:03:19 +0530: Memory Usage (640180K) : Executing rule M3.2b
+2026-11-27 23:03:19 +0530: Memory Usage (640180K) : Executing rule M3.3
+2026-11-27 23:03:19 +0530: Memory Usage (640180K) : Executing rule V3.1
+2026-11-27 23:03:19 +0530: Memory Usage (640180K) : Executing rule V3.2a
+2026-11-27 23:03:19 +0530: Memory Usage (640180K) : Executing rule V3.2b
+2026-11-27 23:03:19 +0530: Memory Usage (640180K) : Executing rule V3.3b
+2026-11-27 23:03:19 +0530: Memory Usage (640308K) : Executing rule V3.3c
+2026-11-27 23:03:20 +0530: Memory Usage (640300K) : Executing rule V3.3d
+2026-11-27 23:03:20 +0530: Memory Usage (640300K) : Executing rule V3.4a
+2026-11-27 23:03:20 +0530: Memory Usage (640300K) : Executing rule V3.4b
+2026-11-27 23:03:21 +0530: Memory Usage (640160K) : Executing rule V3.4c
+2026-11-27 23:03:21 +0530: Memory Usage (640156K) : Starting NWELL derivations
+2026-11-27 23:03:21 +0530: Memory Usage (640284K) : Executing rule NW.1a_LV
+2026-11-27 23:03:21 +0530: Memory Usage (640284K) : Executing rule NW.1a_MV
+2026-11-27 23:03:21 +0530: Memory Usage (640284K) : Executing rule NW.1b_LV
+2026-11-27 23:03:21 +0530: Memory Usage (640284K) : Executing rule NW.1b_MV
+2026-11-27 23:03:21 +0530: Memory Usage (640284K) : CONNECTIVITY_RULES section
+2026-11-27 23:03:22 +0530: Memory Usage (640280K) : Executing rule NW.2a_LV
+2026-11-27 23:03:22 +0530: Memory Usage (640280K) : Executing rule NW.2a_MV
+2026-11-27 23:03:22 +0530: Memory Usage (640280K) : Executing rule NW.2b_LV
+2026-11-27 23:03:22 +0530: Memory Usage (640280K) : Executing rule NW.2b_MV
+2026-11-27 23:03:22 +0530: Memory Usage (640280K) : Executing rule NW.3
+2026-11-27 23:03:22 +0530: Memory Usage (640280K) : Executing rule NW.4
+2026-11-27 23:03:22 +0530: Memory Usage (640280K) : Executing rule NW.5_LV
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule NW.5_MV
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule NW.6
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule MDP.1
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule MDP.1a
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule MDP.2
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule MDP.3
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule MDP.3ai
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule MDP.3aii
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule MDP.3b
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule MDP.3c
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule MDP.3d
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule MDP.4
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule MDP.4a
+2026-11-27 23:03:23 +0530: Memory Usage (640280K) : Executing rule MDP.4b
+2026-11-27 23:03:23 +0530: Memory Usage (640408K) : Executing rule MDP.5
+2026-11-27 23:03:23 +0530: Memory Usage (640276K) : Executing rule MDP.5a
+2026-11-27 23:03:23 +0530: Memory Usage (640276K) : Executing rule MDP.6
+2026-11-27 23:03:23 +0530: Memory Usage (640276K) : Executing rule MDP.6a
+2026-11-27 23:03:24 +0530: Memory Usage (640276K) : Executing rule MDP.7
+2026-11-27 23:03:24 +0530: Memory Usage (640276K) : Executing rule MDP.8
+2026-11-27 23:03:24 +0530: Memory Usage (640276K) : Executing rule MDP.9a
+2026-11-27 23:03:24 +0530: Memory Usage (640276K) : Executing rule MDP.9b
+2026-11-27 23:03:24 +0530: Memory Usage (640276K) : Executing rule MDP.9c
+2026-11-27 23:03:24 +0530: Memory Usage (640276K) : Executing rule MDP.9d
+2026-11-27 23:03:25 +0530: Memory Usage (640660K) : Executing rule MDP.9ei
+2026-11-27 23:03:25 +0530: Memory Usage (640660K) : Executing rule MDP.9eii
+2026-11-27 23:03:26 +0530: Memory Usage (640788K) : Executing rule MDP.9f
+2026-11-27 23:03:26 +0530: Memory Usage (640788K) : Executing rule MDP.10
+2026-11-27 23:03:26 +0530: Memory Usage (640788K) : CONNECTIVITY_RULES section
+2026-11-27 23:03:26 +0530: Memory Usage (640788K) : Executing rule MDP.10a
+2026-11-27 23:03:26 +0530: Memory Usage (640788K) : Executing rule MDP.10b
+2026-11-27 23:03:26 +0530: Memory Usage (640788K) : Executing rule MDP.11
+2026-11-27 23:03:26 +0530: Memory Usage (640788K) : Executing rule MDP.12
+2026-11-27 23:03:26 +0530: Memory Usage (640788K) : Executing rule MDP.13a
+2026-11-27 23:03:26 +0530: Memory Usage (640788K) : Executing rule MDP.13b
+2026-11-27 23:03:26 +0530: Memory Usage (640788K) : Executing rule MDP.13c
+2026-11-27 23:03:27 +0530: Memory Usage (640788K) : Executing rule MDP.15
+2026-11-27 23:03:27 +0530: Memory Usage (640788K) : Executing rule MDP.16a
+2026-11-27 23:03:27 +0530: Memory Usage (640788K) : Executing rule MDP.16b
+2026-11-27 23:03:27 +0530: Memory Usage (640788K) : Executing rule MDP.17a
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule MDP.17c
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule DE.2
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule DE.3
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule DE.4
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule M2.1
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule M2.2a
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule M2.2b
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule M2.3
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Starting HRES derivations
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule HRES.1
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule HRES.2
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule HRES.3
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule HRES.4
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule HRES.5
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule HRES.6
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule HRES.7
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule HRES.8
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule HRES.9
+2026-11-27 23:03:27 +0530: Memory Usage (640916K) : Executing rule HRES.10
+2026-11-27 23:03:27 +0530: Memory Usage (640788K) : Executing rule HRES.12a
+2026-11-27 23:03:27 +0530: Memory Usage (640788K) : Executing rule HRES.12b
+2026-11-27 23:03:27 +0530: Memory Usage (640788K) : Executing rule V1.1
+2026-11-27 23:03:27 +0530: Memory Usage (640788K) : Executing rule V1.2a
+2026-11-27 23:03:27 +0530: Memory Usage (640788K) : Executing rule V1.2b
+2026-11-27 23:03:28 +0530: Memory Usage (640788K) : Executing rule V1.3a
+2026-11-27 23:03:28 +0530: Memory Usage (650772K) : Executing rule V1.3c
+2026-11-27 23:03:29 +0530: Memory Usage (658964K) : Executing rule V1.3d
+2026-11-27 23:03:30 +0530: Memory Usage (664468K) : Executing rule V1.4a
+2026-11-27 23:03:30 +0530: Memory Usage (664596K) : Executing rule V1.4b
+2026-11-27 23:03:31 +0530: Memory Usage (664596K) : Executing rule V1.4c
+2026-11-27 23:03:31 +0530: Memory Usage (668692K) : Executing rule DN.1
+2026-11-27 23:03:31 +0530: Memory Usage (668692K) : CONNECTIVITY_RULES section
+2026-11-27 23:03:31 +0530: Memory Usage (668692K) : Executing rule DN.2a
+2026-11-27 23:03:31 +0530: Memory Usage (668692K) : Executing rule DN.2b
+2026-11-27 23:03:31 +0530: Memory Usage (668692K) : Executing rule DN.3
+2026-11-27 23:03:32 +0530: Memory Usage (668692K) : Starting YMTP_MK derivations
+2026-11-27 23:03:32 +0530: Memory Usage (668692K) : Executing rule Y.NW.2b_LV
+2026-11-27 23:03:32 +0530: Memory Usage (668692K) : Executing rule Y.NW.2b_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668692K) : Executing rule Y.DF.6_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668692K) : Executing rule Y.DF.16_LV
+2026-11-27 23:03:32 +0530: Memory Usage (668692K) : Executing rule Y.DF.16_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668692K) : Executing rule Y.PL.1_LV
+2026-11-27 23:03:32 +0530: Memory Usage (668692K) : Executing rule Y.PL.1_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668692K) : Executing rule Y.PL.2_LV
+2026-11-27 23:03:32 +0530: Memory Usage (668820K) : Executing rule Y.PL.2_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668820K) : Executing rule Y.PL.4_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668820K) : Executing rule Y.PL.5a_LV
+2026-11-27 23:03:32 +0530: Memory Usage (668820K) : Executing rule Y.PL.5a_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668820K) : Executing rule Y.PL.5b_LV
+2026-11-27 23:03:32 +0530: Memory Usage (668820K) : Executing rule Y.PL.5b_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668820K) : Starting NAT derivations
+2026-11-27 23:03:32 +0530: Memory Usage (668820K) : Executing rule NAT.1
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule NAT.2
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule NAT.3
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule NAT.4
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule NAT.5
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : CONNECTIVITY_RULES section
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule NAT.6
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule NAT.7
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule NAT.8
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule NAT.9
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule NAT.10
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule NAT.11
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule NAT.12
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule BJT.1
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule BJT.2
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule BJT.3
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : MetalTop thickness 9k/11k section
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule MT.1
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule MT.2a
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule MT.2b
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule MT.4
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Starting 5V SRAM derivations
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule S.DF.4c_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule S.DF.6_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule S.DF.7_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule S.DF.8_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule S.DF.16_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule S.PL.5a_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule S.PL.5b_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule S.CO.4_MV
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule MC.1
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule MC.2
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule MC.3
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Executing rule MC.4
+2026-11-27 23:03:32 +0530: Memory Usage (668688K) : Starting NPLUS derivations
+2026-11-27 23:03:33 +0530: Memory Usage (668688K) : Executing rule NP.1
+2026-11-27 23:03:33 +0530: Memory Usage (668688K) : Executing rule NP.2
+2026-11-27 23:03:33 +0530: Memory Usage (668688K) : Executing rule NP.3a
+2026-11-27 23:03:33 +0530: Memory Usage (668816K) : Executing rule NP.3bi
+2026-11-27 23:03:33 +0530: Memory Usage (668816K) : Executing rule NP.3bii
+2026-11-27 23:03:33 +0530: Memory Usage (668816K) : Executing rule NP.3ci
+2026-11-27 23:03:34 +0530: Memory Usage (668816K) : Executing rule NP.3cii
+2026-11-27 23:03:34 +0530: Memory Usage (668816K) : Executing rule NP.3d
+2026-11-27 23:03:34 +0530: Memory Usage (668816K) : Executing rule NP.3e
+2026-11-27 23:03:34 +0530: Memory Usage (668816K) : Executing rule NP.4a
+2026-11-27 23:03:34 +0530: Memory Usage (668816K) : Executing rule NP.4b
+2026-11-27 23:03:34 +0530: Memory Usage (668816K) : Executing rule NP.5a
+2026-11-27 23:03:35 +0530: Memory Usage (668816K) : Executing rule PP.5b
+2026-11-27 23:03:35 +0530: Memory Usage (684176K) : Executing rule NP.5ci
+2026-11-27 23:03:35 +0530: Memory Usage (684304K) : Executing rule NP.5cii
+2026-11-27 23:03:36 +0530: Memory Usage (684432K) : Executing rule NP.5di
+2026-11-27 23:03:36 +0530: Memory Usage (684432K) : Executing rule NP.5dii
+2026-11-27 23:03:37 +0530: Memory Usage (684560K) : Executing rule NP.6
+2026-11-27 23:03:37 +0530: Memory Usage (684560K) : Executing rule NP.7
+2026-11-27 23:03:37 +0530: Memory Usage (684560K) : Executing rule NP.8a
+2026-11-27 23:03:37 +0530: Memory Usage (684560K) : Executing rule NP.8b
+2026-11-27 23:03:37 +0530: Memory Usage (684560K) : Executing rule NP.9
+2026-11-27 23:03:37 +0530: Memory Usage (684560K) : Executing rule NP.10
+2026-11-27 23:03:37 +0530: Memory Usage (684560K) : Executing rule NP.11
+2026-11-27 23:03:37 +0530: Memory Usage (684560K) : Executing rule NP.12
+2026-11-27 23:03:37 +0530: Memory Usage (684424K) : Starting comp derivations
+2026-11-27 23:03:38 +0530: Memory Usage (685188K) : Executing rule DF.1a_LV
+2026-11-27 23:03:38 +0530: Memory Usage (685188K) : Executing rule DF.1a_MV
+2026-11-27 23:03:38 +0530: Memory Usage (685188K) : Executing rule DF.1c
+2026-11-27 23:03:38 +0530: Memory Usage (685188K) : Executing rule DF.2a_LV
+2026-11-27 23:03:39 +0530: Memory Usage (685188K) : Executing rule DF.2a_MV
+2026-11-27 23:03:39 +0530: Memory Usage (685188K) : Executing rule DF.2b
+2026-11-27 23:03:39 +0530: Memory Usage (685188K) : Executing rule DF.3a_LV
+2026-11-27 23:03:39 +0530: Memory Usage (685188K) : Executing rule DF.3a_MV
+2026-11-27 23:03:39 +0530: Memory Usage (685188K) : Executing rule DF.3b
+2026-11-27 23:03:39 +0530: Memory Usage (685188K) : Executing rule DF.3c_LV
+2026-11-27 23:03:39 +0530: Memory Usage (685188K) : Executing rule DF.3c_MV
+2026-11-27 23:03:39 +0530: Memory Usage (685188K) : Executing rule DF.4a_LV
+2026-11-27 23:03:39 +0530: Memory Usage (685188K) : Executing rule DF.4a_MV
+2026-11-27 23:03:39 +0530: Memory Usage (685188K) : Executing rule DF.4b_LV
+2026-11-27 23:03:39 +0530: Memory Usage (685188K) : Executing rule DF.4b_MV
+2026-11-27 23:03:39 +0530: Memory Usage (685188K) : Executing rule DF.4c_LV
+2026-11-27 23:03:39 +0530: Memory Usage (685060K) : Executing rule DF.4c_MV
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.4d_LV
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.4d_MV
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.4e_LV
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.4e_MV
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.5_LV
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.5_MV
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.6_LV
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.6_MV
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.7_LV
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.7_MV
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.8_LV
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.8_MV
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.9
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.10
+2026-11-27 23:03:40 +0530: Memory Usage (685188K) : Executing rule DF.11
+2026-11-27 23:03:41 +0530: Memory Usage (685188K) : Executing rule DF.12
+2026-11-27 23:03:41 +0530: Memory Usage (685188K) : Preparations for rule DF.13_LV and DF.13_MV
+2026-11-27 23:03:45 +0530: Memory Usage (685316K) : Executing rule DF.13_LV
+2026-11-27 23:03:45 +0530: Memory Usage (685316K) : Executing rule DF.13_MV
+2026-11-27 23:03:45 +0530: Memory Usage (685316K) : Executing rule DF.14_LV
+2026-11-27 23:03:45 +0530: Memory Usage (685316K) : Executing rule DF.14_MV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule DF.16_LV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule DF.16_MV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule DF.17_LV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule DF.17_MV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule DF.18
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule DF.19_LV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule DF.19_MV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Starting LVPWELL derivations
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule LPW.1_LV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule LPW.1_MV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : CONNECTIVITY_RULES section
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule LPW.2a_LV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule LPW.2a_MV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule LPW.2b_LV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule LPW.2b_MV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule LPW.3_LV
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule LPW.5
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule LPW.11
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule LPW.12
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Starting PPLUS derivations
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule PP.1
+2026-11-27 23:03:46 +0530: Memory Usage (686596K) : Executing rule PP.2
+2026-11-27 23:03:47 +0530: Memory Usage (686596K) : Executing rule PP.3a
+2026-11-27 23:03:47 +0530: Memory Usage (686336K) : Executing rule PP.3bi
+2026-11-27 23:03:47 +0530: Memory Usage (686336K) : Executing rule PP.3bii
+2026-11-27 23:03:47 +0530: Memory Usage (686336K) : Executing rule PP.3ci
+2026-11-27 23:03:47 +0530: Memory Usage (686336K) : Executing rule PP.3cii
+2026-11-27 23:03:48 +0530: Memory Usage (689920K) : Executing rule PP.3d
+2026-11-27 23:03:48 +0530: Memory Usage (689920K) : Executing rule PP.3e
+2026-11-27 23:03:48 +0530: Memory Usage (689920K) : Executing rule PP.4a
+2026-11-27 23:03:48 +0530: Memory Usage (689920K) : Executing rule PP.4b
+2026-11-27 23:03:49 +0530: Memory Usage (689788K) : Executing rule PP.5a
+2026-11-27 23:03:49 +0530: Memory Usage (689916K) : Executing rule PP.5b
+2026-11-27 23:03:49 +0530: Memory Usage (697084K) : Executing rule PP.5ci
+2026-11-27 23:03:49 +0530: Memory Usage (697084K) : Executing rule PP.5cii
+2026-11-27 23:03:50 +0530: Memory Usage (697084K) : Executing rule PP.5di
+2026-11-27 23:03:50 +0530: Memory Usage (697212K) : Executing rule PP.5dii
+2026-11-27 23:03:50 +0530: Memory Usage (697080K) : Executing rule PP.6
+2026-11-27 23:03:50 +0530: Memory Usage (697080K) : Executing rule PP.7
+2026-11-27 23:03:50 +0530: Memory Usage (697080K) : Executing rule PP.8a
+2026-11-27 23:03:50 +0530: Memory Usage (697080K) : Executing rule PP.8b
+2026-11-27 23:03:50 +0530: Memory Usage (697080K) : Executing rule PP.9
+2026-11-27 23:03:50 +0530: Memory Usage (697080K) : Executing rule PP.10
+2026-11-27 23:03:50 +0530: Memory Usage (697080K) : Executing rule PP.11
+2026-11-27 23:03:50 +0530: Memory Usage (697080K) : Executing rule PP.12
+2026-11-27 23:03:50 +0530: Memory Usage (697080K) : Executing rule DV.1
+2026-11-27 23:03:50 +0530: Memory Usage (697080K) : Executing rule DV.2
+2026-11-27 23:03:50 +0530: Memory Usage (700280K) : Executing rule DV.3
+2026-11-27 23:03:50 +0530: Memory Usage (700280K) : Executing rule DV.5
+2026-11-27 23:03:51 +0530: Memory Usage (700280K) : Executing rule DV.6
+2026-11-27 23:03:51 +0530: Memory Usage (700280K) : Executing rule DV.7
+2026-11-27 23:03:51 +0530: Memory Usage (700280K) : Executing rule DV.8
+2026-11-27 23:03:52 +0530: Memory Usage (709368K) : Executing rule DV.9
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Starting OTP_MK derivations
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.DF.3a
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.DF.6
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.DF.9
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.PL.2
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.PL.3a
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.PL.4
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.SB.2
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.SB.3
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.SB.4
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.SB.5b_LV
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.SB.9
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.SB.11
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.SB.13_LV
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.SB.13_MV
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.CO.7
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule O.PL.ORT
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Starting CONTACT derivations
+2026-11-27 23:03:52 +0530: Memory Usage (709488K) : Executing rule CO.1
+2026-11-27 23:03:52 +0530: Memory Usage (709488K) : Executing rule CO.2a
+2026-11-27 23:03:52 +0530: Memory Usage (709488K) : Executing rule CO.2b
+2026-11-27 23:03:52 +0530: Memory Usage (709488K) : Executing rule CO.3
+2026-11-27 23:03:52 +0530: Memory Usage (709360K) : Executing rule CO.4
+2026-11-27 23:03:53 +0530: Memory Usage (709360K) : Executing rule CO.5a
+2026-11-27 23:03:53 +0530: Memory Usage (709360K) : Executing rule CO.5b
+2026-11-27 23:03:53 +0530: Memory Usage (709360K) : Executing rule CO.6
+2026-11-27 23:03:53 +0530: Memory Usage (709360K) : Executing rule CO.6a
+2026-11-27 23:03:54 +0530: Memory Usage (724208K) : Executing rule CO.6b
+2026-11-27 23:03:55 +0530: Memory Usage (692096K) : Executing rule CO.7
+2026-11-27 23:03:55 +0530: Memory Usage (692096K) : Executing rule CO.8
+2026-11-27 23:03:55 +0530: Memory Usage (692096K) : Executing rule CO.9
+2026-11-27 23:03:55 +0530: Memory Usage (692096K) : Executing rule CO.10
+2026-11-27 23:03:55 +0530: Memory Usage (692096K) : Executing rule CO.11
+2026-11-27 23:03:55 +0530: Memory Usage (692096K) : main DRC Total Run time 61.00306373 seconds
+27-Nov-2026 23:03:55 | ERROR   | Klayout DRC run is not clean.
+27-Nov-2026 23:03:55 | ERROR   | Violated rules are : {'MT.3', 'M5.4', 'M3.4', 'M4.4', 'M2.4'}
+

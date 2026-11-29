@@ -1,0 +1,48 @@
+{
+  "reviewed_commit": "74cf0504997df57046ebc1763b316609248d5cad",
+  "official_precheck_coverage_verified": true,
+  "precheck_checks_passed": 12,
+  "geometry_deck_executions": 163,
+  "antenna_deck_executions": 13,
+  "coverage": {
+    "drc_gf180mcuD.xml": {
+      "categories": 739,
+      "violations": 0,
+      "sha256": "63fa5855254ef06ccc056f88522c3be6a60d58241e0340f61f8eae442ef8c81f"
+    },
+    "drc_antenna.xml": {
+      "categories": 24,
+      "violations": 0,
+      "sha256": "17e1ff66542c4591128472baa78abbf2f17be23bfd95158c862a910e818ce575"
+    }
+  },
+  "connectivity_construction_logged": true,
+  "source_and_closure_artifact_hash_counts": {
+    "sources.sha256": 15,
+    "artifacts.sha256": 10
+  },
+  "precheck_driver_commit": "21568ef7dc774bfadfd3ff6793f36f8437d088b2",
+  "driver_working_copy_unmodified": true,
+  "compatible_deck_sha256": "992ed4d439ac8f3db91753b955b126d4f75d6675da9d911be17b773dde09c0d6",
+  "staged_input_hashes_verified_against_closure": true,
+  "nine_corner_acceptance_passed": true,
+  "worst_setup_slack_ns": 2.042355675721165,
+  "worst_hold_slack_ns": 0.17129231851100438,
+  "rtl_and_5v_tracked_paths_unchanged_since": "b979e5b",
+  "five_volt_local_artifacts_verified": [
+    "tt_submission/tt_um_kazenoko_talos2.gds",
+    "tt_submission/tt_um_kazenoko_talos2.oas",
+    "tt_submission/tt_um_kazenoko_talos2.v",
+    "tt_submission/tt_um_kazenoko_talos2.lef",
+    "tt_submission/tt_um_kazenoko_talos2.nom.spef",
+    "tt_submission/tt_um_kazenoko_talos2.min.spef",
+    "tt_submission/tt_um_kazenoko_talos2.max.spef",
+    "tt_submission/pdk.json",
+    "tt_submission/resolved.json",
+    "tt_submission/commit_id.json"
+  ],
+  "five_volt_local_artifacts_missing": [],
+  "scope": "Independent inspection of archived logs, report databases, live staged inputs and driver/deck hashes; reran metrics acceptance, not place-and-route or DRC.",
+  "final_assembled_chip_density_verified": false,
+  "shared_chip_supply_confirmed": false
+}

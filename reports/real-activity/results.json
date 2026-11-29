@@ -1,0 +1,205 @@
+{
+  "dataset": "UCI HAR doi:10.24432/C54S4K",
+  "dataset_sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+  "image_sha256": "9b1ea257a58fb12e97ea252f2a724d3efe6ef98f9e0586d0250837f8c25d4d2c",
+  "train_windows": 7352,
+  "test_windows": 2947,
+  "validation_subjects": [
+    1,
+    7,
+    15,
+    21,
+    26,
+    30
+  ],
+  "train_test_subjects_disjoint": true,
+  "encoder_center": [
+    0.8011021595272938,
+    0.028732241502651714,
+    0.08270094281932322,
+    -0.0003406633909743637
+  ],
+  "encoder_scale": [
+    0.41797446097161317,
+    0.3864824546762447,
+    0.36722371975181506,
+    0.2620655726988325
+  ],
+  "results": {
+    "analog_moments": {
+      "features": 12,
+      "alpha": 10,
+      "validation_accuracy": 0.897045244690674,
+      "test_accuracy": 0.8479809976247031,
+      "confusion": [
+        [
+          451,
+          5,
+          38,
+          1,
+          1,
+          0
+        ],
+        [
+          50,
+          415,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          92,
+          25,
+          302,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          335,
+          152,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          46,
+          486,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          27,
+          510
+        ]
+      ]
+    },
+    "event_moments": {
+      "features": 24,
+      "alpha": 1,
+      "validation_accuracy": 0.8342566943674977,
+      "test_accuracy": 0.7617916525279945,
+      "confusion": [
+        [
+          419,
+          28,
+          48,
+          1,
+          0,
+          0
+        ],
+        [
+          92,
+          354,
+          16,
+          9,
+          0,
+          0
+        ],
+        [
+          193,
+          31,
+          196,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          288,
+          199,
+          0
+        ],
+        [
+          5,
+          3,
+          0,
+          73,
+          451,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          537
+        ]
+      ]
+    },
+    "frozen_reservoir_spike_counts": {
+      "features": 64,
+      "alpha": 1,
+      "validation_accuracy": 0.7908587257617729,
+      "test_accuracy": 0.7088564642008822,
+      "confusion": [
+        [
+          343,
+          74,
+          76,
+          1,
+          2,
+          0
+        ],
+        [
+          70,
+          343,
+          57,
+          0,
+          1,
+          0
+        ],
+        [
+          206,
+          43,
+          170,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          7,
+          2,
+          269,
+          212,
+          0
+        ],
+        [
+          3,
+          12,
+          2,
+          88,
+          427,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          537
+        ]
+      ]
+    }
+  },
+  "software_seconds": {
+    "analog_features": 0.03635724983178079,
+    "event_features": 0.06357633392326534,
+    "reservoir": 1.699351791990921
+  },
+  "host": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "scope": "Software accuracy transfer check; no physical FPGA, MCU timing, or power claim."
+}

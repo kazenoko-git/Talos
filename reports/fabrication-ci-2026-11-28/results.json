@@ -1,0 +1,551 @@
+{
+  "project_ci_passed": true,
+  "source_commit": "d59356e9a46ed63310483f0b66a944d2636ed94e",
+  "runs": {
+    "gds": {
+      "conclusion": "success",
+      "createdAt": "2026-11-28T16:24:31Z",
+      "headSha": "d59356e9a46ed63310483f0b66a944d2636ed94e",
+      "jobs": [
+        {
+          "completedAt": "2026-11-28T16:30:51Z",
+          "conclusion": "success",
+          "databaseId": 141040943076,
+          "name": "gds",
+          "startedAt": "2026-11-28T16:26:24Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-28T16:26:27Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-28T16:26:25Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:26:30Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6",
+              "number": 2,
+              "startedAt": "2026-11-28T16:26:27Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:26:30Z",
+              "conclusion": "success",
+              "name": "Checkout pinned Tiny Tapeout tools",
+              "number": 3,
+              "startedAt": "2026-11-28T16:26:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:26:34Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v6",
+              "number": 4,
+              "startedAt": "2026-11-28T16:26:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:27:05Z",
+              "conclusion": "success",
+              "name": "Install build dependencies",
+              "number": 5,
+              "startedAt": "2026-11-28T16:26:34Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:27:14Z",
+              "conclusion": "success",
+              "name": "Generate pin configuration and select 5 V libraries",
+              "number": 6,
+              "startedAt": "2026-11-28T16:27:05Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:30:25Z",
+              "conclusion": "success",
+              "name": "Build GDS at 40 MHz",
+              "number": 7,
+              "startedAt": "2026-11-28T16:27:14Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:30:26Z",
+              "conclusion": "success",
+              "name": "Routing and cell summaries",
+              "number": 8,
+              "startedAt": "2026-11-28T16:30:25Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:30:26Z",
+              "conclusion": "success",
+              "name": "Package Tiny Tapeout submission",
+              "number": 9,
+              "startedAt": "2026-11-28T16:30:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:30:28Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v7",
+              "number": 10,
+              "startedAt": "2026-11-28T16:30:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:30:37Z",
+              "conclusion": "success",
+              "name": "Render layout preview",
+              "number": 11,
+              "startedAt": "2026-11-28T16:30:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:30:38Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v7",
+              "number": 12,
+              "startedAt": "2026-11-28T16:30:37Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:30:49Z",
+              "conclusion": "success",
+              "name": "Retain build logs and configuration",
+              "number": 13,
+              "startedAt": "2026-11-28T16:30:38Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:30:49Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v6",
+              "number": 24,
+              "startedAt": "2026-11-28T16:30:49Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:30:49Z",
+              "conclusion": "success",
+              "name": "Post Checkout pinned Tiny Tapeout tools",
+              "number": 25,
+              "startedAt": "2026-11-28T16:30:49Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:30:49Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6",
+              "number": 26,
+              "startedAt": "2026-11-28T16:30:49Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:30:49Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 27,
+              "startedAt": "2026-11-28T16:30:49Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kazenoko-git/Talos/actions/runs/46164994851/job/141040943076"
+        },
+        {
+          "completedAt": "2026-11-28T16:34:09Z",
+          "conclusion": "success",
+          "databaseId": 141042162934,
+          "name": "precheck",
+          "startedAt": "2026-11-28T16:30:53Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-28T16:30:58Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-28T16:30:54Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:34:05Z",
+              "conclusion": "success",
+              "name": "Run TinyTapeout/tt-gds-action/precheck@df73a1e7b52e940423ff55f9354b2b8140d38cb7",
+              "number": 2,
+              "startedAt": "2026-11-28T16:30:58Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:34:06Z",
+              "conclusion": "success",
+              "name": "Post Run TinyTapeout/tt-gds-action/precheck@df73a1e7b52e940423ff55f9354b2b8140d38cb7",
+              "number": 4,
+              "startedAt": "2026-11-28T16:34:05Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:34:06Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 5,
+              "startedAt": "2026-11-28T16:34:06Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kazenoko-git/Talos/actions/runs/46164994851/job/141042162934"
+        },
+        {
+          "completedAt": "2026-11-28T16:39:10Z",
+          "conclusion": "success",
+          "databaseId": 141042162990,
+          "name": "gl_test",
+          "startedAt": "2026-11-28T16:30:53Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-28T16:30:56Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-28T16:30:53Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:30:57Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6",
+              "number": 2,
+              "startedAt": "2026-11-28T16:30:56Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:38:58Z",
+              "conclusion": "success",
+              "name": "Run TinyTapeout/tt-gds-action/gl_test@df73a1e7b52e940423ff55f9354b2b8140d38cb7",
+              "number": 3,
+              "startedAt": "2026-11-28T16:30:57Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:39:08Z",
+              "conclusion": "success",
+              "name": "Post Run TinyTapeout/tt-gds-action/gl_test@df73a1e7b52e940423ff55f9354b2b8140d38cb7",
+              "number": 5,
+              "startedAt": "2026-11-28T16:38:58Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:39:08Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6",
+              "number": 6,
+              "startedAt": "2026-11-28T16:39:08Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:39:08Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 7,
+              "startedAt": "2026-11-28T16:39:08Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kazenoko-git/Talos/actions/runs/46164994851/job/141042162990"
+        },
+        {
+          "completedAt": "2026-11-28T16:39:33Z",
+          "conclusion": "success",
+          "databaseId": 141044441749,
+          "name": "viewer",
+          "startedAt": "2026-11-28T16:39:12Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-28T16:39:15Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-28T16:39:13Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:39:31Z",
+              "conclusion": "success",
+              "name": "Run TinyTapeout/tt-gds-action/viewer@df73a1e7b52e940423ff55f9354b2b8140d38cb7",
+              "number": 2,
+              "startedAt": "2026-11-28T16:39:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:39:31Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 3,
+              "startedAt": "2026-11-28T16:39:31Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kazenoko-git/Talos/actions/runs/46164994851/job/141044441749"
+        }
+      ],
+      "status": "completed",
+      "updatedAt": "2026-11-28T16:39:34Z",
+      "url": "https://github.com/kazenoko-git/Talos/actions/runs/46164994851"
+    },
+    "test": {
+      "conclusion": "success",
+      "createdAt": "2026-11-28T16:24:31Z",
+      "headSha": "d59356e9a46ed63310483f0b66a944d2636ed94e",
+      "jobs": [
+        {
+          "completedAt": "2026-11-28T16:28:55Z",
+          "conclusion": "success",
+          "databaseId": 141040432964,
+          "name": "test",
+          "startedAt": "2026-11-28T16:24:34Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-28T16:24:35Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-28T16:24:34Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:24:37Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6",
+              "number": 2,
+              "startedAt": "2026-11-28T16:24:35Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:24:37Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v6",
+              "number": 3,
+              "startedAt": "2026-11-28T16:24:37Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:24:54Z",
+              "conclusion": "success",
+              "name": "Install simulation dependencies",
+              "number": 4,
+              "startedAt": "2026-11-28T16:24:37Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:26:10Z",
+              "conclusion": "success",
+              "name": "Reference and spiking regressions",
+              "number": 5,
+              "startedAt": "2026-11-28T16:24:54Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:28:51Z",
+              "conclusion": "success",
+              "name": "Test submission pins at 40 MHz",
+              "number": 6,
+              "startedAt": "2026-11-28T16:26:10Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:28:52Z",
+              "conclusion": "success",
+              "name": "Retain waveforms and test results",
+              "number": 7,
+              "startedAt": "2026-11-28T16:28:51Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:28:53Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v6",
+              "number": 13,
+              "startedAt": "2026-11-28T16:28:52Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:28:53Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6",
+              "number": 14,
+              "startedAt": "2026-11-28T16:28:53Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:28:53Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 15,
+              "startedAt": "2026-11-28T16:28:53Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kazenoko-git/Talos/actions/runs/46164994875/job/141040432964"
+        }
+      ],
+      "status": "completed",
+      "updatedAt": "2026-11-28T16:28:56Z",
+      "url": "https://github.com/kazenoko-git/Talos/actions/runs/46164994875"
+    },
+    "docs": {
+      "conclusion": "success",
+      "createdAt": "2026-11-28T16:24:31Z",
+      "headSha": "d59356e9a46ed63310483f0b66a944d2636ed94e",
+      "jobs": [
+        {
+          "completedAt": "2026-11-28T16:25:19Z",
+          "conclusion": "success",
+          "databaseId": 141040433214,
+          "name": "docs",
+          "startedAt": "2026-11-28T16:24:34Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-28T16:24:37Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-28T16:24:35Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:24:40Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v6",
+              "number": 2,
+              "startedAt": "2026-11-28T16:24:37Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:25:16Z",
+              "conclusion": "success",
+              "name": "Run TinyTapeout/tt-gds-action/docs@df73a1e7b52e940423ff55f9354b2b8140d38cb7",
+              "number": 3,
+              "startedAt": "2026-11-28T16:24:40Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:25:16Z",
+              "conclusion": "success",
+              "name": "Post Run TinyTapeout/tt-gds-action/docs@df73a1e7b52e940423ff55f9354b2b8140d38cb7",
+              "number": 5,
+              "startedAt": "2026-11-28T16:25:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:25:16Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v6",
+              "number": 6,
+              "startedAt": "2026-11-28T16:25:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-28T16:25:16Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 7,
+              "startedAt": "2026-11-28T16:25:16Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kazenoko-git/Talos/actions/runs/46164995005/job/141040433214"
+        }
+      ],
+      "status": "completed",
+      "updatedAt": "2026-11-28T16:25:20Z",
+      "url": "https://github.com/kazenoko-git/Talos/actions/runs/46164995005"
+    }
+  },
+  "pdk": {
+    "FLOW_NAME": "LibreLane",
+    "FLOW_VERSION": "3.0.14",
+    "PDK": "gf180mcuD",
+    "PDK_SOURCE": "open_pdks",
+    "PDK_VERSION": "54435919abffb937387ec956209f9cf5fd2dfbee"
+  },
+  "core_clock_hz": 40000000,
+  "supply_contract_v": 5.0,
+  "sta_corners": [
+    "nom_tt_025C_5v00",
+    "nom_ss_125C_4v50",
+    "nom_ff_n40C_5v50",
+    "min_tt_025C_5v00",
+    "min_ss_125C_4v50",
+    "min_ff_n40C_5v50",
+    "max_tt_025C_5v00",
+    "max_ss_125C_4v50",
+    "max_ff_n40C_5v50"
+  ],
+  "metrics": {
+    "design__instance__area__stdcell": 113235.0,
+    "design__core__area": 223686.0,
+    "design__instance__utilization": 0.506222,
+    "timing__setup__ws": 2.8323584279641207,
+    "timing__hold__ws": 0.04416167556639972,
+    "route__drc_errors": 0.0,
+    "magic__drc_error__count": 0.0,
+    "design__lvs_error__count": 0.0,
+    "design__max_slew_violation__count": 0.0,
+    "design__max_fanout_violation__count": 0.0,
+    "design__max_cap_violation__count": 0.0
+  },
+  "source_sha256": {
+    "src/project.v": "6e085c19ad6aaa07ca30ecdc0a089b86506844509e3db4bd2c0bfe7d5050e8f8",
+    "src/talos_spiking_core.v": "db4fd74c0921ed961533ddd1713543328c207d53613e91840ded08bb63eb92dd",
+    "src/spiking_engine.v": "6802a966fa80300b53d44aeea18d0c884ac67e5c7590f65711f7696678efcb78",
+    "src/lif_update.v": "ea685f3865ca3289abd560385cc9da4fb986200f1122b69f3569c24b155b4757",
+    "src/host_spi.v": "3500e7345a4bf744bded419d622a6867f3c84b5563cd19799765bb5adac3d252",
+    "src/spi_ram.v": "5669756923b4dce1cbcfc074bfa08bb27e54479d65863cf0652e8452120da6e7",
+    "src/config.json": "d63eaa73be83445fdf4cbfc6c6a81ae5db2bd67cf4a939d25d5fcd194b715b0c",
+    "config/gf180-5v.json": "9be0a7f5ab5e943556d645df625eb31033322f26182c70b33814ff6685c25952",
+    "scripts/configure_submission.py": "1e05b86949b4960aba58c6714b477e87f6cdd6621a4e649a9fba67caeb8dbfa6",
+    "info.yaml": "03569f60730d07b7b29a422654af4cd75ce48929983864ab17140cc0bd90e231",
+    "test/tb.v": "5331312eecd0ae4aa5c408512fe1e15237db56c9f53dfa5c4705fb90939c99e6",
+    "test/test_submission.py": "5f29553f62a10c78a6a3ec31e8452ffc39ed879cb156887521ad7fdaeef6d347",
+    "test/test_spiking_system.py": "cc0c87a9de40844090c5685c15a21b8319207af2238cbcfe4b6cb3c1b510114c",
+    "test/spi_sram_model.v": "6ae54be002c9db38978f0ca449aff9f4a275240c4e11de2433281dfe04cd7a2c",
+    "test/Makefile": "935357d512532a27984c51dbd165bf888b7e6df8c3086f573f70c85ad3ed06d4",
+    "test/requirements.txt": "c1ba8e1b931e68c3ff600bb849f20975435fedbb7e5f83932095a05d2dca1372",
+    ".github/workflows/docs.yaml": "15fe3e0a697e67df0dde74ee0ebc67d1336227a1c0c0e0bdcbcd604b6a3baeba",
+    ".github/workflows/gds.yaml": "b77ba03e84902c7a28715b6e5b20f2eecbb7d8b23b3719197927449bd91e755b",
+    ".github/workflows/test.yaml": "3de63c5d7a7f58cda8d4fcbc68b76340ae3900931dc771168337c00ede520681"
+  },
+  "artifact_sha256": {
+    "tt_submission/tt_um_kazenoko_talos2.gds": "6165a21b37ae8edb067bab59614f62dc691f2042049a3cdcf34261fd8a751a05",
+    "tt_submission/tt_um_kazenoko_talos2.oas": "e873c910ce6c91823cb203ead9017dbf8146fd3428129ba0b3d46cdb5ada1ebe",
+    "tt_submission/tt_um_kazenoko_talos2.v": "d809b6609711a578238ccf8311d0824f4dd37cc27ca79e58d50d8e494e959e30",
+    "tt_submission/tt_um_kazenoko_talos2.lef": "3d5adf8ab924527ff608097ab924a055ee3a5e65d03096df6ff51248869f30f3",
+    "tt_submission/tt_um_kazenoko_talos2.nom.spef": "4474b1e618c62a6f51bd89a8872ccd3ee9f5b26045d4bba8dd8908c4004982fb",
+    "tt_submission/tt_um_kazenoko_talos2.min.spef": "db9a7a271288178ca9b7d4bc200f8c6f01f4ac208f079894cf0464394a8dfdbb",
+    "tt_submission/tt_um_kazenoko_talos2.max.spef": "d4fa3ce9771e02e761a0ab1ca16022eb2d3836813478a35eed8b5c3a50aa52e5",
+    "tt_submission/pdk.json": "83cb42fac136ebe5c50a2df2635f8604c30e9d0712eb0de1c9c90c98b69312bb",
+    "tt_submission/resolved.json": "6fa1bdaf6d37a7ee2be3ecadc3be2435d2b4a4d6109b0c115fd22961f0354031",
+    "tt_submission/commit_id.json": "01d327d0c4afe9984e706259defa682341c3b444c149b946f1ffa32d0b3580c1"
+  },
+  "report_sha256": {
+    "gate-level.xml": "52054fbfbb8db318793d3e7983cfca6471914f3a2e7b16fa44ffedf1f4e39b69",
+    "precheck.md": "3e2d5f7aec5f0274d2a6b0b5eaf236b2c737dd1b224d829d2c9ceafd210e9aeb",
+    "metrics.csv": "c3c2f44373e13bc9dc1849647dc55ee2fc40dd9f50735684e1d78fb472feb242",
+    "precheck.xml": "6991d9464819dd83e1d9fd7d0538328533bd4770cf0e43c4bf53f30a3eea03be"
+  },
+  "viewer_url": "https://kazenoko-git.github.io/Talos/",
+  "final_assembly_density_verified": false,
+  "physical_external_sram_verified": false,
+  "scope": "Project CI: pin-level RTL and functional unit-delay gate simulation, extracted core timing, official project precheck. Final assembled-chip fill/density and physical carrier interfaces remain separate checks.",
+  "published_oas_verified": true,
+  "pages_allowed_branches": [
+    "main",
+    "talos_2"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "src/project.v": "6e085c19ad6aaa07ca30ecdc0a089b86506844509e3db4bd2c0bfe7d5050e8f8",
+  "src/talos_spiking_core.v": "db4fd74c0921ed961533ddd1713543328c207d53613e91840ded08bb63eb92dd",
+  "src/spiking_engine.v": "6802a966fa80300b53d44aeea18d0c884ac67e5c7590f65711f7696678efcb78",
+  "src/lif_update.v": "ea685f3865ca3289abd560385cc9da4fb986200f1122b69f3569c24b155b4757",
+  "src/host_spi.v": "3500e7345a4bf744bded419d622a6867f3c84b5563cd19799765bb5adac3d252",
+  "src/spi_ram.v": "5669756923b4dce1cbcfc074bfa08bb27e54479d65863cf0652e8452120da6e7",
+  "fpga/fabricfox/top.v": "9ff2c93c800888b5715e34cac276a5246a33c3d71c4b5c86fbf5e4ba7e5fe1e4",
+  "fpga/fabricfox/sram_emulator.v": "7363a572fc4a75c86d6fb559640be1ed552920f0a3c6a70fb9087c0bd5df44af",
+  "fpga/fabricfox/replay_micropython.py": "a47f4b429fd46a0560159acda11917b0f2f7d75cf1d05ebda6df3249ea3f4f5e",
+  "fpga/fabricfox/batch_micropython.py": "894dcc2c116c80a08ce957d1adccef464549bed363c2942f2074d8864f2ec1c4",
+  "scripts/prepare_physical_batch.py": "8e4c53242f00ab4b407f1b6c578a85fcda0ef46e7898401db4dc02b8fdcb9076",
+  "scripts/run_physical_batch.py": "5e57f4ba468ec7290f48e27aa029e60730e629795374597e8dc0501d2b89c404",
+  "scripts/remote_fpga_repl.py": "0626cafdf698dfa45931170156eac5dbd42ff62175b2a6d3d0e663a8dd990954",
+  "test/fixtures/shared64x8_readouts.json": "b1df8df2d9c6e65e8088421ab3566512ece3ee059350c305d4146fd75054e0b3"
+}
