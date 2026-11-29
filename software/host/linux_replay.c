@@ -1,5 +1,5 @@
-/* SPDX-License-Identifier: Apache-2.0
- * Physical Linux spidev replay; no simulated transport is selected here. */
+// SPDX-License-Identifier: Apache-2.0
+// Replay through physical Linux spidev.
 #define _POSIX_C_SOURCE 200809L
 #include "talos.h"
 #include <errno.h>

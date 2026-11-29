@@ -68,8 +68,7 @@ def main():
     assert not set(subjects) & set(test_subjects)
     validation_subjects = sorted(set(subjects))[::4]
     validation = np.isin(subjects, validation_subjects)
-    # Four sensor axes, each encoded into positive and negative threshold events.
-    # All thresholds are unsupervised and fitted on training subjects only.
+    # Encode four axes using positive/negative thresholds fitted on training subjects.
     def encode(x, center, scale):
         normalized = (x - center) / scale
         return np.stack([normalized > 0.5, normalized < -0.5], axis=-1).reshape(len(x), 128, 8)
