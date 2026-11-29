@@ -1,0 +1,22 @@
+{
+  "neurons": 32,
+  "fanin": 16,
+  "core_clock_hz": 16000000,
+  "memory_sck_hz": 4000000,
+  "step_cycles": [
+    13856,
+    13856,
+    13856,
+    13856,
+    13856
+  ],
+  "step_ms": [
+    0.866,
+    0.866,
+    0.866,
+    0.866,
+    0.866
+  ],
+  "host_half_period_min_cycles": 8,
+  "mode": "SQI sequential bursts; cycle measurement, not physical timing closure"
+}
