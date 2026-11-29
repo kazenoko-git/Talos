@@ -10,7 +10,10 @@ previous complete spike vector, so neuron order does not change the simulated
 network. A neuron leaks, integrates its input and recurrent current, fires at
 threshold, and resets its membrane on firing. The complete 64-bit spike vector
 is published after all neurons finish. The host starts each logical timestep;
-40 MHz is the ASIC core clock target, not the network timestep rate.
+A complete 64-neuron step takes 23,296 core cycles: 582.4 µs at 40 MHz or
+approximately 862.8 µs at 27 MHz, before host communication.
+The main-branch core target is 40 MHz; the 3.3 V variant targets approximately
+27 MHz. Neither is the network timestep rate.
 
 Graph, parameters and persistent membranes reside in external serial SRAM.
 Talos initializes sequential access and quad mode, then uses four data lines
@@ -21,8 +24,9 @@ for SRAM transfers. The selected configuration has no neuron cache. The basic
 ## How to test
 
 Supply the final board at its specified voltage and provide a core clock on
-`clk`. The current implementation is hardened for a 5 V core supply and a
-40 MHz clock. Hold `rst_n` low for at least ten clock cycles and allow SRAM
+`clk`. The main branch selects a 5 V core supply and
+40 MHz clock; `talos2-3v3` selects 3.3 V and approximately 27 MHz. Use the
+variant matching the actual board supply and its corresponding layout. Hold `rst_n` low for at least ten clock cycles and allow SRAM
 initialization to complete after reset. Do not connect a 3.3 V-only host
 directly to 5 V outputs; use suitable voltage translation on the carrier.
 
