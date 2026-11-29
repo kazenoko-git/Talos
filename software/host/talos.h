@@ -6,8 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* Callback holds CS low for the complete buffer, transfers mode-0 MSB-first,
- * then raises CS. Return 0 on success. Respect the documented SCK pulse limits. */
+// Transfer the whole buffer under one CS pulse, mode 0, MSB first; return 0 on success.
 typedef int (*talos_spi_transfer)(void *,const uint8_t *,uint8_t *,size_t);
 typedef struct {
  void *context;
