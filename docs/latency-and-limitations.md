@@ -1,18 +1,18 @@
 # Step latency and limitations
 
-> **TL;DR:** Talos 2 quadrupled the neuron count, bumped the clock from 16 MHz to 40 MHz, pipelined the LIF unit, upgraded to 4-wire QSPI — and ended up **582× slower per network step** (~146× slower per neuron) than Talos 1. The culprit isn't the math; it's the serial bus feeding it.
+> **TL;DR:** At its **5 V / 40 MHz** target clock, Talos 2 is **582× slower per network step** (~146× lower neuron-update throughput) than Talos 1 — and ~863× slower at **3.3 V / ~27 MHz** — based on RTL-derived cycle counts (not fabricated-silicon measurements). The culprit isn't the math; it's the external serial bus feeding it.
 
 Checked on **29 November 2026** without changing production RTL. Architecture is frozen at one shared pipelined engine, `64×8` LIF core, INT16 membranes, cache off, and external quad-SPI SRAM.
 
-## The 582× cliff
+## The 582× cliff (5 V / 40 MHz vs. Talos 1)
 
-| Design | Work per step | Core cycles | Target core clock | Step time *(excl. host SPI)* |
+| Design | Work per step | RTL-derived core cycles | Target core clock | Calculated step latency *(excl. host SPI, not measured ASIC)* |
 | --- | --- | ---: | ---: | ---: |
-| **Talos 1** | 16 fixed-topology INT8 neurons | 16 | 16 MHz | **1.0 µs** |
+| **Talos 1** | 16 fixed-topology INT8 neurons | 16 *(≥ 17 between accepted starts)* | 16 MHz | **1.0 µs** |
 | **Talos 2 (5 V)** | 64 programmable INT16 neurons | 23,296 | 40 MHz | **582.4 µs** |
 | **Talos 2 (3.3 V)** | 64 programmable INT16 neurons | 23,296 | ~27 MHz | **~862.8 µs** |
 
-*Notes:* Cycle counts come from fresh functional simulations; step times are derived at routed clock targets and exclude host transfers, model upload, state clear, and SRAM init. Talos 1 needs ≥ 17 cycles between accepted starts. The two chips do different work (fixed vs. programmable topology), so this is a throughput comparison, not an equal-model benchmark.
+*Notes:* Cycle counts come from functional RTL simulations; step latencies are calculated from those counts at routed clock targets (not physical ASIC measurements) and exclude host transfers, model upload, state clear, and SRAM init. Note the distinction between Talos 1's 16-cycle processing latency and its ≥ 17-cycle minimum accepted-start interval. The two chips perform different work (fixed vs. programmable topology), so this is a throughput comparison, not an equal-model benchmark.
 
 ## Why is it so slow? (The von Neumann bottleneck)
 
@@ -38,11 +38,11 @@ Across 64 neurons, that is **1,280 payload bytes** per step. Add command/address
 - **Pin ceiling:** Four independent QSPI channels would need 16 bidirectional data pins alone, which the tile I/O budget can't support.
 - **Even with longer bursts:** Pure payload alone (zero command/dummy overhead) still needs **256 µs** at 10 MHz SQI.
 
-## Area screening (why we can't just brute-force it either)
+## Preliminary area-screening estimates (not routed multi-engine builds)
 
-Isolated synthesis with the limited typical-corner GF180 5 V library gives these screening estimates (not routed 4-engine runs) against a **223,686 µm²** core budget:
+Isolated synthesis with the limited typical-corner GF180 5 V library gives these **preliminary area-screening estimates** (not routed four-engine place-and-route implementations) against a **223,686 µm²** core budget:
 
-| Block / Scenario | Mapped area | Fits in 223,686 µm² core? |
+| Block / Scenario | Preliminary estimated mapped area | Fits in 223,686 µm² core? |
 | --- | ---: | --- |
 | 1 pipelined LIF arithmetic unit | 18,714 µm² | — |
 | 1 quad-SPI controller | 10,118 µm² | — |
