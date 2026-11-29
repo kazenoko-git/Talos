@@ -2,10 +2,10 @@ name: gds
 
 on:
   push:
-    branches: [codex/talos2-5v]
+    branches: [main]
     paths-ignore: ['reports/**', '**/*.md']
   pull_request:
-    branches: [codex/talos2-5v]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
