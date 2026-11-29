@@ -6,8 +6,7 @@ from machine import Pin, SoftSPI
 
 def init_spi():
     global _spi, _cs
-    # TTDBv3: ui4=GPIO21, ui5=GPIO22, ui6=GPIO23, uo0=GPIO33.
-    # These ui pins passed the SDK's contention checks on the selected board.
+    # Verified TTDBv3 pins: ui4=21, ui5=22, ui6=23, uo0=33.
     _cs = Pin(23, Pin.OUT, value=1)
     _spi = SoftSPI(baudrate=250000, polarity=0, phase=0,
                    sck=Pin(21), mosi=Pin(22), miso=Pin(33))
