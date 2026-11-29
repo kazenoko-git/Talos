@@ -1,5 +1,12 @@
 # 3.3 V @ 27 MHz Closure Report (`closure-27mhz`, 64×8)
 
+> [!WARNING]
+> Independent review on 29 November verified timing and electrical closure,
+> but found a precheck-driver/PDK-deck interface mismatch. The archived 12/12
+> precheck result does **not** establish full geometry/antenna coverage.
+> See [verification findings and required rerun](review.md). The original
+> experiment's claims and raw reports are retained below for traceability.
+
 This isolated experiment closes the **3.3 V, 27.0 MHz (`37.037 ns`)**, **64×8** GF180MCU D candidate (`CACHE_NEURONS=0`, quad-SPI SRAM, 2×2 tile `711.2 × 325.36 µm`) by eliminating all 33 slew violations from [verify-27mhz](../verify-27mhz-metrics.json), enforcing setup, hold, slew, and capacitance checks across **all nine extracted corners** in LibreLane `resolved.json`, passing the **official Tiny Tapeout GF180 precheck** (`12/12`), and passing the submission gate-level test.
 
 > [!NOTE]
