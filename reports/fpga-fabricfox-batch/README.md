@@ -60,8 +60,7 @@ Regenerating data overwrites the manifest; preserve archived evidence before a
 new experiment. The runner reuses only complete chunks with matching source
 and manifest hashes. Review the selected board and loaded design before resuming.
 
-Screenshots are native Arc captures. The comparison page is a local report
-rendered from verified results, not a modification of the service's website.
+The uploaded bitstream (`tt_um_talos2_spi456`) and hardware telemetry were captured on Tiny Tapeout FPGA emulation board `fpga-4`.
 
 ## Results — 28 November 2026
 
@@ -79,7 +78,7 @@ The run took 658.5 seconds including host diagnostics and network transfers. All
 
 - [Standalone comparison report](report.html)
 - [Results and trace hashes](results.json)
-- [Live board screenshot](screenshots/live-fpga.jpg)
-- [Comparison screenshot](screenshots/comparison.jpg)
+
+![TT FPGA emulation board 4 running Talos 2 batch replay](../../docs/images/fpga-board4.jpg)
 
 This fresh 128-stream XOR sample is smaller than the software/RTL 30k study. Its percentages should not be treated as a precise estimate of population accuracy or as a physical full-30k replay.
