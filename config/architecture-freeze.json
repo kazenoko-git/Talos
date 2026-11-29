@@ -1,0 +1,30 @@
+{
+  "status": "frozen",
+  "date": "2026-11-29",
+  "neurons": 64,
+  "fanin": 8,
+  "membrane_bits": 16,
+  "engines": 1,
+  "cache_neurons": 0,
+  "ram_quad": true,
+  "image_bytes": 1152,
+  "protocol": "0x21",
+  "step_cycles": 23296,
+  "variants": {
+    "main": {
+      "supply_v": 5,
+      "clock_mhz": 40,
+      "step_us": 582.4
+    },
+    "talos2-3v3": {
+      "supply_v": 3.3,
+      "clock_mhz": 27,
+      "step_us": 862.8148148148148
+    }
+  },
+  "limitations": [
+    "External serial-memory traffic limits step rate.",
+    "No measured MCU speed or energy advantage.",
+    "Carrier SRAM and final assembled-chip validation remain pending."
+  ]
+}
