@@ -1,11 +1,6 @@
-<!-- README.md -->
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
-
 # Talos: 16-Neuron Spiking Neuromorphic Reservoir
 
-
-
-Talos is a 16-neuron recurrent Leaky Integrate-and-Fire (LIF) Liquid State Machine (LSM) digital ASIC. It is built with open-source GlobalFoundries 180nm (GF180MCU) standard cells on a single 1x1 tile for the Hack Club "Basics of ASICs" MPW run on wafer.space [7], [8].
+Talos 1 is a 16-neuron recurrent Leaky Integrate-and-Fire (LIF) Liquid State Machine (LSM) digital ASIC. It is built with open-source GlobalFoundries 180nm (GF180MCU D) standard cells on a single 1×1 tile for the Hack Club "Basics of ASICs" MPW run on wafer.space [7], [8].
 
 It works as a neuromorphic temporal co-processor for microcontrollers like the ESP32, RP2040, Arduino, or Raspberry Pi. It takes complex, non-linear streaming time-series signals like audio keywords, biomedical ECG signals, IMU gestures and converts them into high-dimensional, linearly separable spike trains. LSMs are useful for this because they can capture time-dependent patterns without training a full recurrent neural network end-to-end [1].
 
@@ -82,7 +77,7 @@ Standard SPI Mode 0 interface running up to 16 MHz. In Mode 0, the clock idles l
 
 | Address | R/W | Name | Description |
 | :--- | :--- | :--- | :--- |
-| `0x00` | W | `CTRL` | Bit 0: Pulse `step_tick` (advances $t \to t+1$); Bit 1: `soft_rst` |
+| `0x00` | R/W | `CTRL` | Write Bit 0: Pulse `step_tick` ($t \to t+1$), Bit 1: `soft_rst`; Read Bit 2: `busy` |
 | `0x01` | R/W | `V_TH` | 8-bit signed firing threshold (default: `+32`) |
 | `0x02` | R/W | `W_SCALE` | 8-bit signed synaptic weight scale (default: `+12`) |
 | `0x03` | R/W | `EXT_SPIKE`| 8-bit external spike injection vector for Neurons 0–7 |
@@ -132,9 +127,13 @@ source ../.venv/bin/activate
 make COCOTB_TEST_MODULES=test_nn
 ```
 
-This benchmark streams 60 forward vs. reverse temporal spike wave sequences through the hardware model and achieves **100% classification accuracy** on unseen test trials using a linear readout layer on the 16-D reservoir state.
+This benchmark streams 60 repeated forward vs. reverse temporal spike wave sequences (`0→1→2` vs. `2→1→0`) through the hardware model and achieves **100% classification accuracy** on the held-out repeated-sweep test trials using a linear readout on the 16-D reservoir state (an order-preserving smoke demo; see Talos 2's [Talos 1 benchmark review](https://github.com/kazenoko-git/Talos/blob/talos_2/docs/talos1-benchmark-review.md) for caveats).
 
 ### 3. Waveform Inspection
+
+![Talos 1 simulation waveform showing SPI transactions, step_tick, 16-cycle busy pulses, and spikes_out](docs/images/talos1-waveform.png)
+
+*Surfer capture of `test/tb.fst`: Mode-0 SPI commands (`cs_n`, `sclk`, `mosi`, `miso`) trigger `step_tick`, driving `busy` high for 16 clock cycles (`1.0 µs` at 16 MHz) while `spikes_out[15:0]` latches onto `uo_out` and `uio_out`.*
 
 Waveforms are dumped to `test/tb.fst` during simulation:
 

@@ -114,6 +114,10 @@ The testbench checks:
 4. Recurrent spatio-temporal reservoir reverberation across all 16 neurons.
 5. Physical hardware pin stepping via `ui[3]`.
 
+![Talos 1 simulation waveform showing SPI transactions, step_tick, busy, and spikes_out](images/talos1-waveform.png)
+
+*Surfer capture of `test/tb.fst`: SPI commands drive `step_tick`, asserting `busy` for 16 cycles (`1.0 µs` at 16 MHz) and updating `spikes_out[15:0]` on `uo_out` and `uio_out`.*
+
 ### 2. Testing on Physical Silicon (with Microcontroller)
 
 1. Connect SPI lines (`sclk`, `mosi`, `miso`, `cs_n`) to an RP2040, ESP32, or Arduino.
