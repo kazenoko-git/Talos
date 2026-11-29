@@ -1,6 +1,6 @@
-# Talos 2 voltage variant: 5v
+# Talos 2 voltage variant: 3v3
 
-Branch: `codex/talos2-5v`. Nominal supply: 5 V. Core clock target: 40 MHz.
+Branch: `talos2-3v3`. Nominal supply: 3.3 V. Core clock target: 27 MHz.
 
 Same 64×8 spiking RTL, image format, and quad-SPI carrier-board SRAM architecture as `talos_2`. Supply-specific timing libraries, physical settings and submission clock select this variant. Both variants use the existing `gf180mcu_fd_sc_mcu7t5v0` cell family, characterized at the respective supplies.
 
