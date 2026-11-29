@@ -1,3 +1,5 @@
-# Host driver
+# Portable spiking host driver
 
-Future transport-independent C driver with SPI callbacks, capability/status access, bounded memory transfers, launch/completion, and error recovery. Start with the available ESP32, then add Arduino/ESP8266 and Raspberry Pi adapters. Freeze the wire protocol before implementing the driver.
+`talos.c` / `talos.h` implement SNN-0x21 with a user-provided mode-0 SPI transfer callback and bounded polling. Upload the image, clear state, launch steps, wait for results and read/acknowledge spikes. See the [protocol](../../docs/spiking-build.md) and [carrier wiring and platform examples](../../hardware/validation.md).
+
+Run `make test-host` for the host register-model regression. Linux replay and Arduino bring-up sources are available; physical MCU/carrier tests remain pending. The real-FPGA RP2350 replay is separate evidence.
