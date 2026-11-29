@@ -1,11 +1,11 @@
-# 40 MHz routed core target; final shuttle and external I/O signoff remain pending.
+# 27 MHz routed core target; final shuttle and external I/O signoff remain pending.
 project:
   title: "Talos 2: Programmable Spiking Processor"
   author: "Ivan"
   discord: "kazenowoko"
   description: "Stateful LIF neurons with programmable ternary recurrence and carrier SPI SRAM"
   language: "Verilog"
-  clock_hz: 40000000
+  clock_hz: 27000000
   tiles: "2x2"
   top_module: "tt_um_kazenoko_talos2"
   source_files:
