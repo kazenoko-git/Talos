@@ -1,0 +1,99 @@
+{
+  "library_sha256": "3d130919e2648e6b667f708645d1966501b1fb1e0a65e92bde183828b3ba6890",
+  "library_subset": true,
+  "corner": "tt_025C_5v00",
+  "results": [
+    {
+      "name": "buffer_32B",
+      "source": "src/input_buffer.v",
+      "source_sha256": "da9b29b1e47a03e441d0a0d447d14bf0f84f27f4374df81bbe0c45c22af607b0",
+      "area_um2": 33694.1248,
+      "area_mm2": 0.033694124799999996,
+      "cells": {
+        "gf180mcu_fd_sc_mcu7t5v0__inv_1": 8,
+        "gf180mcu_fd_sc_mcu7t5v0__and2_1": 16,
+        "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 463,
+        "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 123,
+        "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 256,
+        "gf180mcu_fd_sc_mcu7t5v0__or2_1": 11,
+        "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 2,
+        "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1": 256
+      },
+      "command": "read_verilog src/input_buffer.v; chparam -set BUFFER_SIZE 32 -set ADDR_WIDTH 5 input_buffer; synth -noabc -top input_buffer; dffunmap; dfflibmap -liberty build/area/gf180.lib; abc -liberty build/area/gf180.lib; clean; stat -liberty build/area/gf180.lib; write_json build/area/buffer_32B.json"
+    },
+    {
+      "name": "buffer_64B",
+      "source": "src/input_buffer.v",
+      "source_sha256": "da9b29b1e47a03e441d0a0d447d14bf0f84f27f4374df81bbe0c45c22af607b0",
+      "area_um2": 66391.6288,
+      "area_mm2": 0.0663916288,
+      "cells": {
+        "gf180mcu_fd_sc_mcu7t5v0__inv_1": 9,
+        "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 752,
+        "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 113,
+        "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 188,
+        "gf180mcu_fd_sc_mcu7t5v0__and2_1": 35,
+        "gf180mcu_fd_sc_mcu7t5v0__or2_1": 9,
+        "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 512,
+        "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1": 512
+      },
+      "command": "read_verilog src/input_buffer.v; chparam -set BUFFER_SIZE 64 -set ADDR_WIDTH 6 input_buffer; synth -noabc -top input_buffer; dffunmap; dfflibmap -liberty build/area/gf180.lib; abc -liberty build/area/gf180.lib; clean; stat -liberty build/area/gf180.lib; write_json build/area/buffer_64B.json"
+    },
+    {
+      "name": "buffer_128B",
+      "source": "src/input_buffer.v",
+      "source_sha256": "da9b29b1e47a03e441d0a0d447d14bf0f84f27f4374df81bbe0c45c22af607b0",
+      "area_um2": 132713.0112,
+      "area_mm2": 0.1327130112,
+      "cells": {
+        "gf180mcu_fd_sc_mcu7t5v0__inv_1": 10,
+        "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 383,
+        "gf180mcu_fd_sc_mcu7t5v0__and2_1": 96,
+        "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1494,
+        "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 193,
+        "gf180mcu_fd_sc_mcu7t5v0__or2_1": 26,
+        "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1024,
+        "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1": 1024
+      },
+      "command": "read_verilog src/input_buffer.v; chparam -set BUFFER_SIZE 128 -set ADDR_WIDTH 7 input_buffer; synth -noabc -top input_buffer; dffunmap; dfflibmap -liberty build/area/gf180.lib; abc -liberty build/area/gf180.lib; clean; stat -liberty build/area/gf180.lib; write_json build/area/buffer_128B.json"
+    },
+    {
+      "name": "ternary_pe",
+      "source": "src/ternary_pe.v",
+      "source_sha256": "6781f2eb4313e15a66a2696095b22afb2245d0195639275be405ade6448cc220",
+      "area_um2": 8291.2704,
+      "area_mm2": 0.0082912704,
+      "cells": {
+        "gf180mcu_fd_sc_mcu7t5v0__inv_1": 21,
+        "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 88,
+        "gf180mcu_fd_sc_mcu7t5v0__xnor2_1": 16,
+        "gf180mcu_fd_sc_mcu7t5v0__or2_1": 7,
+        "gf180mcu_fd_sc_mcu7t5v0__and2_1": 9,
+        "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 48,
+        "gf180mcu_fd_sc_mcu7t5v0__xor2_1": 44,
+        "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 46,
+        "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 39,
+        "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 19,
+        "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1": 34
+      },
+      "command": "read_verilog src/ternary_pe.v; synth -noabc -top ternary_pe; dffunmap; dfflibmap -liberty build/area/gf180.lib; abc -liberty build/area/gf180.lib; clean; stat -liberty build/area/gf180.lib; write_json build/area/ternary_pe.json"
+    },
+    {
+      "name": "partial_sum_bank",
+      "source": "src/partial_sum_bank.v",
+      "source_sha256": "244f8efdd3660c0aa330369ff4033ff7253bf3edd4fd38af202520e02b093c07",
+      "area_um2": 16398.144,
+      "area_mm2": 0.016398144,
+      "cells": {
+        "gf180mcu_fd_sc_mcu7t5v0__inv_1": 4,
+        "gf180mcu_fd_sc_mcu7t5v0__and2_1": 67,
+        "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 128,
+        "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 196,
+        "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 68,
+        "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 3,
+        "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1": 128
+      },
+      "command": "read_verilog src/partial_sum_bank.v; synth -noabc -top partial_sum_bank; dffunmap; dfflibmap -liberty build/area/gf180.lib; abc -liberty build/area/gf180.lib; clean; stat -liberty build/area/gf180.lib; write_json build/area/partial_sum_bank.json"
+    }
+  ]
+}

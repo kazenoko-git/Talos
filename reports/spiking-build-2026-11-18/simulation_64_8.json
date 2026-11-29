@@ -1,0 +1,22 @@
+{
+  "neurons": 64,
+  "fanin": 8,
+  "core_clock_hz": 16000000,
+  "memory_sck_hz": 4000000,
+  "step_cycles": [
+    207424,
+    207424,
+    207424,
+    207424,
+    207424
+  ],
+  "step_ms": [
+    12.964,
+    12.964,
+    12.964,
+    12.964,
+    12.964
+  ],
+  "host_half_period_min_cycles": 8,
+  "mode": "SPI byte transactions; cycle measurement, not physical timing closure"
+}

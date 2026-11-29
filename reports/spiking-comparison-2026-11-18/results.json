@@ -1,0 +1,961 @@
+{
+  "seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ],
+  "profiles": [
+    [
+      16,
+      2
+    ],
+    [
+      32,
+      3
+    ],
+    [
+      64,
+      4
+    ]
+  ],
+  "train": 120,
+  "validation": 60,
+  "test": 120,
+  "results": [
+    {
+      "task": "delayed_recall",
+      "seed": 11,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.058255208333333336,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 11,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.05944010416666667,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 11,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.06018880208333333,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 29,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.0590625,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 29,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.05950520833333333,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 29,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.0608984375,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 47,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.058020833333333334,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 47,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 0.9833333333333333,
+      "firing_fraction": 0.0589453125,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 47,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.0596875,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 71,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.05872395833333333,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 71,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.06,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 71,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.060462239583333334,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 101,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 0.9833333333333333,
+      "test_accuracy": 0.9916666666666667,
+      "firing_fraction": 0.06006510416666667,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 101,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 0.9666666666666667,
+      "test_accuracy": 0.9916666666666667,
+      "firing_fraction": 0.0616015625,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 101,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.06169921875,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "temporal_order",
+      "seed": 11,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.001953125,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "temporal_order",
+      "seed": 11,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.001966145833333333,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "temporal_order",
+      "seed": 11,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        32,
+        3
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.014127604166666667,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "temporal_order",
+      "seed": 29,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        32,
+        3
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 0.95,
+      "firing_fraction": 0.012981770833333333,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "temporal_order",
+      "seed": 29,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.0013932291666666667,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "temporal_order",
+      "seed": 29,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.00146484375,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "temporal_order",
+      "seed": 47,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.0017447916666666666,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "temporal_order",
+      "seed": 47,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 0.9833333333333333,
+      "firing_fraction": 0.0017578125,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "temporal_order",
+      "seed": 47,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.0018294270833333333,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "temporal_order",
+      "seed": 71,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.0016276041666666667,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "temporal_order",
+      "seed": 71,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.0016276041666666667,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "temporal_order",
+      "seed": 71,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        32,
+        3
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 0.9833333333333333,
+      "firing_fraction": 0.013932291666666667,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "temporal_order",
+      "seed": 101,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 0.9833333333333333,
+      "test_accuracy": 0.9916666666666667,
+      "firing_fraction": 0.0016927083333333334,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "temporal_order",
+      "seed": 101,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 0.9666666666666667,
+      "test_accuracy": 0.975,
+      "firing_fraction": 0.0017057291666666666,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "temporal_order",
+      "seed": 101,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "firing_fraction": 0.0017643229166666666,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "noisy_state",
+      "seed": 11,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 0.9666666666666667,
+      "firing_fraction": 0.20057291666666666,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "noisy_state",
+      "seed": 11,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        32,
+        3
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 0.9666666666666667,
+      "firing_fraction": 0.09783854166666667,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "noisy_state",
+      "seed": 11,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 0.9833333333333333,
+      "test_accuracy": 0.9833333333333333,
+      "firing_fraction": 0.19630859375,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "noisy_state",
+      "seed": 29,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 0.9666666666666667,
+      "firing_fraction": 0.20311197916666668,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "noisy_state",
+      "seed": 29,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 0.95,
+      "firing_fraction": 0.24390625,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "noisy_state",
+      "seed": 29,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        32,
+        3
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 0.9583333333333334,
+      "firing_fraction": 0.07936848958333333,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "noisy_state",
+      "seed": 47,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 0.9833333333333333,
+      "test_accuracy": 0.975,
+      "firing_fraction": 0.20498697916666667,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "noisy_state",
+      "seed": 47,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        32,
+        3
+      ],
+      "validation_accuracy": 0.9833333333333333,
+      "test_accuracy": 0.95,
+      "firing_fraction": 0.096484375,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "noisy_state",
+      "seed": 47,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 0.9833333333333333,
+      "test_accuracy": 0.9833333333333333,
+      "firing_fraction": 0.19280598958333334,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "noisy_state",
+      "seed": 71,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 0.95,
+      "test_accuracy": 0.9833333333333333,
+      "firing_fraction": 0.03661458333333333,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "noisy_state",
+      "seed": 71,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 0.95,
+      "test_accuracy": 0.9833333333333333,
+      "firing_fraction": 0.2740234375,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "noisy_state",
+      "seed": 71,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 0.9333333333333333,
+      "test_accuracy": 0.9916666666666667,
+      "firing_fraction": 0.033600260416666666,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    },
+    {
+      "task": "noisy_state",
+      "seed": 101,
+      "neurons": 32,
+      "fanin": 8,
+      "profile": [
+        64,
+        4
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 0.9833333333333333,
+      "firing_fraction": 0.03856770833333333,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 256,
+      "logical_bytes": 600
+    },
+    {
+      "task": "noisy_state",
+      "seed": 101,
+      "neurons": 32,
+      "fanin": 16,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 1.0,
+      "test_accuracy": 0.9916666666666667,
+      "firing_fraction": 0.23920572916666666,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 856
+    },
+    {
+      "task": "noisy_state",
+      "seed": 101,
+      "neurons": 64,
+      "fanin": 8,
+      "profile": [
+        16,
+        2
+      ],
+      "validation_accuracy": 0.9833333333333333,
+      "test_accuracy": 0.975,
+      "firing_fraction": 0.19522135416666667,
+      "saturation_fraction": 0.0,
+      "recurrent_slots": 512,
+      "logical_bytes": 1184
+    }
+  ],
+  "baselines": [
+    {
+      "task": "delayed_recall",
+      "seed": 11,
+      "kind": "last_input",
+      "accuracy": 0.4666666666666667
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 11,
+      "kind": "history",
+      "accuracy": 1.0
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 29,
+      "kind": "last_input",
+      "accuracy": 0.5166666666666667
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 29,
+      "kind": "history",
+      "accuracy": 1.0
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 47,
+      "kind": "last_input",
+      "accuracy": 0.525
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 47,
+      "kind": "history",
+      "accuracy": 1.0
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 71,
+      "kind": "last_input",
+      "accuracy": 0.5166666666666667
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 71,
+      "kind": "history",
+      "accuracy": 1.0
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 101,
+      "kind": "last_input",
+      "accuracy": 0.525
+    },
+    {
+      "task": "delayed_recall",
+      "seed": 101,
+      "kind": "history",
+      "accuracy": 1.0
+    },
+    {
+      "task": "temporal_order",
+      "seed": 11,
+      "kind": "last_input",
+      "accuracy": 0.4666666666666667
+    },
+    {
+      "task": "temporal_order",
+      "seed": 11,
+      "kind": "history",
+      "accuracy": 1.0
+    },
+    {
+      "task": "temporal_order",
+      "seed": 29,
+      "kind": "last_input",
+      "accuracy": 0.5166666666666667
+    },
+    {
+      "task": "temporal_order",
+      "seed": 29,
+      "kind": "history",
+      "accuracy": 1.0
+    },
+    {
+      "task": "temporal_order",
+      "seed": 47,
+      "kind": "last_input",
+      "accuracy": 0.525
+    },
+    {
+      "task": "temporal_order",
+      "seed": 47,
+      "kind": "history",
+      "accuracy": 1.0
+    },
+    {
+      "task": "temporal_order",
+      "seed": 71,
+      "kind": "last_input",
+      "accuracy": 0.5166666666666667
+    },
+    {
+      "task": "temporal_order",
+      "seed": 71,
+      "kind": "history",
+      "accuracy": 1.0
+    },
+    {
+      "task": "temporal_order",
+      "seed": 101,
+      "kind": "last_input",
+      "accuracy": 0.525
+    },
+    {
+      "task": "temporal_order",
+      "seed": 101,
+      "kind": "history",
+      "accuracy": 1.0
+    },
+    {
+      "task": "noisy_state",
+      "seed": 11,
+      "kind": "last_input",
+      "accuracy": 0.5166666666666667
+    },
+    {
+      "task": "noisy_state",
+      "seed": 11,
+      "kind": "history",
+      "accuracy": 0.9416666666666667
+    },
+    {
+      "task": "noisy_state",
+      "seed": 11,
+      "kind": "majority_filter",
+      "accuracy": 0.975
+    },
+    {
+      "task": "noisy_state",
+      "seed": 29,
+      "kind": "last_input",
+      "accuracy": 0.5
+    },
+    {
+      "task": "noisy_state",
+      "seed": 29,
+      "kind": "history",
+      "accuracy": 0.9166666666666666
+    },
+    {
+      "task": "noisy_state",
+      "seed": 29,
+      "kind": "majority_filter",
+      "accuracy": 0.9583333333333334
+    },
+    {
+      "task": "noisy_state",
+      "seed": 47,
+      "kind": "last_input",
+      "accuracy": 0.49166666666666664
+    },
+    {
+      "task": "noisy_state",
+      "seed": 47,
+      "kind": "history",
+      "accuracy": 0.9416666666666667
+    },
+    {
+      "task": "noisy_state",
+      "seed": 47,
+      "kind": "majority_filter",
+      "accuracy": 0.975
+    },
+    {
+      "task": "noisy_state",
+      "seed": 71,
+      "kind": "last_input",
+      "accuracy": 0.425
+    },
+    {
+      "task": "noisy_state",
+      "seed": 71,
+      "kind": "history",
+      "accuracy": 0.9
+    },
+    {
+      "task": "noisy_state",
+      "seed": 71,
+      "kind": "majority_filter",
+      "accuracy": 0.9916666666666667
+    },
+    {
+      "task": "noisy_state",
+      "seed": 101,
+      "kind": "last_input",
+      "accuracy": 0.5
+    },
+    {
+      "task": "noisy_state",
+      "seed": 101,
+      "kind": "history",
+      "accuracy": 0.9083333333333333
+    },
+    {
+      "task": "noisy_state",
+      "seed": 101,
+      "kind": "majority_filter",
+      "accuracy": 1.0
+    }
+  ],
+  "elapsed_seconds": 18.27888512611389
+}
