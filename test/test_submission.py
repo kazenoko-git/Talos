@@ -1,5 +1,8 @@
 """Exercise the actual submission's pins against both RTL and routed gates."""
 import struct
+import os
+import json
+from pathlib import Path
 
 import cocotb
 from cocotb.clock import Clock
@@ -18,7 +21,11 @@ async def programmed_spiking_submission(d):
     d.host_sck.value = 0
     d.host_mosi.value = 0
     d.host_cs_n.value = 1
-    cocotb.start_soon(Clock(d.clk, 25, unit="ns").start())
+    config_path = Path(__file__).resolve().parents[1] / "src/config.json"
+    default_period = json.loads(config_path.read_text())["CLOCK_PERIOD"]
+    period_ns = float(os.environ.get("TALOS_CORE_PERIOD_NS", default_period))
+    high_ns = (round(period_ns * 1000) // 2) / 1000
+    cocotb.start_soon(Clock(d.clk, period_ns, unit="ns", period_high=high_ns).start())
     await ClockCycles(d.clk, 10)
     d.rst_n.value = 1
     await ClockCycles(d.clk, 400)
