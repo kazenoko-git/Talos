@@ -14,7 +14,7 @@ The catch? Sixty-four programmable neurons don't fit in on-chip flip-flops, so t
 
 ![Talos 2 GF180MCU D 2x2 chip diagram from GDS](docs/images/talos2-chip-diagram.png)
 
-*Annotated physical layout rendered directly from the routed 5 V CI GDS (`711.20 × 325.36 µm`, `Metal1–Metal4`, 3,765 active standard cells + 7,785 fill/tap/decap cells). All Host SPI (`ui[0..2]`, `uo[0..2]`), QSPI SRAM (`uio[0..5]`), and clock/reset pins exit along the top edge (`y = 324.86 µm`).*
+*Physical layout rendered directly from the routed 5 V CI GDS (`711.20 × 325.36 µm`, `Metal1–Metal4`, 3,765 active standard cells + 7,785 fill/tap/decap cells). All Host SPI (`ui[0..2]`, `uo[0..2]`), QSPI SRAM (`uio[0..5]`), and clock/reset pins exit along the top edge (`y = 324.86 µm`).*
 
 ```text
   ┌───────────────────┐  SPI Mode 0   ┌─────────────────────────────────┐  4-wire QSPI   ┌───────────────────┐
