@@ -1,0 +1,19 @@
+{
+  "pytest_command": "make test-spiking",
+  "pytest_passed": 14,
+  "host_test_command": "make test-host",
+  "host_test_passed": true,
+  "wrapper_compile": "iverilog -g2012 -Wall -s tt_um_kazenoko_talos2",
+  "wrapper_compile_passed": true,
+  "physical_timing": false,
+  "fpga_tested": false,
+  "gate_level_tested": false,
+  "source_sha256": {
+    "lif_update.v": "ced66f120ae9a133866cfb69610c4b5949a5aa483497c0a6559c2ec0a1c29baa",
+    "spiking_engine.v": "eeccc3452448cdc185090576037aa4390e3a4e9dbea93aedae9d286977f290b5",
+    "spi_ram.v": "e5f8c5cf12a98707880d30174fcf51cbd487015b3f81b2fbcb9cbbb5dfdbe867",
+    "host_spi.v": "3500e7345a4bf744bded419d622a6867f3c84b5563cd19799765bb5adac3d252",
+    "talos_spiking_core.v": "ac962eeed18a7a73a2521e9b0e11075edc38efacf9f7cf267cc99f9cf83f7226"
+  },
+  "liberty_sha256": "3d130919e2648e6b667f708645d1966501b1fb1e0a65e92bde183828b3ba6890"
+}
