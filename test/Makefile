@@ -22,14 +22,8 @@ ifeq ($(DUT),submission)
         PROJECT_SOURCES = project.v talos_spiking_core.v spiking_engine.v lif_update.v host_spi.v spi_ram.v
     endif
     VERILOG_SOURCES += $(TEST_DIR)/spi_sram_model.v
-else ifeq ($(DUT),output_scaler)
-    PROJECT_SOURCES = output_scaler.v
-    TOPLEVEL = tb_output_scaler
-    COCOTB_TEST_MODULES = test_output_scaler
 else
-    PROJECT_SOURCES = ternary_pe.v
-    TOPLEVEL = tb_ternary_pe
-    COCOTB_TEST_MODULES = test_ternary_pe
+    $(error Unsupported DUT $(DUT); use DUT=submission)
 endif
 
 SIM_BUILD = $(TEST_DIR)/sim_build/$(DUT)/$(if $(filter yes,$(GATES)),gl,rtl)
