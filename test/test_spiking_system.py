@@ -135,7 +135,7 @@ async def serial_system(d):
     cold+=n*f  # Registered edge decode adds one cycle per synapse.
     warm=cold-cached*(80+(f+8)*9 if quad else 2*128+(f+8)*33)
     assert step_cycles==[cold,warm,warm,cold,warm]
-    path=ROOT/('reports/spiking-sqi-pipeline' if quad else 'reports/spiking-cache' if cached else 'build/pipeline-spi')/f'simulation_{n}_{f}.json'
+    path=ROOT/'build/step-measurements'/f'simulation_{n}_{f}_cache{cached}_quad{quad}.json'
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(dict(neurons=n,fanin=f,core_clock_hz=16000000,
         memory_sck_hz=4000000,step_cycles=step_cycles,
