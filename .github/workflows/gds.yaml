@@ -2,10 +2,10 @@ name: gds
 
 on:
   push:
-    branches: [talos_2]
+    branches: [codex/talos2-5v]
     paths-ignore: ['reports/**', '**/*.md']
   pull_request:
-    branches: [talos_2]
+    branches: [codex/talos2-5v]
   workflow_dispatch:
 
 permissions:
@@ -101,7 +101,7 @@ jobs:
 
   viewer:
     needs: [gds, precheck, gl_test]
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/talos_2' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
