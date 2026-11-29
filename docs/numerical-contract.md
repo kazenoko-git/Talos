@@ -1,96 +1,89 @@
-# Talos 2 Numerical Contract (Version 1)
+# Talos 2 numerical contract — SNN-0x21
 
-**Status:** Frozen specification for Talos 2 Version 1.  
-**Audience:** Software reference oracle, model exporter, Verilog RTL, cocotb testbenches, and host drivers.
+Implemented semantics checked against `lif_update.v`, `spiking_engine.v`, `talos_spiking_core.v` and the scalar oracle on 29 November 2026. This specifies digital behavior, not electrical timing.
 
----
+## State and events
 
-## 1. Data Types & Formats
+- Selected N = 64 persistent LIF neurons; one logical network step updates every neuron once.
+- Recurrent spikes `S_prev[j]` and external events `E[c]` are Boolean, not signed INT8 activations.
+- Membrane state: signed INT16, −32768 through 32767.
+- Reset/rest potential is zero. No refractory counter, adaptation, synaptic trace state, or on-chip learning is included in the minimum version.
+- A 16-channel external event frame can drive any neuron through its input mapping.
 
-### 1.1 Activations
-- **Type:** Signed two's-complement 8-bit integer (`INT8`).
-- **Range:** `[-128, +127]`.
-- **Zero representation:** `8'h00 = 0`.
-- **Extreme boundary:** `-128` (`8'h80`). Negation must yield `+128` (see Section 2).
+## Ternary synapses and parameters
 
-### 1.2 Weights
-- **Type:** 2-bit packed ternary code.
-- **Encoding:**
-  | Binary Code | Weight Value | Meaning |
-  |---|---|---|
-  | `2'b00` | `0` | Zero (no accumulation) |
-  | `2'b01` | `+1` | Positive add |
-  | `2'b10` | `-1` | Negative subtract |
-  | `2'b11` | *Invalid* | Illegal code — triggers hardware error flag |
+Each recurrent record is one byte: source index in bits 5:0, weight code in bits 7:6. Codes: 00=0, 01=+1, 10=−1, 11=invalid. Convert signed weights to codes before packing: masking signed −1 with 3 would give the forbidden code 11.
 
-### 1.3 Accumulators & Bias
-- **Type:** Signed two's-complement 32-bit integer (`INT32`).
-- **Range:** `[-2,147,483,648, +2,147,483,647]`.
-- **Bias:** Signed INT32 value applied **exactly once per output channel**, before processing its first input chunk.
+Each neuron has eight recurrent slots. All active recurrent slots use its nonnegative UINT7 gain G (stored in one byte; bit 7 must be zero). Its external input has a separate UINT8 gain H, selected input channel 0–15, and ternary input weight. Bias B is signed INT16. Threshold T is positive signed INT16 (1–32767). Leak selector is 0 (disabled) or a shift s from 1 through 7.
 
----
+Eight-byte parameter record, little-endian:
 
-## 2. Arithmetic & Accumulation
+| Byte | Meaning |
+|---|---|
+| 0–1 | Threshold, signed INT16, positive |
+| 2–3 | Bias, signed INT16 |
+| 4 | Recurrent gain G, 0–127 |
+| 5 | Leak selector, 0–7 |
+| 6 | External channel in bits 3:0; weight code in bits 5:4; bits 7:6 reserved zero |
+| 7 | External gain H, 0–255 |
 
-For each output channel $m \in [0, M-1]$:
-$$\text{acc}_m = \text{bias}_m + \sum_{k=0}^{K-1} w_{m, k} \cdot x_k$$
+Disabled connections use code 00. Code 11 and out-of-range sources are invalid regardless of activity. The exporter validates its input; RTL validates graph and parameter records on use during each step. There is no separate pre-run graph-validation pass. Host memory transfers are blocked during execution and while a result is pending. Invalid records may be encountered after earlier membranes were written: an error invalidates state and requires a clear before resuming.
 
-### 2.1 Sign Extension & Negation
-- When weight code is `2'b10` (`-1`), the product is $-x_k$.
-- If $x_k = -128$, the product is $-(-128) = +128$.
-- **Hardware requirement:** Inputs must be sign-extended to at least 9 bits signed (`[-128, +128]`) before negation and accumulated into the 32-bit adder. Storing intermediate negation in an INT8 temporary is prohibited.
+## Step equation and exact order
 
-### 2.2 Dimension Limits & Overflow Contract
-- **Supported dimensions:** $1 \le K, M \le 4096$.
-- **Conservative safety condition:**
-  $$|\text{bias}_m| + 128 \times K \le 2,147,483,647$$
-- The offline exporter checks this condition.
-- If malformed data causes an intermediate or final accumulation overflow beyond the 32-bit signed range in hardware, the engine asserts `ERROR_ARITHMETIC_OVERFLOW` and halts rather than producing corrupted predictions.
+For each neuron i, calculate in sufficiently wide signed temporaries:
 
----
+`I_rec = G[i] * sum(w[i,e] * S_prev[src[i,e]])` over its eight slots.
 
-## 3. Output Scaling & Requantization
+`I_ext = H[i] * w_ext[i] * E[channel[i]]`.
 
-Talos 2 supports two output modes: **Raw INT32 Mode** (for bring-up and debugging) and **Quantized INT8 Mode** (standard layer execution).
+These multiplications denote repeated conditional addition/subtraction, not required multiplier hardware. Apply bias once per neuron per step, not once per edge.
 
-### 3.1 Raw INT32 Mode (`flag_raw == 1`)
-- The 32-bit signed accumulator $\text{acc}_m$ is written directly to memory in little-endian format (4 bytes per output).
+Leak is deliberately specified to reach rest instead of leaving Talos 1's positive truncation residue:
 
-### 3.2 Quantized INT8 Mode (`flag_raw == 0`)
-Each output channel has two scaling parameters:
-- `multiplier`: Unsigned 16-bit integer (`UINT16`, range `0` to `65535`).
-- `shift`: Unsigned 8-bit integer (`UINT8`, range `0` to `31`).
+- Selector 0: `L = 0`.
+- Otherwise `D = ceil(abs(V_old) / 2^s)`, computed using integer arithmetic.
+- `L = +D` for positive V, `−D` for negative V, and 0 for V=0.
 
-#### Intermediate Product
-$$P = \text{acc}_m \times \text{multiplier}$$
-$P$ is a signed 48-bit integer. If $\text{multiplier} = 0$, $P = 0$.
+Then:
 
-#### Rounding: Ties Away from Zero
-- For $\text{shift} = 0$:
-  $$Q = P$$
-- For $\text{shift} > 0$:
-  Let $H = 1 \ll (\text{shift} - 1)$.
-  $$Q = \begin{cases} (P + H) \gg \text{shift} & \text{if } P \ge 0 \\ -((-P + H) \gg \text{shift}) & \text{if } P < 0 \end{cases}$$
-  *(Note: $\gg$ denotes logical right shift on positive values).*
+`A = V_old − L + I_rec + I_ext + B`.
 
-#### Optional ReLU (`flag_relu == 1`)
-$$R = \begin{cases} \max(0, Q) & \text{if flag\_relu} = 1 \\ Q & \text{otherwise} \end{cases}$$
+If `A >= T`, set `S_next[i] = 1` and `V_next[i] = 0`. Otherwise set `S_next[i] = 0` and `V_next[i] = clamp(A, −32768, 32767)`.
 
-#### INT8 Saturation
-$$Y = \text{clamp}(R, -128, +127)$$
-$Y$ is written to the output destination as a signed INT8 byte.
+The LIF pipeline uses signed **18-bit** arithmetic for A: the conservative magnitude bound is `32768 + 32768 + 8*127 + 255 = 66807`, which exceeds signed 17-bit range but fits signed 18-bit. abs(−32768) requires a widened temporary. Never narrow or saturate the synaptic sum before this update in the new profile. If pipelined, hold each neuron's operands/state consistently.
 
----
+Saturation of retained membrane state is defined behavior. Internal arithmetic overflow despite legal validated parameters is a design error; invalid input/parameter records cause an explicit error rather than silent wraparound. Spike comparison is signed and inclusive (`>=`). One neuron emits at most one spike in a logical step; excess potential is discarded by hard reset.
 
-## 4. Packing & Memory Layout Candidates
+## Temporal and publication rules
 
-1. **Weight Tiles:**
-   - Tile size: $4 \text{ outputs} \times 64 \text{ inputs} = 256 \text{ weights} = 64 \text{ bytes}$.
-   - Pack order: 4 consecutive weights per byte, lowest 2 bits first:
-     $$\text{byte} = (w_0 \& 3) \mid ((w_1 \& 3) \ll 2) \mid ((w_2 \& 3) \ll 4) \mid ((w_3 \& 3) \ll 6)$$
-   - Stored in output-block order ($rb$), then input-block order ($kb$).
-   - Incomplete row/column blocks are zero-padded (`2'b00`).
-2. **Buffer / Accumulator Starting Candidates:**
-   - Input buffer: 64 bytes.
-   - Partial sums: 4 parallel INT32 accumulators.
-   - *(Note: Subject to 2×2 tile area gate; fallback is 32-byte buffer / 1 accumulator).*
+At step acceptance, freeze the external frame and S_prev from the last completed step. All recurrent reads use that bitmap, even if a source neuron has already been updated internally. Publish S_next only after all N neurons finish; increment a sequence number at the same commit point.
+
+Membranes can be updated in place because each neuron reads only its own old membrane, while synapses read S_prev. Keep next spikes separate. This does not permit debugging or external writers to modify active state. An abort/error after in-place writes marks state invalid; state-clear is required to resume.
+
+Writes to the staged input frame while busy are rejected with command error. Repeated events from a channel within one frame collapse to one bit; preserving event counts requires a different input format or faster logical stepping. The host chooses the timestep and records it in the model manifest.
+
+## Comparison with Talos 1
+
+Talos 1 uses signed INT8 membranes, arithmetic-right-shift leak, a global gain/threshold, fixed recurrent neighbors, input drive 2×gain to the first eight neurons, and a saturated INT8 current before integration. Small positive values can stick below the leak quantum; negative shifts round differently. Those are baseline semantics, not a pattern to silently copy.
+
+Maintain a separate legacy oracle that reproduces Talos 1 exactly. The new leak rule, current accumulation order, per-neuron settings, and potential width intentionally change trajectories. Compare task results and dynamical behavior; do not demand bit equality between two different neuron equations. Do not silently mix the two numerical profiles.
+
+## Worked examples
+
+Two hand-calculated starting traces (all unspecified bias/recurrence zero):
+
+| Example | Settings and input | Expected completed states/spikes |
+|---|---|---|
+| Integrate, fire, reset | One neuron, T=10, external gain 6, positive input mapping, leak disabled, events 1 then 1 | Step 1: V=6, spike=0. Step 2: V=0, spike=1. |
+| Previous-step recurrence | Two neurons, both T=5, leak disabled; neuron 0 receives external gain 6; neuron 1 has a +1 connection from neuron 0 with G=6; external event 1 then 0 | Step 1: V=[0,0], spikes=[1,0]. Step 2: V=[0,0], spikes=[0,1]. Neuron 1 must not fire during step 1. |
+
+With leak shift 3 and no input/bias/recurrence, V=7 follows `7,6,5,4,3,2,1,0`; V=−7 follows the sign-reversed trajectory. This is an intentional difference from Talos 1's shift-leak residue, not a claim about which leak gives the best task accuracy.
+
+- A single mapped event below threshold leaves persistent membrane state, then a later event triggers one spike and resets it.
+- Excitatory and inhibitory recurrent edges contribute only from the previous completed step.
+- No-input/no-bias/no-recurrence state decays monotonically to zero from both positive and negative values for enabled leak.
+- Disabled leak preserves subthreshold state; positive bias may intentionally cause tonic firing.
+- Exact threshold equality, negative extreme state, maximum fan-in, saturation, invalid codes, duplicate slots, and zero gain are defined and tested.
+- The implemented engine is sequential; previous-step recurrence defines order-independent neuron dynamics, without claiming verification of hypothetical multi-lane implementations.
+- Reset/state-clear, rejected input frames, aborted steps, and snapshot timing have explicit outcomes.
