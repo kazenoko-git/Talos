@@ -1,5 +1,10 @@
 # Corrected Official Tiny Tapeout GF180 Precheck (`precheck-compatible`)
 
+Independent verification on 29 November confirmed the rule coverage, staged
+input hashes, unmodified pinned driver, preserved 27 MHz artifacts and all ten
+cached 5 V CI artifacts. The nine-corner acceptance checker also passed again.
+See [verification.json](verification.json) for the checks and evidence scope.
+
 This directory archives the rerun of the pinned official Tiny Tapeout GF180 project precheck against the **unchanged 3.3 V, 27.0 MHz (`37.037 ns`), 64×8** closure GDS using the **compatible `e8daeda7` GF180MCU D PDK/DRC rule deck** required by `tt-support-tools` commit `21568ef7dc774bfadfd3ff6793f36f8437d088b2`.
 
 ## 1. Driver / Action / PDK Versions
