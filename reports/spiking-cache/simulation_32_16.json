@@ -1,0 +1,22 @@
+{
+  "neurons": 32,
+  "fanin": 16,
+  "core_clock_hz": 16000000,
+  "memory_sck_hz": 4000000,
+  "step_cycles": [
+    46880,
+    42688,
+    42688,
+    46880,
+    42688
+  ],
+  "step_ms": [
+    2.93,
+    2.668,
+    2.668,
+    2.93,
+    2.668
+  ],
+  "host_half_period_min_cycles": 8,
+  "mode": "SPI sequential bursts; cycle measurement, not physical timing closure"
+}

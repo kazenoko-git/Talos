@@ -1,0 +1,1932 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog src/lif_update.v src/spiking_engine.v src/spi_ram.v src/host_spi.v src/talos_spiking_core.v; chparam -set NEURONS 32 -set FANIN 8 -set CACHE_NEURONS 4 talos_spiking_core; synth -flatten -noabc -top talos_spiking_core; dffunmap; dfflibmap -liberty build/area/gf180.lib; abc -liberty build/area/gf180.lib; clean; check; stat -liberty build/area/gf180.lib; write_json build/area/core_32_8.json' --
+
+1. Executing Verilog-2005 frontend: src/lif_update.v
+Parsing Verilog input from `src/lif_update.v' to AST representation.
+Generating RTLIL representation for module `\lif_update'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: src/spiking_engine.v
+Parsing Verilog input from `src/spiking_engine.v' to AST representation.
+Generating RTLIL representation for module `\spiking_engine'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: src/spi_ram.v
+Parsing Verilog input from `src/spi_ram.v' to AST representation.
+Generating RTLIL representation for module `\spi_ram'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: src/host_spi.v
+Parsing Verilog input from `src/host_spi.v' to AST representation.
+Generating RTLIL representation for module `\host_spi'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: src/talos_spiking_core.v
+Parsing Verilog input from `src/talos_spiking_core.v' to AST representation.
+Generating RTLIL representation for module `\talos_spiking_core'.
+Successfully finished Verilog frontend.
+Parameter \NEURONS = 32
+Parameter \FANIN = 8
+Parameter \CACHE_NEURONS = 4
+
+6. Executing AST frontend in derive mode using pre-parsed AST for module `\talos_spiking_core'.
+Parameter \NEURONS = 32
+Parameter \FANIN = 8
+Parameter \CACHE_NEURONS = 4
+Generating RTLIL representation for module `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\talos_spiking_core'.
+
+7. Executing SYNTH pass.
+
+7.1. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1.1. Analyzing design hierarchy..
+Top module:  \talos_spiking_core
+Used module:     \spi_ram
+Used module:     \spiking_engine
+Used module:         \lif_update
+Used module:     \host_spi
+Parameter \HALF_PERIOD = 2
+
+7.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\spi_ram'.
+Parameter \HALF_PERIOD = 2
+Generating RTLIL representation for module `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010'.
+Parameter \NEURONS = 32
+Parameter \FANIN = 8
+Parameter \CACHE_NEURONS = 4
+
+7.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\spiking_engine'.
+Parameter \NEURONS = 32
+Parameter \FANIN = 8
+Parameter \CACHE_NEURONS = 4
+Generating RTLIL representation for module `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine'.
+
+7.1.4. Analyzing design hierarchy..
+Top module:  \talos_spiking_core
+Used module:     $paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010
+Used module:     $paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine
+Used module:         \lif_update
+Used module:     \host_spi
+
+7.1.5. Analyzing design hierarchy..
+Top module:  \talos_spiking_core
+Used module:     $paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010
+Used module:     $paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine
+Used module:         \lif_update
+Used module:     \host_spi
+Removing unused module `\spi_ram'.
+Removing unused module `\spiking_engine'.
+Removed 2 unused modules.
+
+7.2. Executing PROC pass (convert processes to netlists).
+
+7.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 9 switch rules as full_case in process $src/talos_spiking_core.v:68$proc$352 in module talos_spiking_core.
+Marked 1 switch rules as full_case in process $src/talos_spiking_core.v:54$proc$346 in module talos_spiking_core.
+Marked 5 switch rules as full_case in process $src/host_spi.v:20$proc$201 in module host_spi.
+Marked 28 switch rules as full_case in process $src/spiking_engine.v:127$proc$464 in module $paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.
+Marked 9 switch rules as full_case in process $src/spi_ram.v:23$proc$381 in module $paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.
+Removed a total of 0 dead cases.
+
+7.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 6 redundant assignments.
+Promoted 4 assignments to connections.
+
+7.2.4. Executing PROC_INIT pass (extract init attributes).
+
+7.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+Found async reset \rst_n in `\host_spi.$src/host_spi.v:20$proc$201'.
+Found async reset \rst_n in `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+Found async reset \rst_n in `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+
+7.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~74 debug messages>
+
+7.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+     1/13: $0\host_addr[16:0] [16]
+     2/13: $0\host_addr[16:0] [15:8]
+     3/13: $0\host_addr[16:0] [7:0]
+     4/13: $0\input_frame[15:0] [7:0]
+     5/13: $0\command_error[0:0]
+     6/13: $0\transfer_ready[0:0]
+     7/13: $0\host_write[0:0]
+     8/13: $0\host_wait[0:0]
+     9/13: $0\host_pending[0:0]
+    10/13: $0\host_read_data[7:0]
+    11/13: $0\host_data[7:0]
+    12/13: $0\input_frame[15:0] [15:8]
+    13/13: $0\previous_engine_busy[0:0]
+Creating decoders for process `\talos_spiking_core.$src/talos_spiking_core.v:54$proc$346'.
+     1/1: $1\rd_data[7:0]
+Creating decoders for process `\host_spi.$src/host_spi.v:20$proc$201'.
+     1/12: $0\wr_en[0:0]
+     2/12: $0\mosi_sync[1:0]
+     3/12: $0\cs_sync[2:0]
+     4/12: $0\sck_sync[2:0]
+     5/12: $0\reading[0:0]
+     6/12: $0\header[0:0]
+     7/12: $0\tx[7:0]
+     8/12: $0\rx[7:0]
+     9/12: $0\bits[2:0]
+    10/12: $0\wr_data[7:0]
+    11/12: $0\address[6:0]
+    12/12: $0\miso[0:0]
+Creating decoders for process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:48$proc$547'.
+     1/1: $0\config_cache[511:0]
+Creating decoders for process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+     1/43: $13$lookahead\next_spikes$463[31:0]$514
+     2/43: $12$lookahead\next_spikes$463[31:0]$512
+     3/43: $11$lookahead\next_spikes$463[31:0]$511
+     4/43: $10$lookahead\next_spikes$463[31:0]$510
+     5/43: $0\old_membrane[15:0] [15:8]
+     6/43: $0\old_membrane[15:0] [7:0]
+     7/43: $0\bias[15:0] [7:0]
+     8/43: $0\threshold[15:0] [7:0]
+     9/43: $8$lookahead\next_spikes$463[31:0]$482
+    10/43: $7$lookahead\next_spikes$463[31:0]$481
+    11/43: $6$lookahead\next_spikes$463[31:0]$480
+    12/43: $5$lookahead\next_spikes$463[31:0]$478
+    13/43: $4$lookahead\next_spikes$463[31:0]$475
+    14/43: $3$lookahead\next_spikes$463[31:0]$474
+    15/43: $3$bitselwrite$pos$src/spiking_engine.v:164$404[5:0]$473
+    16/43: $2$lookahead\next_spikes$463[31:0]$472
+    17/43: $2$bitselwrite$pos$src/spiking_engine.v:164$404[5:0]$471
+    18/43: $1$lookahead\next_spikes$463[31:0]$469
+    19/43: $1$bitselwrite$pos$src/spiking_engine.v:164$404[5:0]$468
+    20/43: $0\cache_valid[0:0]
+    21/43: $0\wait_count[15:0]
+    22/43: $0\current[17:0]
+    23/43: $0\bad_param[0:0]
+    24/43: $0\mapping[7:0]
+    25/43: $0\leak[2:0]
+    26/43: $0\gain[6:0]
+    27/43: $0\write_membrane[15:0]
+    28/43: $0\bias[15:0] [15:8]
+    29/43: $0\frame[15:0]
+    30/43: $0\clear_idx[7:0]
+    31/43: $0\byte_idx[2:0]
+    32/43: $0\slot[3:0]
+    33/43: $0\neuron[5:0]
+    34/43: $0\phase[2:0]
+    35/43: $0\state[2:0]
+    36/43: $0\spikes[31:0]
+    37/43: $0\sequence_id[15:0]
+    38/43: $0\error[3:0]
+    39/43: $0\result_valid[0:0]
+    40/43: $0\state_valid[0:0]
+    41/43: $0\input_gain[7:0]
+    42/43: $9$lookahead\next_spikes$463[31:0]$484
+    43/43: $0\threshold[15:0] [15:8]
+Creating decoders for process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+     1/12: $0\done[0:0]
+     2/12: $0\divider[0:0]
+     3/12: $0\bit_idx[5:0]
+     4/12: $0\receive[7:0]
+     5/12: $0\transmit[39:0]
+     6/12: $0\keep_selected[0:0]
+     7/12: $0\initialized[0:0]
+     8/12: $0\active[0:0]
+     9/12: $0\ram_mosi[0:0]
+    10/12: $0\ram_cs_n[0:0]
+    11/12: $0\ram_sck[0:0]
+    12/12: $0\read_data[7:0]
+
+7.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\talos_spiking_core.\rd_data' from process `\talos_spiking_core.$src/talos_spiking_core.v:54$proc$346'.
+
+7.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\talos_spiking_core.\input_frame' using process `\talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+  created $adff cell `$procdff$2437' with positive edge clock and positive level reset.
+Creating register for signal `\talos_spiking_core.\host_addr' using process `\talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+  created $adff cell `$procdff$2442' with positive edge clock and positive level reset.
+Creating register for signal `\talos_spiking_core.\host_data' using process `\talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+  created $adff cell `$procdff$2447' with positive edge clock and positive level reset.
+Creating register for signal `\talos_spiking_core.\host_read_data' using process `\talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+  created $adff cell `$procdff$2452' with positive edge clock and positive level reset.
+Creating register for signal `\talos_spiking_core.\host_pending' using process `\talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+  created $adff cell `$procdff$2457' with positive edge clock and positive level reset.
+Creating register for signal `\talos_spiking_core.\host_wait' using process `\talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+  created $adff cell `$procdff$2462' with positive edge clock and positive level reset.
+Creating register for signal `\talos_spiking_core.\host_write' using process `\talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+  created $adff cell `$procdff$2467' with positive edge clock and positive level reset.
+Creating register for signal `\talos_spiking_core.\transfer_ready' using process `\talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+  created $adff cell `$procdff$2472' with positive edge clock and positive level reset.
+Creating register for signal `\talos_spiking_core.\command_error' using process `\talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+  created $adff cell `$procdff$2477' with positive edge clock and positive level reset.
+Creating register for signal `\talos_spiking_core.\previous_engine_busy' using process `\talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+  created $adff cell `$procdff$2482' with positive edge clock and positive level reset.
+Creating register for signal `\host_spi.\miso' using process `\host_spi.$src/host_spi.v:20$proc$201'.
+  created $adff cell `$procdff$2487' with positive edge clock and positive level reset.
+Creating register for signal `\host_spi.\wr_en' using process `\host_spi.$src/host_spi.v:20$proc$201'.
+  created $adff cell `$procdff$2492' with positive edge clock and positive level reset.
+Creating register for signal `\host_spi.\address' using process `\host_spi.$src/host_spi.v:20$proc$201'.
+  created $adff cell `$procdff$2497' with positive edge clock and positive level reset.
+Creating register for signal `\host_spi.\wr_data' using process `\host_spi.$src/host_spi.v:20$proc$201'.
+  created $adff cell `$procdff$2502' with positive edge clock and positive level reset.
+Creating register for signal `\host_spi.\sck_sync' using process `\host_spi.$src/host_spi.v:20$proc$201'.
+  created $adff cell `$procdff$2507' with positive edge clock and positive level reset.
+Creating register for signal `\host_spi.\cs_sync' using process `\host_spi.$src/host_spi.v:20$proc$201'.
+  created $adff cell `$procdff$2512' with positive edge clock and positive level reset.
+Creating register for signal `\host_spi.\mosi_sync' using process `\host_spi.$src/host_spi.v:20$proc$201'.
+  created $adff cell `$procdff$2517' with positive edge clock and positive level reset.
+Creating register for signal `\host_spi.\bits' using process `\host_spi.$src/host_spi.v:20$proc$201'.
+  created $adff cell `$procdff$2522' with positive edge clock and positive level reset.
+Creating register for signal `\host_spi.\rx' using process `\host_spi.$src/host_spi.v:20$proc$201'.
+  created $adff cell `$procdff$2527' with positive edge clock and positive level reset.
+Creating register for signal `\host_spi.\tx' using process `\host_spi.$src/host_spi.v:20$proc$201'.
+  created $adff cell `$procdff$2532' with positive edge clock and positive level reset.
+Creating register for signal `\host_spi.\header' using process `\host_spi.$src/host_spi.v:20$proc$201'.
+  created $adff cell `$procdff$2537' with positive edge clock and positive level reset.
+Creating register for signal `\host_spi.\reading' using process `\host_spi.$src/host_spi.v:20$proc$201'.
+  created $adff cell `$procdff$2542' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\config_cache' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:48$proc$547'.
+  created $dff cell `$procdff$2543' with positive edge clock.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\bias' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2548' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\threshold' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2553' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\input_gain' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2558' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\state_valid' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2563' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\result_valid' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2568' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\error' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2573' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\sequence_id' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2578' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\spikes' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2583' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\state' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2588' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\phase' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2593' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\neuron' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2598' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\slot' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2603' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\byte_idx' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2608' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\clear_idx' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2613' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\frame' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2618' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\old_membrane' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2623' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\write_membrane' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2628' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\gain' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2633' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\leak' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2638' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\mapping' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2643' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\bad_param' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2648' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\current' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2653' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\next_spikes' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2658' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\wait_count' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2663' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.\cache_valid' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2668' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$bitselwrite$pos$src/spiking_engine.v:164$404' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2673' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$lookahead\next_spikes$463' using process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+  created $adff cell `$procdff$2678' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.\done' using process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+  created $adff cell `$procdff$2683' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.\read_data' using process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+  created $adff cell `$procdff$2688' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.\ram_sck' using process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+  created $adff cell `$procdff$2693' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.\ram_cs_n' using process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+  created $adff cell `$procdff$2698' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.\ram_mosi' using process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+  created $adff cell `$procdff$2703' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.\active' using process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+  created $adff cell `$procdff$2708' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.\initialized' using process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+  created $adff cell `$procdff$2713' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.\keep_selected' using process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+  created $adff cell `$procdff$2718' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.\transmit' using process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+  created $adff cell `$procdff$2723' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.\receive' using process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+  created $adff cell `$procdff$2728' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.\bit_idx' using process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+  created $adff cell `$procdff$2733' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.\divider' using process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+  created $adff cell `$procdff$2738' with positive edge clock and positive level reset.
+
+7.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 15 empty switches in `\talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+Removing empty process `talos_spiking_core.$src/talos_spiking_core.v:68$proc$352'.
+Found and cleaned up 1 empty switch in `\talos_spiking_core.$src/talos_spiking_core.v:54$proc$346'.
+Removing empty process `talos_spiking_core.$src/talos_spiking_core.v:54$proc$346'.
+Found and cleaned up 7 empty switches in `\host_spi.$src/host_spi.v:20$proc$201'.
+Removing empty process `host_spi.$src/host_spi.v:20$proc$201'.
+Found and cleaned up 1 empty switch in `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:48$proc$547'.
+Removing empty process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:48$proc$547'.
+Found and cleaned up 41 empty switches in `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+Removing empty process `$paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.$src/spiking_engine.v:127$proc$464'.
+Found and cleaned up 9 empty switches in `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+Removing empty process `$paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.$src/spi_ram.v:23$proc$381'.
+Cleaned up 74 empty switches.
+
+7.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+<suppressed ~32 debug messages>
+Optimizing module host_spi.
+<suppressed ~28 debug messages>
+Optimizing module $paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.
+<suppressed ~122 debug messages>
+Optimizing module $paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.
+<suppressed ~57 debug messages>
+Optimizing module lif_update.
+<suppressed ~2 debug messages>
+
+7.3. Executing CHECK pass (checking for obvious problems).
+Checking module talos_spiking_core...
+Checking module host_spi...
+Checking module $paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine...
+Checking module $paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010...
+Checking module lif_update...
+Found and reported 0 problems.
+
+7.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module host_spi.
+Deleting now unused module $paramod$fe8f987a8faa35ea67f7b76649863621ed2e6fac\spiking_engine.
+Deleting now unused module $paramod\spi_ram\HALF_PERIOD=s32'00000000000000000000000000000010.
+Deleting now unused module lif_update.
+<suppressed ~4 debug messages>
+
+7.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+<suppressed ~38 debug messages>
+
+7.6. Executing CHECK pass (checking for obvious problems).
+Checking module talos_spiking_core...
+Found and reported 0 problems.
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+Removed 79 unused cells and 700 unused wires.
+<suppressed ~81 debug messages>
+
+7.8. Executing OPT pass (performing simple optimizations).
+
+7.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+
+7.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 1071 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 776 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 771 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 770 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+<suppressed ~903 debug messages>
+Removed a total of 301 cells.
+
+7.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \talos_spiking_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\u_ram.$procmux$2342: \u_ram.active -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_ram.$procmux$2340: \u_ram.active -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_ram.$procmux$2337: \u_ram.active -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_ram.$procmux$2345: \u_ram.active -> 1'0
+      Replacing known input bits on port A of cell $flatten\u_engine.\u_lif.$src/lif_update.v:15$ternary$2: { \u_engine.old_membrane [15] \u_engine.old_membrane [15] \u_engine.old_membrane } -> { 3'000 \u_engine.old_membrane [14:0] }
+      Replacing known input bits on port A of cell $flatten\u_host.$procmux$746: \u_host.header -> 1'0
+      Replacing known input bits on port B of cell $flatten\u_ram.$procmux$2320: \u_ram.initialized -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$822.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$827.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$829.
+    dead port 1/2 on $mux $flatten\u_engine.$procmux$832.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$849.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$851.
+    dead port 1/2 on $mux $flatten\u_engine.$procmux$854.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$862.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$864.
+    dead port 1/2 on $mux $flatten\u_engine.$procmux$867.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$874.
+    dead port 1/2 on $mux $flatten\u_engine.$procmux$877.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$1050.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$1052.
+    dead port 1/2 on $mux $flatten\u_engine.$procmux$1055.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$1063.
+    dead port 1/2 on $mux $flatten\u_engine.$procmux$1066.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$1076.
+    dead port 1/2 on $mux $flatten\u_engine.$procmux$1079.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$1081.
+    dead port 1/2 on $mux $flatten\u_engine.$procmux$1084.
+    dead port 1/2 on $mux $flatten\u_engine.$procmux$1094.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$1096.
+    dead port 1/2 on $mux $flatten\u_engine.$procmux$1099.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$1108.
+    dead port 1/2 on $mux $flatten\u_engine.$procmux$1111.
+    dead port 1/2 on $mux $flatten\u_engine.$procmux$1120.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$2153.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$2155.
+    dead port 2/2 on $mux $flatten\u_engine.$procmux$2157.
+    dead port 1/2 on $mux $flatten\u_engine.$procmux$2160.
+Removed 31 multiplexer ports.
+<suppressed ~693 debug messages>
+
+7.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \talos_spiking_core.
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1761: { $flatten\u_engine.$src/spiking_engine.v:59$eq$420_Y $auto$opt_reduce.cc:137:opt_pmux$2744 $flatten\u_engine.$src/spiking_engine.v:44$eq$408_Y $flatten\u_engine.$src/spiking_engine.v:68$eq$454_Y $flatten\u_engine.$src/spiking_engine.v:59$eq$422_Y }
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1797: { $flatten\u_engine.$src/spiking_engine.v:59$eq$420_Y $auto$opt_reduce.cc:137:opt_pmux$2746 $flatten\u_engine.$src/spiking_engine.v:44$eq$408_Y $flatten\u_engine.$src/spiking_engine.v:68$eq$454_Y $flatten\u_engine.$src/spiking_engine.v:59$eq$422_Y }
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1916: { $auto$opt_reduce.cc:137:opt_pmux$2748 $flatten\u_engine.$src/spiking_engine.v:44$eq$408_Y $flatten\u_engine.$src/spiking_engine.v:68$eq$454_Y }
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1943: { $auto$opt_reduce.cc:137:opt_pmux$2750 $flatten\u_engine.$src/spiking_engine.v:44$eq$408_Y $flatten\u_engine.$src/spiking_engine.v:68$eq$454_Y }
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1985: { $flatten\u_engine.$src/spiking_engine.v:59$eq$420_Y $auto$opt_reduce.cc:137:opt_pmux$2752 $flatten\u_engine.$src/spiking_engine.v:44$eq$408_Y $flatten\u_engine.$src/spiking_engine.v:68$eq$454_Y }
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$2015: { $flatten\u_engine.$src/spiking_engine.v:59$eq$420_Y $auto$opt_reduce.cc:137:opt_pmux$2754 $flatten\u_engine.$src/spiking_engine.v:44$eq$408_Y $flatten\u_engine.$src/spiking_engine.v:68$eq$454_Y }
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$2046: { $auto$opt_reduce.cc:137:opt_pmux$2756 $flatten\u_engine.$src/spiking_engine.v:44$eq$408_Y $flatten\u_engine.$src/spiking_engine.v:68$eq$454_Y $flatten\u_engine.$src/spiking_engine.v:59$eq$422_Y }
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$2076: { $auto$opt_reduce.cc:137:opt_pmux$2758 $flatten\u_engine.$src/spiking_engine.v:44$eq$408_Y $flatten\u_engine.$src/spiking_engine.v:68$eq$454_Y $flatten\u_engine.$src/spiking_engine.v:59$eq$422_Y }
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1137: { $auto$opt_reduce.cc:137:opt_pmux$2760 $flatten\u_engine.$src/spiking_engine.v:49$eq$548_Y $flatten\u_engine.$src/spiking_engine.v:45$eq$411_Y }
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1147: { $flatten\u_engine.$src/spiking_engine.v:59$eq$420_Y $auto$opt_reduce.cc:137:opt_pmux$2762 $flatten\u_engine.$src/spiking_engine.v:44$eq$408_Y $flatten\u_engine.$src/spiking_engine.v:68$eq$454_Y }
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1177: { $flatten\u_engine.$src/spiking_engine.v:59$eq$420_Y $auto$opt_reduce.cc:137:opt_pmux$2764 $flatten\u_engine.$src/spiking_engine.v:44$eq$408_Y $flatten\u_engine.$src/spiking_engine.v:68$eq$454_Y }
+  Optimizing cells in module \talos_spiking_core.
+Performed a total of 13 changes.
+
+7.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 748 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 691 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 668 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 664 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 663 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 662 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+<suppressed ~258 debug messages>
+Removed a total of 86 cells.
+
+7.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+Removed 0 unused cells and 420 unused wires.
+<suppressed ~1 debug messages>
+
+7.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+
+7.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \talos_spiking_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~769 debug messages>
+
+7.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \talos_spiking_core.
+    New ctrl vector for $pmux cell $procmux$609: { $procmux$610_CMP $auto$opt_reduce.cc:137:opt_pmux$2768 $procmux$561_CMP $auto$opt_reduce.cc:137:opt_pmux$2766 $procmux$637_CMP }
+  Optimizing cells in module \talos_spiking_core.
+Performed a total of 1 changes.
+
+7.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 664 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Removed a total of 0 cells.
+
+7.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+
+7.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+
+7.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \talos_spiking_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~752 debug messages>
+
+7.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \talos_spiking_core.
+Performed a total of 0 changes.
+
+7.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 664 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Removed a total of 0 cells.
+
+7.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+
+7.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+
+7.8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+7.9. Executing FSM pass (extract and optimize FSM).
+
+7.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register talos_spiking_core.u_engine.phase.
+Not marking talos_spiking_core.u_engine.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking talos_spiking_core.u_engine.error as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+7.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\u_engine.phase' from module `\talos_spiking_core'.
+  found $adff cell for state register: $flatten\u_engine.$procdff$2593
+  root of input selection tree: $flatten\u_engine.$0\phase[2:0]
+  found reset state: 3'000 (from async reset)
+  found ctrl input: $flatten\u_engine.$procmux$1036_CMP
+  found ctrl input: $flatten\u_engine.$procmux$1115_CMP
+  found ctrl input: $flatten\u_engine.$procmux$1012_CMP
+  found ctrl input: $flatten\u_engine.$procmux$1033_CMP
+  found ctrl input: $flatten\u_engine.$procmux$1082_CMP
+  found state code: 3'100
+  found ctrl input: \u_engine.mem_done
+  found ctrl input: $flatten\u_engine.$procmux$1148_CMP
+  found ctrl input: $flatten\u_engine.$procmux$1149_CMP
+  found ctrl input: $flatten\u_engine.$procmux$1156_CMP
+  found ctrl input: $flatten\u_engine.$procmux$1157_CMP
+  found ctrl input: $flatten\u_engine.$procmux$1005_CMP
+  found ctrl input: $flatten\u_engine.$procmux$1146_CMP
+  found state code: 3'101
+  found state code: 3'011
+  found state code: 3'010
+  found ctrl input: $flatten\u_engine.$procmux$1581_CMP
+  found state code: 3'001
+  found ctrl input: \u_engine.cache_hit
+  found ctrl input: \clear_cmd
+  found ctrl input: $flatten\u_engine.$procmux$1077_CMP
+  found ctrl input: \u_engine.state_valid
+  found state code: 3'110
+  found ctrl output: $flatten\u_engine.$procmux$1156_CMP
+  found ctrl output: $flatten\u_engine.$procmux$1157_CMP
+  found ctrl output: $flatten\u_engine.$procmux$1049_CMP
+  found ctrl output: $flatten\u_engine.$procmux$1148_CMP
+  found ctrl output: $flatten\u_engine.$procmux$1149_CMP
+  found ctrl output: $flatten\u_engine.$procmux$1153_CMP
+  found ctrl output: $flatten\u_engine.$procmux$1005_CMP
+  ctrl inputs: { \u_engine.state_valid \u_engine.mem_done \u_engine.cache_hit $flatten\u_engine.$procmux$1012_CMP $flatten\u_engine.$procmux$1033_CMP $flatten\u_engine.$procmux$1036_CMP $flatten\u_engine.$procmux$1077_CMP $flatten\u_engine.$procmux$1082_CMP $flatten\u_engine.$procmux$1115_CMP $flatten\u_engine.$procmux$1146_CMP $flatten\u_engine.$procmux$1581_CMP \clear_cmd }
+  ctrl outputs: { $flatten\u_engine.$0\phase[2:0] $flatten\u_engine.$procmux$1005_CMP $flatten\u_engine.$procmux$1049_CMP $flatten\u_engine.$procmux$1148_CMP $flatten\u_engine.$procmux$1149_CMP $flatten\u_engine.$procmux$1153_CMP $flatten\u_engine.$procmux$1156_CMP $flatten\u_engine.$procmux$1157_CMP }
+  transition:      3'000 12'---000-00--- ->      3'000 10'0001000000
+  transition:      3'000 12'-----001---0 ->      3'000 10'0001000000
+  transition:      3'000 12'0----011---0 ->      3'000 10'0001000000
+  transition:      3'000 12'1----011---0 ->      3'000 10'0001000000
+  transition:      3'000 12'-----0-1---1 ->      3'110 10'1101000000
+  transition:      3'000 12'--0-10------ ->      3'000 10'0001000000
+  transition:      3'000 12'--1-10----0- ->      3'000 10'0001000000
+  transition:      3'000 12'--1-10----1- ->      3'001 10'0011000000
+  transition:      3'000 12'-0-1-0------ ->      3'000 10'0001000000
+  transition:      3'000 12'-1-1-0----0- ->      3'000 10'0001000000
+  transition:      3'000 12'-1-1-0----1- ->      3'001 10'0011000000
+  transition:      3'000 12'-----0--1--- ->      3'100 10'1001000000
+  transition:      3'000 12'-----1------ ->      3'000 10'0001000000
+  transition:      3'100 12'---000-00--- ->      3'100 10'1000001000
+  transition:      3'100 12'-----001---0 ->      3'100 10'1000001000
+  transition:      3'100 12'0----011---0 ->      3'100 10'1000001000
+  transition:      3'100 12'1----011---0 ->      3'000 10'0000001000
+  transition:      3'100 12'-----0-1---1 ->      3'110 10'1100001000
+  transition:      3'100 12'--0-10------ ->      3'100 10'1000001000
+  transition:      3'100 12'--1-10------ ->      3'101 10'1010001000
+  transition:      3'100 12'-0-1-0------ ->      3'100 10'1000001000
+  transition:      3'100 12'-1-1-0------ ->      3'101 10'1010001000
+  transition:      3'100 12'-----0--1--- ->      3'100 10'1000001000
+  transition:      3'100 12'-----1------ ->      3'100 10'1000001000
+  transition:      3'010 12'---000-00--- ->      3'010 10'0100000010
+  transition:      3'010 12'-----001---0 ->      3'010 10'0100000010
+  transition:      3'010 12'0----011---0 ->      3'010 10'0100000010
+  transition:      3'010 12'1----011---0 ->      3'000 10'0000000010
+  transition:      3'010 12'-----0-1---1 ->      3'110 10'1100000010
+  transition:      3'010 12'--0-10------ ->      3'010 10'0100000010
+  transition:      3'010 12'--1-10------ ->      3'011 10'0110000010
+  transition:      3'010 12'-0-1-0------ ->      3'010 10'0100000010
+  transition:      3'010 12'-1-1-0------ ->      3'011 10'0110000010
+  transition:      3'010 12'-----0--1--- ->      3'100 10'1000000010
+  transition:      3'010 12'-----1------ ->      3'010 10'0100000010
+  transition:      3'110 12'---000-00--- ->      3'110 10'1100100000
+  transition:      3'110 12'-----001---0 ->      3'110 10'1100100000
+  transition:      3'110 12'0----011---0 ->      3'110 10'1100100000
+  transition:      3'110 12'1----011---0 ->      3'000 10'0000100000
+  transition:      3'110 12'-----0-1---1 ->      3'110 10'1100100000
+  transition:      3'110 12'--0-10------ ->      3'110 10'1100100000
+  transition:      3'110 12'--1-10------ ->      3'110 10'1100100000
+  transition:      3'110 12'-0-1-0------ ->      3'110 10'1100100000
+  transition:      3'110 12'-1-1-0------ ->      3'110 10'1100100000
+  transition:      3'110 12'-----0--1--- ->      3'100 10'1000100000
+  transition:      3'110 12'-----1------ ->      3'110 10'1100100000
+  transition:      3'001 12'---000-00--- ->      3'001 10'0010000001
+  transition:      3'001 12'-----001---0 ->      3'001 10'0010000001
+  transition:      3'001 12'0----011---0 ->      3'001 10'0010000001
+  transition:      3'001 12'1----011---0 ->      3'000 10'0000000001
+  transition:      3'001 12'-----0-1---1 ->      3'110 10'1100000001
+  transition:      3'001 12'--0-10------ ->      3'001 10'0010000001
+  transition:      3'001 12'--1-10------ ->      3'010 10'0100000001
+  transition:      3'001 12'-0-1-0------ ->      3'001 10'0010000001
+  transition:      3'001 12'-1-1-0------ ->      3'010 10'0100000001
+  transition:      3'001 12'-----0--1--- ->      3'100 10'1000000001
+  transition:      3'001 12'-----1------ ->      3'001 10'0010000001
+  transition:      3'101 12'---000-00--- ->      3'101 10'1010010000
+  transition:      3'101 12'-----001---0 ->      3'101 10'1010010000
+  transition:      3'101 12'0----011---0 ->      3'101 10'1010010000
+  transition:      3'101 12'1----011---0 ->      3'000 10'0000010000
+  transition:      3'101 12'-----0-1---1 ->      3'110 10'1100010000
+  transition:      3'101 12'--0-10------ ->      3'101 10'1010010000
+  transition:      3'101 12'--1-10---0-- ->      3'000 10'0000010000
+  transition:      3'101 12'--1-10---1-- ->      3'101 10'1010010000
+  transition:      3'101 12'-0-1-0------ ->      3'101 10'1010010000
+  transition:      3'101 12'-1-1-0---0-- ->      3'000 10'0000010000
+  transition:      3'101 12'-1-1-0---1-- ->      3'101 10'1010010000
+  transition:      3'101 12'-----0--1--- ->      3'100 10'1000010000
+  transition:      3'101 12'-----1------ ->      3'101 10'1010010000
+  transition:      3'011 12'---000-00--- ->      3'011 10'0110000100
+  transition:      3'011 12'-----001---0 ->      3'011 10'0110000100
+  transition:      3'011 12'0----011---0 ->      3'011 10'0110000100
+  transition:      3'011 12'1----011---0 ->      3'000 10'0000000100
+  transition:      3'011 12'-----0-1---1 ->      3'110 10'1100000100
+  transition:      3'011 12'--0-10------ ->      3'011 10'0110000100
+  transition:      3'011 12'--1-10------ ->      3'011 10'0110000100
+  transition:      3'011 12'-0-1-0------ ->      3'011 10'0110000100
+  transition:      3'011 12'-1-1-0------ ->      3'011 10'0110000100
+  transition:      3'011 12'-----0--1--- ->      3'100 10'1000000100
+  transition:      3'011 12'-----1------ ->      3'011 10'0110000100
+
+7.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\u_engine.phase$2769' from module `\talos_spiking_core'.
+  Merging pattern 12'0----011---0 and 12'1----011---0 from group (0 0 10'0001000000).
+  Merging pattern 12'1----011---0 and 12'0----011---0 from group (0 0 10'0001000000).
+  Merging pattern 12'-----001---0 and 12'-----011---0 from group (0 0 10'0001000000).
+  Merging pattern 12'-----011---0 and 12'-----001---0 from group (0 0 10'0001000000).
+  Merging pattern 12'--0-10------ and 12'--1-10------ from group (3 3 10'1100100000).
+  Merging pattern 12'--1-10------ and 12'--0-10------ from group (3 3 10'1100100000).
+  Merging pattern 12'-0-1-0------ and 12'-1-1-0------ from group (3 3 10'1100100000).
+  Merging pattern 12'-1-1-0------ and 12'-0-1-0------ from group (3 3 10'1100100000).
+  Merging pattern 12'--0-10------ and 12'--1-10------ from group (6 6 10'0110000100).
+  Merging pattern 12'--1-10------ and 12'--0-10------ from group (6 6 10'0110000100).
+  Merging pattern 12'-0-1-0------ and 12'-1-1-0------ from group (6 6 10'0110000100).
+  Merging pattern 12'-1-1-0------ and 12'-0-1-0------ from group (6 6 10'0110000100).
+
+7.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+Removed 18 unused cells and 18 unused wires.
+<suppressed ~19 debug messages>
+
+7.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\u_engine.phase$2769' from module `\talos_spiking_core'.
+  Removing unused output signal $flatten\u_engine.$0\phase[2:0] [0].
+  Removing unused output signal $flatten\u_engine.$0\phase[2:0] [1].
+  Removing unused output signal $flatten\u_engine.$0\phase[2:0] [2].
+
+7.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\u_engine.phase$2769' from module `\talos_spiking_core' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> ------1
+  100 -> -----1-
+  010 -> ----1--
+  110 -> ---1---
+  001 -> --1----
+  101 -> -1-----
+  011 -> 1------
+
+7.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\u_engine.phase$2769' from module `talos_spiking_core':
+-------------------------------------
+
+  Information on FSM $fsm$\u_engine.phase$2769 (\u_engine.phase):
+
+  Number of input signals:   12
+  Number of output signals:   7
+  Number of state bits:       7
+
+  Input signals:
+    0: \clear_cmd
+    1: $flatten\u_engine.$procmux$1581_CMP
+    2: $flatten\u_engine.$procmux$1146_CMP
+    3: $flatten\u_engine.$procmux$1115_CMP
+    4: $flatten\u_engine.$procmux$1082_CMP
+    5: $flatten\u_engine.$procmux$1077_CMP
+    6: $flatten\u_engine.$procmux$1036_CMP
+    7: $flatten\u_engine.$procmux$1033_CMP
+    8: $flatten\u_engine.$procmux$1012_CMP
+    9: \u_engine.cache_hit
+   10: \u_engine.mem_done
+   11: \u_engine.state_valid
+
+  Output signals:
+    0: $flatten\u_engine.$procmux$1157_CMP
+    1: $flatten\u_engine.$procmux$1156_CMP
+    2: $flatten\u_engine.$procmux$1153_CMP
+    3: $flatten\u_engine.$procmux$1149_CMP
+    4: $flatten\u_engine.$procmux$1148_CMP
+    5: $flatten\u_engine.$procmux$1049_CMP
+    6: $flatten\u_engine.$procmux$1005_CMP
+
+  State encoding:
+    0:  7'------1  <RESET STATE>
+    1:  7'-----1-
+    2:  7'----1--
+    3:  7'---1---
+    4:  7'--1----
+    5:  7'-1-----
+    6:  7'1------
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 12'-----0-1---0   ->     0 7'1000000
+      1:     0 12'--1-10----0-   ->     0 7'1000000
+      2:     0 12'-1-1-0----0-   ->     0 7'1000000
+      3:     0 12'---000-00---   ->     0 7'1000000
+      4:     0 12'--0-10------   ->     0 7'1000000
+      5:     0 12'-0-1-0------   ->     0 7'1000000
+      6:     0 12'-----1------   ->     0 7'1000000
+      7:     0 12'-----0--1---   ->     1 7'1000000
+      8:     0 12'-----0-1---1   ->     3 7'1000000
+      9:     0 12'--1-10----1-   ->     4 7'1000000
+     10:     0 12'-1-1-0----1-   ->     4 7'1000000
+     11:     1 12'1----011---0   ->     0 7'0001000
+     12:     1 12'-----001---0   ->     1 7'0001000
+     13:     1 12'0----011---0   ->     1 7'0001000
+     14:     1 12'---000-00---   ->     1 7'0001000
+     15:     1 12'-----0--1---   ->     1 7'0001000
+     16:     1 12'--0-10------   ->     1 7'0001000
+     17:     1 12'-0-1-0------   ->     1 7'0001000
+     18:     1 12'-----1------   ->     1 7'0001000
+     19:     1 12'-----0-1---1   ->     3 7'0001000
+     20:     1 12'--1-10------   ->     5 7'0001000
+     21:     1 12'-1-1-0------   ->     5 7'0001000
+     22:     2 12'1----011---0   ->     0 7'0000010
+     23:     2 12'-----0--1---   ->     1 7'0000010
+     24:     2 12'-----001---0   ->     2 7'0000010
+     25:     2 12'0----011---0   ->     2 7'0000010
+     26:     2 12'---000-00---   ->     2 7'0000010
+     27:     2 12'--0-10------   ->     2 7'0000010
+     28:     2 12'-0-1-0------   ->     2 7'0000010
+     29:     2 12'-----1------   ->     2 7'0000010
+     30:     2 12'-----0-1---1   ->     3 7'0000010
+     31:     2 12'--1-10------   ->     6 7'0000010
+     32:     2 12'-1-1-0------   ->     6 7'0000010
+     33:     3 12'1----011---0   ->     0 7'0100000
+     34:     3 12'-----0--1---   ->     1 7'0100000
+     35:     3 12'-----001---0   ->     3 7'0100000
+     36:     3 12'0----011---0   ->     3 7'0100000
+     37:     3 12'-----0-1---1   ->     3 7'0100000
+     38:     3 12'---000-00---   ->     3 7'0100000
+     39:     3 12'----10------   ->     3 7'0100000
+     40:     3 12'---1-0------   ->     3 7'0100000
+     41:     3 12'-----1------   ->     3 7'0100000
+     42:     4 12'1----011---0   ->     0 7'0000001
+     43:     4 12'-----0--1---   ->     1 7'0000001
+     44:     4 12'--1-10------   ->     2 7'0000001
+     45:     4 12'-1-1-0------   ->     2 7'0000001
+     46:     4 12'-----0-1---1   ->     3 7'0000001
+     47:     4 12'-----001---0   ->     4 7'0000001
+     48:     4 12'0----011---0   ->     4 7'0000001
+     49:     4 12'---000-00---   ->     4 7'0000001
+     50:     4 12'--0-10------   ->     4 7'0000001
+     51:     4 12'-0-1-0------   ->     4 7'0000001
+     52:     4 12'-----1------   ->     4 7'0000001
+     53:     5 12'1----011---0   ->     0 7'0010000
+     54:     5 12'--1-10---0--   ->     0 7'0010000
+     55:     5 12'-1-1-0---0--   ->     0 7'0010000
+     56:     5 12'-----0--1---   ->     1 7'0010000
+     57:     5 12'-----0-1---1   ->     3 7'0010000
+     58:     5 12'-----001---0   ->     5 7'0010000
+     59:     5 12'0----011---0   ->     5 7'0010000
+     60:     5 12'--1-10---1--   ->     5 7'0010000
+     61:     5 12'-1-1-0---1--   ->     5 7'0010000
+     62:     5 12'---000-00---   ->     5 7'0010000
+     63:     5 12'--0-10------   ->     5 7'0010000
+     64:     5 12'-0-1-0------   ->     5 7'0010000
+     65:     5 12'-----1------   ->     5 7'0010000
+     66:     6 12'1----011---0   ->     0 7'0000100
+     67:     6 12'-----0--1---   ->     1 7'0000100
+     68:     6 12'-----0-1---1   ->     3 7'0000100
+     69:     6 12'-----001---0   ->     6 7'0000100
+     70:     6 12'0----011---0   ->     6 7'0000100
+     71:     6 12'---000-00---   ->     6 7'0000100
+     72:     6 12'----10------   ->     6 7'0000100
+     73:     6 12'---1-0------   ->     6 7'0000100
+     74:     6 12'-----1------   ->     6 7'0000100
+
+-------------------------------------
+
+7.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\u_engine.phase$2769' from module `\talos_spiking_core'.
+
+7.10. Executing OPT pass (performing simple optimizations).
+
+7.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+<suppressed ~14 debug messages>
+
+7.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 760 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 730 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+<suppressed ~90 debug messages>
+Removed a total of 30 cells.
+
+7.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \talos_spiking_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~734 debug messages>
+
+7.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \talos_spiking_core.
+Performed a total of 0 changes.
+
+7.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 730 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Removed a total of 0 cells.
+
+7.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$2437 ($adff) from module talos_spiking_core (D = \u_host.wr_data, Q = \input_frame [7:0]).
+Adding EN signal on $procdff$2437 ($adff) from module talos_spiking_core (D = \u_host.wr_data, Q = \input_frame [15:8]).
+Adding EN signal on $procdff$2467 ($adff) from module talos_spiking_core (D = $src/talos_spiking_core.v:27$eq$298_Y, Q = \host_write).
+Adding EN signal on $procdff$2442 ($adff) from module talos_spiking_core (D = \u_host.wr_data, Q = \host_addr [15:8]).
+Adding EN signal on $procdff$2442 ($adff) from module talos_spiking_core (D = \u_host.wr_data, Q = \host_addr [7:0]).
+Adding EN signal on $procdff$2442 ($adff) from module talos_spiking_core (D = \u_host.wr_data [0], Q = \host_addr [16]).
+Adding EN signal on $procdff$2447 ($adff) from module talos_spiking_core (D = \u_host.wr_data, Q = \host_data).
+Adding EN signal on $procdff$2452 ($adff) from module talos_spiking_core (D = \u_ram.read_data, Q = \host_read_data).
+Adding EN signal on $procdff$2462 ($adff) from module talos_spiking_core (D = $0\host_wait[0:0], Q = \host_wait).
+Adding EN signal on $flatten\u_host.$procdff$2522 ($adff) from module talos_spiking_core (D = $flatten\u_host.$0\bits[2:0], Q = \u_host.bits).
+Adding EN signal on $flatten\u_host.$procdff$2527 ($adff) from module talos_spiking_core (D = $flatten\u_host.$0\rx[7:0], Q = \u_host.rx).
+Adding EN signal on $flatten\u_host.$procdff$2532 ($adff) from module talos_spiking_core (D = $flatten\u_host.$0\tx[7:0], Q = \u_host.tx).
+Adding EN signal on $flatten\u_host.$procdff$2502 ($adff) from module talos_spiking_core (D = { \u_host.rx [6:0] \u_host.mosi_sync [1] }, Q = \u_host.wr_data).
+Adding EN signal on $flatten\u_host.$procdff$2537 ($adff) from module talos_spiking_core (D = $flatten\u_host.$0\header[0:0], Q = \u_host.header).
+Adding EN signal on $flatten\u_host.$procdff$2497 ($adff) from module talos_spiking_core (D = $flatten\u_host.$procmux$790_Y, Q = \u_host.address).
+Adding EN signal on $flatten\u_host.$procdff$2487 ($adff) from module talos_spiking_core (D = $flatten\u_host.$0\miso[0:0], Q = \u_host.miso).
+Adding EN signal on $flatten\u_host.$procdff$2542 ($adff) from module talos_spiking_core (D = $flatten\u_host.$0\reading[0:0], Q = \u_host.reading).
+Adding EN signal on $flatten\u_engine.$procdff$2633 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1434_Y, Q = \u_engine.gain).
+Adding EN signal on $flatten\u_engine.$procdff$2628 ($adff) from module talos_spiking_core (D = \u_engine.updated, Q = \u_engine.write_membrane).
+Adding EN signal on $flatten\u_engine.$procdff$2643 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1352_Y, Q = \u_engine.mapping).
+Adding EN signal on $flatten\u_engine.$procdff$2623 ($adff) from module talos_spiking_core (D = { $flatten\u_engine.$procmux$893_Y $flatten\u_engine.$procmux$923_Y }, Q = \u_engine.old_membrane).
+Adding EN signal on $flatten\u_engine.$procdff$2653 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1245_Y, Q = \u_engine.current).
+Adding EN signal on $flatten\u_engine.$procdff$2618 ($adff) from module talos_spiking_core (D = \input_frame, Q = \u_engine.frame).
+Adding EN signal on $flatten\u_engine.$procdff$2613 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1545_Y, Q = \u_engine.clear_idx).
+Adding EN signal on $flatten\u_engine.$procdff$2608 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1588_Y, Q = \u_engine.byte_idx).
+Adding EN signal on $flatten\u_engine.$procdff$2658 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$3$lookahead\next_spikes$463[31:0]$474, Q = \u_engine.next_spikes).
+Adding EN signal on $flatten\u_engine.$procdff$2603 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1637_Y, Q = \u_engine.slot).
+Adding EN signal on $flatten\u_engine.$procdff$2598 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1672_Y, Q = \u_engine.neuron).
+Adding EN signal on $flatten\u_engine.$procdff$2663 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1205_Y, Q = \u_engine.wait_count).
+Adding EN signal on $flatten\u_engine.$procdff$2588 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$0\state[2:0], Q = \u_engine.state).
+Adding EN signal on $flatten\u_engine.$procdff$2583 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1850_Y, Q = \u_engine.spikes).
+Adding EN signal on $flatten\u_engine.$procdff$2638 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1392_Y, Q = \u_engine.leak).
+Adding EN signal on $flatten\u_engine.$procdff$2578 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1887_Y, Q = \u_engine.sequence_id).
+Adding EN signal on $flatten\u_engine.$procdff$2648 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1296_Y, Q = \u_engine.bad_param).
+Adding EN signal on $flatten\u_engine.$procdff$2563 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$0\state_valid[0:0], Q = \u_engine.state_valid).
+Adding EN signal on $flatten\u_engine.$procdff$2558 ($adff) from module talos_spiking_core (D = $flatten\u_engine.$procmux$2120_Y, Q = \u_engine.input_gain).
+Adding EN signal on $flatten\u_engine.$procdff$2553 ($adff) from module talos_spiking_core (D = { $flatten\u_engine.$procmux$2186_Y $flatten\u_engine.$procmux$1011_Y }, Q = \u_engine.threshold).
+Adding EN signal on $flatten\u_ram.$procdff$2718 ($adff) from module talos_spiking_core (D = $flatten\u_ram.$procmux$2310_Y, Q = \u_ram.keep_selected).
+Adding EN signal on $flatten\u_engine.$procdff$2548 ($adff) from module talos_spiking_core (D = { $flatten\u_engine.$procmux$1484_Y $flatten\u_engine.$procmux$962_Y }, Q = \u_engine.bias).
+Adding EN signal on $flatten\u_engine.$procdff$2543 ($dff) from module talos_spiking_core (D = { \u_engine.config_cache [503:0] \u_engine.response_byte }, Q = \u_engine.config_cache).
+Adding EN signal on $flatten\u_ram.$procdff$2698 ($adff) from module talos_spiking_core (D = $flatten\u_ram.$0\ram_cs_n[0:0], Q = \u_ram.ram_cs_n).
+Adding EN signal on $flatten\u_ram.$procdff$2703 ($adff) from module talos_spiking_core (D = $flatten\u_ram.$0\ram_mosi[0:0], Q = \u_ram.ram_mosi).
+Adding EN signal on $flatten\u_ram.$procdff$2728 ($adff) from module talos_spiking_core (D = $flatten\u_ram.$procmux$2278_Y, Q = \u_ram.receive).
+Adding EN signal on $flatten\u_ram.$procdff$2723 ($adff) from module talos_spiking_core (D = $flatten\u_ram.$procmux$2301_Y, Q = \u_ram.transmit).
+Adding EN signal on $flatten\u_ram.$procdff$2688 ($adff) from module talos_spiking_core (D = \u_ram.receive, Q = \u_ram.read_data).
+Adding EN signal on $flatten\u_ram.$procdff$2713 ($adff) from module talos_spiking_core (D = 1'1, Q = \u_ram.initialized).
+Adding EN signal on $flatten\u_ram.$procdff$2733 ($adff) from module talos_spiking_core (D = $flatten\u_ram.$procmux$2261_Y, Q = \u_ram.bit_idx).
+Adding EN signal on $flatten\u_ram.$procdff$2738 ($adff) from module talos_spiking_core (D = $flatten\u_ram.$0\divider[0:0], Q = \u_ram.divider).
+Adding EN signal on $flatten\u_ram.$procdff$2693 ($adff) from module talos_spiking_core (D = $flatten\u_ram.$0\ram_sck[0:0], Q = \u_ram.ram_sck).
+
+7.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+Removed 74 unused cells and 115 unused wires.
+<suppressed ~75 debug messages>
+
+7.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+<suppressed ~32 debug messages>
+
+7.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \talos_spiking_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~647 debug messages>
+
+7.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \talos_spiking_core.
+Performed a total of 0 changes.
+
+7.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 836 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 741 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 727 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+<suppressed ~327 debug messages>
+Removed a total of 109 cells.
+
+7.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+Removed 0 unused cells and 109 unused wires.
+<suppressed ~1 debug messages>
+
+7.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+
+7.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \talos_spiking_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~652 debug messages>
+
+7.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \talos_spiking_core.
+Performed a total of 0 changes.
+
+7.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 727 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Removed a total of 0 cells.
+
+7.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+
+7.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+
+7.10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+7.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 3) from port B of cell talos_spiking_core.$auto$fsm_map.cc:77:implement_pattern_cache$2785 ($eq).
+Removed top 1 bits (of 2) from port B of cell talos_spiking_core.$auto$fsm_map.cc:77:implement_pattern_cache$2834 ($eq).
+Removed top 1 bits (of 3) from port B of cell talos_spiking_core.$auto$fsm_map.cc:77:implement_pattern_cache$2890 ($eq).
+Removed top 1 bits (of 3) from port B of cell talos_spiking_core.$auto$fsm_map.cc:77:implement_pattern_cache$2962 ($eq).
+Removed top 1 bits (of 3) from port B of cell talos_spiking_core.$auto$fsm_map.cc:77:implement_pattern_cache$2970 ($eq).
+Removed top 2 bits (of 4) from port B of cell talos_spiking_core.$auto$fsm_map.cc:77:implement_pattern_cache$2983 ($eq).
+Removed top 2 bits (of 5) from port B of cell talos_spiking_core.$auto$fsm_map.cc:77:implement_pattern_cache$2987 ($eq).
+Removed top 1 bits (of 8) from FF cell talos_spiking_core.$auto$ff.cc:337:slice$3047 ($adffe).
+Removed top 1 bits (of 8) from FF cell talos_spiking_core.$auto$ff.cc:337:slice$3050 ($adffe).
+Removed top 1 bits (of 2) from port B of cell talos_spiking_core.$auto$simple.cc:214:make_patterns_logic$3208 ($ne).
+Removed top 1 bits (of 2) from port B of cell talos_spiking_core.$auto$simple.cc:214:make_patterns_logic$3210 ($ne).
+Removed top 2 bits (of 4) from port B of cell talos_spiking_core.$auto$simple.cc:214:make_patterns_logic$3230 ($ne).
+Removed top 2 bits (of 4) from port B of cell talos_spiking_core.$auto$simple.cc:214:make_patterns_logic$3232 ($ne).
+Removed top 1 bits (of 2) from port B of cell talos_spiking_core.$auto$simple.cc:214:make_patterns_logic$3250 ($ne).
+Removed top 1 bits (of 2) from port B of cell talos_spiking_core.$auto$simple.cc:214:make_patterns_logic$3252 ($ne).
+Removed top 1 bits (of 3) from port B of cell talos_spiking_core.$auto$simple.cc:214:make_patterns_logic$3287 ($ne).
+Removed top 1 bits (of 2) from port B of cell talos_spiking_core.$auto$simple.cc:214:make_patterns_logic$3289 ($ne).
+Removed top 1 bits (of 2) from port B of cell talos_spiking_core.$auto$simple.cc:214:make_patterns_logic$3318 ($ne).
+Removed top 2 bits (of 4) from port B of cell talos_spiking_core.$auto$simple.cc:214:make_patterns_logic$3343 ($ne).
+Removed top 1 bits (of 3) from port B of cell talos_spiking_core.$auto$simple.cc:214:make_patterns_logic$3345 ($ne).
+Removed top 1 bits (of 40) from FF cell talos_spiking_core.$auto$ff.cc:337:slice$3370 ($adffe).
+Removed top 2 bits (of 3) from port B of cell talos_spiking_core.$auto$simple.cc:214:make_patterns_logic$3376 ($ne).
+Removed top 1 bits (of 2) from port B of cell talos_spiking_core.$auto$simple.cc:214:make_patterns_logic$3378 ($ne).
+Removed top 5 bits (of 8) from port B of cell talos_spiking_core.$src/talos_spiking_core.v:27$eq$300 ($eq).
+Removed top 4 bits (of 8) from port B of cell talos_spiking_core.$src/talos_spiking_core.v:27$eq$302 ($eq).
+Removed top 22 bits (of 32) from port B of cell talos_spiking_core.$src/talos_spiking_core.v:41$lt$332 ($lt).
+Removed top 28 bits (of 32) from port B of cell talos_spiking_core.$src/talos_spiking_core.v:61$sub$348 ($sub).
+Removed top 24 bits (of 32) from port Y of cell talos_spiking_core.$src/talos_spiking_core.v:61$sub$348 ($sub).
+Removed top 21 bits (of 32) from port B of cell talos_spiking_core.$src/talos_spiking_core.v:61$shiftx$351 ($shiftx).
+Removed top 7 bits (of 8) from port B of cell talos_spiking_core.$src/talos_spiking_core.v:92$eq$374 ($eq).
+Removed top 6 bits (of 8) from port B of cell talos_spiking_core.$src/talos_spiking_core.v:93$eq$378 ($eq).
+Removed top 1 bits (of 7) from port B of cell talos_spiking_core.$procmux$679_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell talos_spiking_core.$procmux$708_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell talos_spiking_core.$procmux$709_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell talos_spiking_core.$procmux$710_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell talos_spiking_core.$procmux$711_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell talos_spiking_core.$procmux$712_CMP0 ($eq).
+Removed top 3 bits (of 7) from port B of cell talos_spiking_core.$procmux$713_CMP0 ($eq).
+Removed top 3 bits (of 7) from port B of cell talos_spiking_core.$procmux$713_CMP1 ($eq).
+Removed top 3 bits (of 7) from port B of cell talos_spiking_core.$procmux$713_CMP2 ($eq).
+Removed top 3 bits (of 7) from port B of cell talos_spiking_core.$procmux$713_CMP3 ($eq).
+Removed top 3 bits (of 7) from port B of cell talos_spiking_core.$procmux$713_CMP4 ($eq).
+Removed top 3 bits (of 7) from port B of cell talos_spiking_core.$procmux$713_CMP5 ($eq).
+Removed top 3 bits (of 7) from port B of cell talos_spiking_core.$procmux$713_CMP6 ($eq).
+Removed top 3 bits (of 7) from port B of cell talos_spiking_core.$procmux$713_CMP7 ($eq).
+Removed top 4 bits (of 7) from port B of cell talos_spiking_core.$procmux$714_CMP0 ($eq).
+Removed top 4 bits (of 7) from port B of cell talos_spiking_core.$procmux$715_CMP0 ($eq).
+Removed top 4 bits (of 7) from port B of cell talos_spiking_core.$procmux$716_CMP0 ($eq).
+Removed top 4 bits (of 7) from port B of cell talos_spiking_core.$procmux$717_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell talos_spiking_core.$procmux$718_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell talos_spiking_core.$procmux$719_CMP0 ($eq).
+Removed top 6 bits (of 7) from port B of cell talos_spiking_core.$procmux$720_CMP0 ($eq).
+Removed top 1 bits (of 3) from FF cell talos_spiking_core.$flatten\u_host.$procdff$2512 ($adff).
+Removed top 1 bits (of 8) from mux cell talos_spiking_core.$flatten\u_host.$procmux$766 ($mux).
+Removed top 1 bits (of 8) from mux cell talos_spiking_core.$flatten\u_host.$procmux$763 ($mux).
+Removed top 1 bits (of 8) from mux cell talos_spiking_core.$flatten\u_host.$procmux$761 ($mux).
+Removed top 1 bits (of 8) from mux cell talos_spiking_core.$flatten\u_host.$procmux$758 ($mux).
+Removed top 1 bits (of 8) from mux cell talos_spiking_core.$flatten\u_host.$procmux$756 ($mux).
+Removed top 2 bits (of 18) from port A of cell talos_spiking_core.$flatten\u_engine.\u_lif.$src/lif_update.v:15$neg$1 ($neg).
+Removed top 17 bits (of 18) from port A of cell talos_spiking_core.$flatten\u_engine.\u_lif.$src/lif_update.v:16$shl$3 ($shl).
+Removed top 17 bits (of 18) from port B of cell talos_spiking_core.$flatten\u_engine.\u_lif.$src/lif_update.v:17$sub$6 ($sub).
+Removed top 1 bits (of 2) from port B of cell talos_spiking_core.$flatten\u_engine.\u_lif.$src/lif_update.v:20$eq$12 ($eq).
+Removed top 9 bits (of 18) from port A of cell talos_spiking_core.$flatten\u_engine.\u_lif.$src/lif_update.v:21$neg$14 ($neg).
+Converting cell talos_spiking_core.$flatten\u_engine.\u_lif.$src/lif_update.v:21$neg$14 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell talos_spiking_core.$flatten\u_engine.\u_lif.$src/lif_update.v:21$neg$14 ($neg).
+Removed top 1 bits (of 18) from port B of cell talos_spiking_core.$flatten\u_engine.\u_lif.$src/lif_update.v:23$ge$22 ($ge).
+Removed top 2 bits (of 18) from port B of cell talos_spiking_core.$flatten\u_engine.\u_lif.$src/lif_update.v:24$lt$23 ($lt).
+Removed top 2 bits (of 18) from port B of cell talos_spiking_core.$flatten\u_engine.\u_lif.$src/lif_update.v:25$gt$24 ($gt).
+Removed top 1 bits (of 3) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:49$eq$548 ($eq).
+Converting cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:164$neg$540 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:164$neg$540 ($neg).
+Removed top 1 bits (of 6) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:116$eq$505 ($eq).
+Removed top 1 bits (of 4) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:111$eq$503 ($eq).
+Removed top 10 bits (of 18) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:109$sub$502 ($sub).
+Removed top 10 bits (of 18) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:108$add$500 ($add).
+Removed top 1 bits (of 2) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:108$eq$499 ($eq).
+Removed top 26 bits (of 32) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:105$ge$496 ($ge).
+Removed top 2 bits (of 8) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:82$eq$483 ($eq).
+Removed top 22 bits (of 32) from port A of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:68$add$453 ($add).
+Removed top 25 bits (of 32) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:68$add$453 ($add).
+Removed top 21 bits (of 32) from port Y of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:68$add$453 ($add).
+Removed top 22 bits (of 32) from port A of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:67$add$451 ($add).
+Removed top 21 bits (of 32) from port Y of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:67$add$451 ($add).
+Removed top 23 bits (of 32) from port A of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:66$add$449 ($add).
+Removed top 22 bits (of 32) from port Y of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:66$add$449 ($add).
+Removed top 23 bits (of 32) from port A of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:65$add$445 ($add).
+Removed top 23 bits (of 32) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:65$add$445 ($add).
+Removed top 22 bits (of 32) from port Y of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:65$add$445 ($add).
+Removed top 2 bits (of 8) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:63$ne$436 ($ne).
+Removed top 1 bits (of 4) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:62$ne$430 ($ne).
+Removed top 2 bits (of 3) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:45$eq$411 ($eq).
+Removed top 29 bits (of 32) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:44$lt$406 ($lt).
+Removed top 2 bits (of 3) from port B of cell talos_spiking_core.$flatten\u_engine.$procmux$2178_CMP0 ($eq).
+Removed top 3 bits (of 4) from mux cell talos_spiking_core.$flatten\u_engine.$procmux$1961 ($mux).
+Removed top 2 bits (of 3) from mux cell talos_spiking_core.$flatten\u_engine.$procmux$1777 ($mux).
+Removed top 2 bits (of 3) from mux cell talos_spiking_core.$flatten\u_engine.$procmux$1771 ($mux).
+Removed top 1 bits (of 3) from mux cell talos_spiking_core.$flatten\u_engine.$procmux$1765 ($mux).
+Removed top 2 bits (of 3) from mux cell talos_spiking_core.$flatten\u_engine.$procmux$1759 ($mux).
+Removed top 1 bits (of 3) from port B of cell talos_spiking_core.$flatten\u_engine.$procmux$1476_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell talos_spiking_core.$flatten\u_engine.$procmux$1115_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell talos_spiking_core.$flatten\u_engine.$procmux$954_CMP0 ($eq).
+Removed top 15 bits (of 32) from mux cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:65$ternary$461 ($mux).
+Removed top 15 bits (of 32) from mux cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:66$ternary$460 ($mux).
+Removed top 15 bits (of 32) from mux cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:67$ternary$459 ($mux).
+Removed top 31 bits (of 32) from mux cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:68$ternary$457 ($mux).
+Removed top 1 bits (of 40) from mux cell talos_spiking_core.$flatten\u_ram.$procmux$2301 ($mux).
+Removed top 1 bits (of 40) from mux cell talos_spiking_core.$flatten\u_ram.$procmux$2299 ($mux).
+Removed top 1 bits (of 40) from mux cell talos_spiking_core.$flatten\u_ram.$procmux$2296 ($mux).
+Removed top 1 bits (of 40) from mux cell talos_spiking_core.$flatten\u_ram.$procmux$2294 ($mux).
+Removed top 1 bits (of 40) from mux cell talos_spiking_core.$flatten\u_ram.$procmux$2290 ($mux).
+Removed top 1 bits (of 40) from mux cell talos_spiking_core.$flatten\u_ram.$procmux$2288 ($mux).
+Removed top 1 bits (of 40) from mux cell talos_spiking_core.$flatten\u_ram.$procmux$2285 ($mux).
+Removed top 7 bits (of 8) from mux cell talos_spiking_core.$flatten\u_ram.$src/spi_ram.v:38$ternary$385 ($mux).
+Removed top 21 bits (of 32) from port A of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:68$add$458 ($add).
+Removed top 31 bits (of 32) from port B of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:68$add$458 ($add).
+Removed top 20 bits (of 32) from port Y of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:68$add$458 ($add).
+Removed top 22 bits (of 32) from port A of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:65$add$446 ($add).
+Removed top 21 bits (of 32) from port Y of cell talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:65$add$446 ($add).
+Removed top 2 bits (of 3) from wire talos_spiking_core.$flatten\u_engine.$procmux$1777_Y.
+Removed top 3 bits (of 4) from wire talos_spiking_core.$flatten\u_engine.$procmux$1961_Y.
+Removed top 15 bits (of 32) from wire talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:66$ternary$460_Y.
+Removed top 15 bits (of 32) from wire talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:67$ternary$459_Y.
+Removed top 20 bits (of 32) from wire talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:68$add$458_Y.
+Removed top 31 bits (of 32) from wire talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:68$ternary$457_Y.
+Removed top 21 bits (of 32) from wire talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:68$add$453_Y.
+Removed top 21 bits (of 32) from wire talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:67$add$451_Y.
+Removed top 22 bits (of 32) from wire talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:66$add$449_Y.
+Removed top 21 bits (of 32) from wire talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:65$add$446_Y.
+Removed top 22 bits (of 32) from wire talos_spiking_core.$flatten\u_engine.$src/spiking_engine.v:65$add$445_Y.
+Removed top 1 bits (of 8) from wire talos_spiking_core.$flatten\u_host.$0\rx[7:0].
+Removed top 1 bits (of 8) from wire talos_spiking_core.$flatten\u_host.$0\tx[7:0].
+Removed top 1 bits (of 8) from wire talos_spiking_core.$flatten\u_host.$procmux$756_Y.
+Removed top 1 bits (of 8) from wire talos_spiking_core.$flatten\u_host.$procmux$758_Y.
+Removed top 2 bits (of 3) from wire talos_spiking_core.$flatten\u_engine.$procmux$1759_Y.
+Removed top 1 bits (of 8) from wire talos_spiking_core.$flatten\u_host.$procmux$763_Y.
+Removed top 1 bits (of 40) from wire talos_spiking_core.$flatten\u_ram.$procmux$2301_Y.
+Removed top 1 bits (of 3) from wire talos_spiking_core.$flatten\u_engine.$procmux$1765_Y.
+Removed top 1 bits (of 40) from wire talos_spiking_core.$flatten\u_ram.$procmux$2299_Y.
+Removed top 1 bits (of 40) from wire talos_spiking_core.$flatten\u_ram.$procmux$2296_Y.
+Removed top 1 bits (of 40) from wire talos_spiking_core.$flatten\u_ram.$procmux$2294_Y.
+Removed top 1 bits (of 40) from wire talos_spiking_core.$flatten\u_ram.$procmux$2290_Y.
+Removed top 1 bits (of 40) from wire talos_spiking_core.$flatten\u_ram.$procmux$2288_Y.
+Removed top 1 bits (of 40) from wire talos_spiking_core.$flatten\u_ram.$procmux$2285_Y.
+Removed top 2 bits (of 3) from wire talos_spiking_core.$flatten\u_engine.$procmux$1771_Y.
+Removed top 7 bits (of 8) from wire talos_spiking_core.$flatten\u_ram.$src/spi_ram.v:38$ternary$385_Y.
+Removed top 3 bits (of 32) from wire talos_spiking_core.$src/talos_spiking_core.v:61$sub$348_Y.
+
+7.12. Executing PEEPOPT pass (run peephole optimizers).
+
+7.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+Removed 0 unused cells and 30 unused wires.
+<suppressed ~1 debug messages>
+
+7.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module talos_spiking_core:
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:65$add$445 ($add).
+  creating $macc model for $flatten\u_ram.$src/spi_ram.v:57$add$391 ($add).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:65$add$446 ($add).
+  creating $macc model for $flatten\u_ram.$src/spi_ram.v:55$sub$390 ($sub).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:66$add$449 ($add).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:67$add$451 ($add).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:68$add$453 ($add).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:68$add$458 ($add).
+  creating $macc model for $flatten\u_engine.\u_lif.$src/lif_update.v:15$neg$1 ($neg).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:84$add$485 ($add).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:97$add$491 ($add).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:164$neg$540 ($neg).
+  creating $macc model for $flatten\u_engine.\u_lif.$src/lif_update.v:22$add$21 ($add).
+  creating $macc model for $flatten\u_engine.\u_lif.$src/lif_update.v:22$add$20 ($add).
+  creating $macc model for $flatten\u_engine.\u_lif.$src/lif_update.v:22$add$19 ($add).
+  creating $macc model for $flatten\u_engine.\u_lif.$src/lif_update.v:22$sub$18 ($sub).
+  creating $macc model for $flatten\u_engine.\u_lif.$src/lif_update.v:21$neg$14 ($neg).
+  creating $macc model for $flatten\u_engine.\u_lif.$src/lif_update.v:18$neg$9 ($neg).
+  creating $macc model for $flatten\u_engine.\u_lif.$src/lif_update.v:17$sub$6 ($sub).
+  creating $macc model for $flatten\u_engine.\u_lif.$src/lif_update.v:17$add$5 ($add).
+  creating $macc model for $flatten\u_host.$src/host_spi.v:30$add$203 ($add).
+  creating $macc model for $flatten\u_host.$src/host_spi.v:35$add$206 ($add).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:108$add$500 ($add).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:109$sub$502 ($sub).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:111$add$504 ($add).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:118$add$506 ($add).
+  creating $macc model for $src/talos_spiking_core.v:61$sub$348 ($sub).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:120$add$507 ($add).
+  creating $macc model for $flatten\u_engine.$src/spiking_engine.v:154$add$509 ($add).
+  merging $macc model for $flatten\u_engine.\u_lif.$src/lif_update.v:17$add$5 into $flatten\u_engine.\u_lif.$src/lif_update.v:17$sub$6.
+  merging $macc model for $flatten\u_engine.\u_lif.$src/lif_update.v:22$sub$18 into $flatten\u_engine.\u_lif.$src/lif_update.v:22$add$19.
+  merging $macc model for $flatten\u_engine.\u_lif.$src/lif_update.v:22$add$19 into $flatten\u_engine.\u_lif.$src/lif_update.v:22$add$20.
+  merging $macc model for $flatten\u_engine.\u_lif.$src/lif_update.v:22$add$20 into $flatten\u_engine.\u_lif.$src/lif_update.v:22$add$21.
+  merging $macc model for $flatten\u_engine.$src/spiking_engine.v:68$add$453 into $flatten\u_engine.$src/spiking_engine.v:68$add$458.
+  merging $macc model for $flatten\u_engine.$src/spiking_engine.v:65$add$445 into $flatten\u_engine.$src/spiking_engine.v:65$add$446.
+  creating $alu model for $macc $flatten\u_engine.$src/spiking_engine.v:108$add$500.
+  creating $alu model for $macc $flatten\u_host.$src/host_spi.v:35$add$206.
+  creating $alu model for $macc $flatten\u_host.$src/host_spi.v:30$add$203.
+  creating $alu model for $macc $flatten\u_engine.$src/spiking_engine.v:109$sub$502.
+  creating $alu model for $macc $flatten\u_engine.\u_lif.$src/lif_update.v:18$neg$9.
+  creating $alu model for $macc $flatten\u_engine.\u_lif.$src/lif_update.v:21$neg$14.
+  creating $alu model for $macc $flatten\u_engine.$src/spiking_engine.v:111$add$504.
+  creating $alu model for $macc $flatten\u_engine.$src/spiking_engine.v:118$add$506.
+  creating $alu model for $macc $src/talos_spiking_core.v:61$sub$348.
+  creating $alu model for $macc $flatten\u_engine.$src/spiking_engine.v:164$neg$540.
+  creating $alu model for $macc $flatten\u_engine.$src/spiking_engine.v:97$add$491.
+  creating $alu model for $macc $flatten\u_engine.$src/spiking_engine.v:84$add$485.
+  creating $alu model for $macc $flatten\u_engine.$src/spiking_engine.v:68$add$458.
+  creating $alu model for $macc $flatten\u_engine.$src/spiking_engine.v:120$add$507.
+  creating $alu model for $macc $flatten\u_engine.$src/spiking_engine.v:67$add$451.
+  creating $alu model for $macc $flatten\u_engine.$src/spiking_engine.v:66$add$449.
+  creating $alu model for $macc $flatten\u_ram.$src/spi_ram.v:55$sub$390.
+  creating $alu model for $macc $flatten\u_ram.$src/spi_ram.v:57$add$391.
+  creating $alu model for $macc $flatten\u_engine.$src/spiking_engine.v:154$add$509.
+  creating $macc cell for $flatten\u_engine.\u_lif.$src/lif_update.v:15$neg$1: $auto$alumacc.cc:427:replace_macc$3446
+  creating $macc cell for $flatten\u_engine.$src/spiking_engine.v:65$add$446: $auto$alumacc.cc:427:replace_macc$3447
+  creating $macc cell for $flatten\u_engine.\u_lif.$src/lif_update.v:17$sub$6: $auto$alumacc.cc:427:replace_macc$3448
+  creating $macc cell for $flatten\u_engine.\u_lif.$src/lif_update.v:22$add$21: $auto$alumacc.cc:427:replace_macc$3449
+  creating $alu model for $flatten\u_engine.$src/spiking_engine.v:105$ge$496 ($ge): new $alu
+  creating $alu model for $flatten\u_engine.\u_lif.$src/lif_update.v:25$gt$24 ($gt): new $alu
+  creating $alu model for $flatten\u_engine.\u_lif.$src/lif_update.v:24$lt$23 ($lt): new $alu
+  creating $alu model for $flatten\u_engine.\u_lif.$src/lif_update.v:23$ge$22 ($ge): new $alu
+  creating $alu model for $src/talos_spiking_core.v:41$lt$332 ($lt): new $alu
+  creating $alu model for $flatten\u_engine.$src/spiking_engine.v:44$lt$406 ($lt): new $alu
+  creating $alu model for $procmux$713_CMP0 ($eq): merged with $src/talos_spiking_core.v:61$sub$348.
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:44$lt$406: $auto$alumacc.cc:578:replace_alu$3456
+  creating $alu cell for $src/talos_spiking_core.v:41$lt$332: $auto$alumacc.cc:578:replace_alu$3461
+  creating $alu cell for $flatten\u_engine.\u_lif.$src/lif_update.v:23$ge$22: $auto$alumacc.cc:578:replace_alu$3466
+  creating $alu cell for $flatten\u_engine.\u_lif.$src/lif_update.v:24$lt$23: $auto$alumacc.cc:578:replace_alu$3481
+  creating $alu cell for $flatten\u_engine.\u_lif.$src/lif_update.v:25$gt$24: $auto$alumacc.cc:578:replace_alu$3488
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:105$ge$496: $auto$alumacc.cc:578:replace_alu$3501
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:154$add$509: $auto$alumacc.cc:578:replace_alu$3514
+  creating $alu cell for $flatten\u_ram.$src/spi_ram.v:57$add$391: $auto$alumacc.cc:578:replace_alu$3517
+  creating $alu cell for $flatten\u_ram.$src/spi_ram.v:55$sub$390: $auto$alumacc.cc:578:replace_alu$3520
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:66$add$449: $auto$alumacc.cc:578:replace_alu$3523
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:67$add$451: $auto$alumacc.cc:578:replace_alu$3526
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:120$add$507: $auto$alumacc.cc:578:replace_alu$3529
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:68$add$458: $auto$alumacc.cc:578:replace_alu$3532
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:84$add$485: $auto$alumacc.cc:578:replace_alu$3535
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:97$add$491: $auto$alumacc.cc:578:replace_alu$3538
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:164$neg$540: $auto$alumacc.cc:578:replace_alu$3541
+  creating $alu cell for $src/talos_spiking_core.v:61$sub$348, $procmux$713_CMP0: $auto$alumacc.cc:578:replace_alu$3544
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:118$add$506: $auto$alumacc.cc:578:replace_alu$3549
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:111$add$504: $auto$alumacc.cc:578:replace_alu$3552
+  creating $alu cell for $flatten\u_engine.\u_lif.$src/lif_update.v:21$neg$14: $auto$alumacc.cc:578:replace_alu$3555
+  creating $alu cell for $flatten\u_engine.\u_lif.$src/lif_update.v:18$neg$9: $auto$alumacc.cc:578:replace_alu$3558
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:109$sub$502: $auto$alumacc.cc:578:replace_alu$3561
+  creating $alu cell for $flatten\u_host.$src/host_spi.v:30$add$203: $auto$alumacc.cc:578:replace_alu$3564
+  creating $alu cell for $flatten\u_host.$src/host_spi.v:35$add$206: $auto$alumacc.cc:578:replace_alu$3567
+  creating $alu cell for $flatten\u_engine.$src/spiking_engine.v:108$add$500: $auto$alumacc.cc:578:replace_alu$3570
+  created 25 $alu and 4 $macc cells.
+
+7.15. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module talos_spiking_core that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\u_engine.\u_lif.$src/lif_update.v:16$shl$3 ($shl):
+    Found cell that is never activated: $flatten\u_engine.\u_lif.$src/lif_update.v:17$add$5
+    Found 1 activation_patterns using ctrl signal $flatten\u_engine.\u_lif.$src/lif_update.v:17$eq$4_Y.
+    No candidates found.
+  Analyzing resource sharing options for $flatten\u_engine.\u_lif.$src/lif_update.v:17$shr$7 ($shr):
+    Found 1 activation_patterns using ctrl signal $flatten\u_engine.\u_lif.$src/lif_update.v:17$eq$4_Y.
+    No candidates found.
+Removing 1 cells in module talos_spiking_core:
+  Removing cell $flatten\u_engine.\u_lif.$src/lif_update.v:17$add$5 ($add).
+
+7.16. Executing OPT pass (performing simple optimizations).
+
+7.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+<suppressed ~1 debug messages>
+
+7.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 746 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Removed a total of 0 cells.
+
+7.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \talos_spiking_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~652 debug messages>
+
+7.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \talos_spiking_core.
+Performed a total of 0 changes.
+
+7.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 746 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Removed a total of 0 cells.
+
+7.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+Removed 6 unused cells and 13 unused wires.
+<suppressed ~7 debug messages>
+
+7.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+
+7.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \talos_spiking_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~652 debug messages>
+
+7.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \talos_spiking_core.
+Performed a total of 0 changes.
+
+7.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 740 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Removed a total of 0 cells.
+
+7.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+
+7.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+
+7.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+7.17. Executing MEMORY pass.
+
+7.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+7.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+7.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+7.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+7.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+7.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+
+7.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+7.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+7.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+
+7.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+
+7.19. Executing OPT pass (performing simple optimizations).
+
+7.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+<suppressed ~195 debug messages>
+
+7.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 664 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 663 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+7.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+Removed 26 unused cells and 154 unused wires.
+<suppressed ~27 debug messages>
+
+7.19.5. Finished fast OPT passes.
+
+7.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+7.21. Executing OPT pass (performing simple optimizations).
+
+7.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+<suppressed ~4 debug messages>
+
+7.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 637 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Removed a total of 0 cells.
+
+7.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \talos_spiking_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~343 debug messages>
+
+7.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \talos_spiking_core.
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1672: $auto$opt_reduce.cc:137:opt_pmux$3656
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1545: $auto$opt_reduce.cc:137:opt_pmux$3658
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1751: { $auto$opt_reduce.cc:137:opt_pmux$3660 $flatten\u_engine.$procmux$1012_CMP $flatten\u_engine.$procmux$1033_CMP }
+    Consolidated identical input bits for $mux cell $flatten\u_engine.$procmux$1765:
+      Old ports: A=2'01, B=2'11, Y=$auto$wreduce.cc:514:run$3436 [1:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$3436 [1]
+      New connections: $auto$wreduce.cc:514:run$3436 [0] = 1'1
+    Consolidated identical input bits for $mux cell $flatten\u_engine.$procmux$1768:
+      Old ports: A={ 1'0 $auto$wreduce.cc:514:run$3436 [1:0] }, B=3'000, Y=$flatten\u_engine.$procmux$1768_Y
+      New ports: A=$auto$wreduce.cc:514:run$3436 [1:0], B=2'00, Y=$flatten\u_engine.$procmux$1768_Y [1:0]
+      New connections: $flatten\u_engine.$procmux$1768_Y [2] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_ram.$procmux$2254:
+      Old ports: A=6'000111, B=6'100111, Y=$flatten\u_ram.$procmux$2254_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\u_ram.$procmux$2254_Y [5]
+      New connections: $flatten\u_ram.$procmux$2254_Y [4:0] = 5'00111
+    Consolidated identical input bits for $mux cell $flatten\u_engine.$src/spiking_engine.v:67$ternary$459:
+      Old ports: A={ 10'0000000100 \u_engine.neuron $auto$wreduce.cc:514:run$3422 [0] }, B={ 9'000000010 \u_engine.clear_idx }, Y=$auto$wreduce.cc:514:run$3421 [16:0]
+      New ports: A={ 1'0 \u_engine.neuron $auto$wreduce.cc:514:run$3422 [0] }, B=\u_engine.clear_idx, Y=$auto$wreduce.cc:514:run$3421 [7:0]
+      New connections: $auto$wreduce.cc:514:run$3421 [16:8] = 9'000000010
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1296: $auto$opt_reduce.cc:137:opt_pmux$3662
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1114: { $flatten\u_engine.$procmux$1115_CMP $auto$opt_reduce.cc:137:opt_pmux$3664 }
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$2039: { $flatten\u_engine.$procmux$1012_CMP $flatten\u_engine.$procmux$1033_CMP }
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1588: $auto$opt_reduce.cc:137:opt_pmux$3666
+    Consolidated identical input bits for $mux cell $flatten\u_ram.$procmux$2294:
+      Old ports: A={ \u_ram.req_data [6:0] 32'00000000000000000000000000000000 }, B={ 6'000001 $auto$wreduce.cc:514:run$3444 [0] 7'0000000 \u_ram.req_addr \u_ram.req_data }, Y=$auto$wreduce.cc:514:run$3438 [38:0]
+      New ports: A={ \u_ram.req_data [6:0] 25'0000000000000000000000000 }, B={ 6'000001 $auto$wreduce.cc:514:run$3444 [0] \u_ram.req_addr \u_ram.req_data }, Y={ $auto$wreduce.cc:514:run$3438 [38:32] $auto$wreduce.cc:514:run$3438 [24:0] }
+      New connections: $auto$wreduce.cc:514:run$3438 [31:25] = 7'0000000
+  Optimizing cells in module \talos_spiking_core.
+    Consolidated identical input bits for $mux cell $flatten\u_ram.$procmux$2259:
+      Old ports: A=6'001111, B=$flatten\u_ram.$procmux$2254_Y, Y=$flatten\u_ram.$procmux$2259_Y
+      New ports: A=2'01, B={ $flatten\u_ram.$procmux$2254_Y [5] 1'0 }, Y={ $flatten\u_ram.$procmux$2259_Y [5] $flatten\u_ram.$procmux$2259_Y [3] }
+      New connections: { $flatten\u_ram.$procmux$2259_Y [4] $flatten\u_ram.$procmux$2259_Y [2:0] } = 4'0111
+    Consolidated identical input bits for $pmux cell $flatten\u_engine.$procmux$1761:
+      Old ports: A=3'000, B={ 2'00 $auto$wreduce.cc:514:run$3433 [0] 3'001 $flatten\u_engine.$procmux$1768_Y 2'00 $auto$wreduce.cc:514:run$3443 [0] 2'00 $auto$wreduce.cc:514:run$3418 [0] }, Y=$flatten\u_engine.$procmux$1761_Y
+      New ports: A=2'00, B={ 1'0 $auto$wreduce.cc:514:run$3433 [0] 2'01 $flatten\u_engine.$procmux$1768_Y [1:0] 1'0 $auto$wreduce.cc:514:run$3443 [0] 1'0 $auto$wreduce.cc:514:run$3418 [0] }, Y=$flatten\u_engine.$procmux$1761_Y [1:0]
+      New connections: $flatten\u_engine.$procmux$1761_Y [2] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_engine.$src/spiking_engine.v:66$ternary$460:
+      Old ports: A=$auto$wreduce.cc:514:run$3421 [16:0], B={ 7'0000000 $auto$wreduce.cc:514:run$3426 [9:3] \u_engine.slot [2:0] }, Y=$auto$wreduce.cc:514:run$3420 [16:0]
+      New ports: A={ 2'10 $auto$wreduce.cc:514:run$3421 [7:0] }, B={ $auto$wreduce.cc:514:run$3426 [9:3] \u_engine.slot [2:0] }, Y=$auto$wreduce.cc:514:run$3420 [9:0]
+      New connections: $auto$wreduce.cc:514:run$3420 [16:10] = 7'0000000
+    Consolidated identical input bits for $mux cell $flatten\u_ram.$procmux$2299:
+      Old ports: A=39'000000101000000000000000000000000000000, B=$auto$wreduce.cc:514:run$3438 [38:0], Y=$auto$wreduce.cc:514:run$3437 [38:0]
+      New ports: A=33'000000110000000000000000000000000, B={ $auto$wreduce.cc:514:run$3438 [38:32] 1'0 $auto$wreduce.cc:514:run$3438 [24:0] }, Y={ $auto$wreduce.cc:514:run$3437 [38:32] $auto$wreduce.cc:514:run$3437 [30] $auto$wreduce.cc:514:run$3437 [24:0] }
+      New connections: { $auto$wreduce.cc:514:run$3437 [31] $auto$wreduce.cc:514:run$3437 [29:25] } = 6'000000
+  Optimizing cells in module \talos_spiking_core.
+    Consolidated identical input bits for $mux cell $flatten\u_engine.$src/spiking_engine.v:65$ternary$461:
+      Old ports: A=$auto$wreduce.cc:514:run$3420 [16:0], B={ 6'000000 $auto$wreduce.cc:514:run$3427 [10:0] }, Y=\e_addr
+      New ports: A={ 1'0 $auto$wreduce.cc:514:run$3420 [9:0] }, B=$auto$wreduce.cc:514:run$3427 [10:0], Y=\e_addr [10:0]
+      New connections: \e_addr [16:11] = 6'000000
+  Optimizing cells in module \talos_spiking_core.
+Performed a total of 17 changes.
+
+7.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 643 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 638 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+7.21.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $pmux $flatten\u_engine.$procmux$1282 in front of them:
+        $flatten\u_engine.$procmux$1280
+        $flatten\u_engine.$procmux$1284
+        $flatten\u_engine.$procmux$1287
+
+    Found cells that share an operand and can be merged by moving the $pmux $procmux$609 in front of them:
+        $procmux$635
+        $procmux$632
+
+7.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$3088 ($adffe) from module talos_spiking_core (D = \u_engine.response_byte [6:0], Q = \u_engine.gain).
+Adding EN signal on $auto$ff.cc:337:slice$3104 ($adffe) from module talos_spiking_core (D = \u_engine.response_byte, Q = \u_engine.mapping).
+Adding EN signal on $auto$ff.cc:337:slice$3115 ($adffe) from module talos_spiking_core (D = \u_engine.response_byte, Q = \u_engine.old_membrane [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3115 ($adffe) from module talos_spiking_core (D = \u_engine.response_byte, Q = \u_engine.old_membrane [7:0]).
+Adding EN signal on $auto$ff.cc:337:slice$3126 ($adffe) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1237_Y, Q = \u_engine.current).
+Adding EN signal on $auto$ff.cc:337:slice$3144 ($adffe) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1545_Y, Q = \u_engine.clear_idx).
+Adding EN signal on $auto$ff.cc:337:slice$3157 ($adffe) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1588_Y, Q = \u_engine.byte_idx).
+Adding EN signal on $auto$ff.cc:337:slice$3174 ($adffe) from module talos_spiking_core (D = $flatten\u_engine.$3$lookahead\next_spikes$463[31:0]$474, Q = \u_engine.next_spikes).
+Adding EN signal on $auto$ff.cc:337:slice$3191 ($adffe) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1629_Y, Q = \u_engine.slot).
+Adding EN signal on $auto$ff.cc:337:slice$3202 ($adffe) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1672_Y, Q = \u_engine.neuron).
+Adding EN signal on $auto$ff.cc:337:slice$3235 ($adffe) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1839_Y, Q = \u_engine.spikes).
+Adding EN signal on $auto$ff.cc:337:slice$3246 ($adffe) from module talos_spiking_core (D = \u_engine.response_byte [2:0], Q = \u_engine.leak).
+Adding EN signal on $auto$ff.cc:337:slice$3257 ($adffe) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1876_Y, Q = \u_engine.sequence_id).
+Adding EN signal on $auto$ff.cc:337:slice$3268 ($adffe) from module talos_spiking_core (D = $flatten\u_engine.$procmux$1296_Y, Q = \u_engine.bad_param).
+Adding EN signal on $auto$ff.cc:337:slice$3294 ($adffe) from module talos_spiking_core (D = \u_engine.response_byte, Q = \u_engine.input_gain).
+Adding EN signal on $auto$ff.cc:337:slice$3305 ($adffe) from module talos_spiking_core (D = \u_engine.response_byte, Q = \u_engine.threshold [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3305 ($adffe) from module talos_spiking_core (D = \u_engine.response_byte, Q = \u_engine.threshold [7:0]).
+Adding EN signal on $auto$ff.cc:337:slice$3325 ($adffe) from module talos_spiking_core (D = \u_engine.response_byte, Q = \u_engine.bias [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3325 ($adffe) from module talos_spiking_core (D = \u_engine.response_byte, Q = \u_engine.bias [7:0]).
+
+7.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+Removed 18 unused cells and 28 unused wires.
+<suppressed ~19 debug messages>
+
+7.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+<suppressed ~33 debug messages>
+
+7.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \talos_spiking_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~270 debug messages>
+
+7.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \talos_spiking_core.
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3711: { $auto$simple.cc:213:make_patterns_logic$3708 $auto$simple.cc:213:make_patterns_logic$3706 $auto$simple.cc:213:make_patterns_logic$3704 $auto$simple.cc:213:make_patterns_logic$3164 $auto$simple.cc:213:make_patterns_logic$3162 $auto$simple.cc:213:make_patterns_logic$3158 $auto$simple.cc:213:make_patterns_logic$3147 $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3762: { $auto$simple.cc:213:make_patterns_logic$3759 $auto$simple.cc:213:make_patterns_logic$3757 $auto$simple.cc:213:make_patterns_logic$3164 $auto$simple.cc:213:make_patterns_logic$3162 $auto$simple.cc:213:make_patterns_logic$3158 $auto$simple.cc:213:make_patterns_logic$3147 $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3777: { \u_engine.phase [0] $flatten\u_engine.$procmux$954_CMP $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3765: { \u_engine.phase [0] $flatten\u_engine.$procmux$1581_CMP $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3774: { \u_engine.phase [0] $flatten\u_engine.$procmux$1476_CMP $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3771: { \u_engine.phase [0] $flatten\u_engine.$procmux$1003_CMP $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3734: { $auto$simple.cc:213:make_patterns_logic$3731 $auto$simple.cc:213:make_patterns_logic$3729 $auto$simple.cc:213:make_patterns_logic$3164 $auto$simple.cc:213:make_patterns_logic$3162 $auto$simple.cc:213:make_patterns_logic$3158 $auto$simple.cc:213:make_patterns_logic$3147 $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3768: { \u_engine.phase [0] $flatten\u_engine.$procmux$2178_CMP $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3695: { $auto$simple.cc:213:make_patterns_logic$3692 $auto$simple.cc:213:make_patterns_logic$3690 $auto$simple.cc:213:make_patterns_logic$3688 $auto$simple.cc:213:make_patterns_logic$3686 $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3746: { \u_engine.phase [0] $flatten\u_engine.$procmux$1286_CMP $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3743: { $auto$simple.cc:213:make_patterns_logic$3740 $auto$simple.cc:213:make_patterns_logic$3738 $auto$simple.cc:213:make_patterns_logic$3736 $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3755: { $auto$simple.cc:213:make_patterns_logic$3752 $auto$simple.cc:213:make_patterns_logic$3750 $auto$simple.cc:213:make_patterns_logic$3748 $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3727: { $auto$simple.cc:213:make_patterns_logic$3724 $auto$simple.cc:213:make_patterns_logic$3722 $auto$simple.cc:213:make_patterns_logic$3720 $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3702: { $auto$simple.cc:213:make_patterns_logic$3699 $auto$simple.cc:213:make_patterns_logic$3697 $auto$simple.cc:213:make_patterns_logic$3147 $auto$simple.cc:213:make_patterns_logic$3145 $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3718: { $auto$simple.cc:213:make_patterns_logic$3715 $auto$simple.cc:213:make_patterns_logic$3713 $auto$simple.cc:213:make_patterns_logic$3177 $auto$simple.cc:213:make_patterns_logic$3164 $auto$simple.cc:213:make_patterns_logic$3162 $auto$simple.cc:213:make_patterns_logic$3158 $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3675: { \u_engine.phase [0] $flatten\u_engine.$procmux$1289_CMP $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3678: { \u_engine.phase [0] $flatten\u_engine.$procmux$1283_CMP $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3681: { \u_engine.phase [2] $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$3684: { \u_engine.phase [4] $auto$rtlil.cc:3197:Not$3096 $auto$simple.cc:213:make_patterns_logic$3093 $auto$simple.cc:213:make_patterns_logic$3091 $auto$simple.cc:213:make_patterns_logic$3089 }
+    Consolidated identical input bits for $pmux cell $flatten\u_engine.$procmux$1282:
+      Old ports: A=$auto$opt_share.cc:223:merge_operators$3667, B={ $auto$opt_share.cc:223:merge_operators$3667 $auto$opt_share.cc:223:merge_operators$3667 }, Y=$flatten\u_engine.$procmux$1282_Y
+      New connections: $flatten\u_engine.$procmux$1282_Y = $auto$opt_share.cc:223:merge_operators$3667
+    New ctrl vector for $pmux cell $flatten\u_engine.$procmux$1114: $flatten\u_engine.$procmux$1115_CMP
+    New ctrl vector for $pmux cell $procmux$609: { $auto$opt_reduce.cc:137:opt_pmux$3779 $procmux$561_CMP $auto$opt_reduce.cc:137:opt_pmux$2768 $procmux$610_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3778: { $procmux$637_CMP $procmux$630_CMP $procmux$598_CMP }
+  Optimizing cells in module \talos_spiking_core.
+Performed a total of 23 changes.
+
+7.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 646 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 639 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 638 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+<suppressed ~24 debug messages>
+Removed a total of 8 cells.
+
+7.21.14. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_engine.$procmux$1254 in front of them:
+        $auto$alumacc.cc:578:replace_alu$3570
+        $auto$alumacc.cc:578:replace_alu$3561
+
+7.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+Removed 5 unused cells and 39 unused wires.
+<suppressed ~6 debug messages>
+
+7.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+<suppressed ~1 debug messages>
+
+7.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \talos_spiking_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~270 debug messages>
+
+7.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \talos_spiking_core.
+Performed a total of 0 changes.
+
+7.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 633 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Removed a total of 0 cells.
+
+7.21.22. Executing OPT_SHARE pass.
+
+7.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+7.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+
+7.21.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.21.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \talos_spiking_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~270 debug messages>
+
+7.21.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \talos_spiking_core.
+Performed a total of 0 changes.
+
+7.21.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 633 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Removed a total of 0 cells.
+
+7.21.30. Executing OPT_SHARE pass.
+
+7.21.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.21.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+
+7.21.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+
+7.21.34. Finished fast OPT passes. (There is nothing left to do.)
+
+7.22. Executing TECHMAP pass (map to technology primitives).
+
+7.22.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+7.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $and.
+Using extmapper maccmap for cells of type $macc_v2.
+  sub \u_engine.old_membrane (16 bits, signed)
+  add { \u_engine.neuron 3'000 } (9 bits, unsigned)
+  add \u_engine.byte_idx (3 bits, unsigned)
+  add 11'00100000000 (11 bits, unsigned)
+  add \u_engine.u_lif.magnitude (18 bits, unsigned)
+  add \u_engine.u_lif.quantum (18 bits, unsigned)
+  add 18'111111111111111111 (18 bits, unsigned)
+  add { \u_engine.old_membrane [15] \u_engine.old_membrane [15] \u_engine.old_membrane } (18 bits, unsigned)
+  sub \u_engine.u_lif.signed_decay (18 bits, unsigned)
+  add \u_engine.current (18 bits, unsigned)
+  add \u_engine.u_lif.drive (18 bits, unsigned)
+  add { \u_engine.bias [15] \u_engine.bias [15] \u_engine.bias } (18 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_90_alu for cells of type $alu.
+Using template $paramod$32bc1b0ff1dc64650a30ca3e2ebee55c66a8da2e\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$af987c41eb15cea3e227fb6b88cf36e74f01ad31\_90_alu for cells of type $alu.
+Using template $paramod$ff0178cc1d5e4357e3291991720c393d6d4ad8c3\_90_alu for cells of type $alu.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$a04dd9d4d8b430140c4ff94b50470fb380fda2a0\_90_alu for cells of type $alu.
+Using template $paramod$f28fc3f2e267d7716249e826e8c90c34ca9542c1\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pmux.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$25417eb1ceb444220a2cc387484bf7cf31b9177f\_90_alu for cells of type $alu.
+Using template $paramod$dde52db7035cb02b3cc5e73865788532339e3bcb\_90_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$a3ce2446e9b2c10ce274d80178a7f610d3aa22be\_90_alu for cells of type $alu.
+Using template $paramod$ed95cfcd37aee1751c0f74c4b30bd6cd633f8dd5\_90_alu for cells of type $alu.
+Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_90_alu for cells of type $alu.
+Using template $paramod$fbcf46ed94b87f5a0d4aa07686f54f8c76ced033\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $dffe.
+Running "alumacc" on wrapper $extern:wrap:$neg:Y_WIDTH=18:A_WIDTH=18:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:Y_WIDTH=18:A_WIDTH=18:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:Y_WIDTH=18:A_WIDTH=18:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$constmap:1cbe7b4ff3407a1002db6e068d8bf892c6478044$paramod$6ad534119ed509ef462c2fff69302b73ea146cfe\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:ff77b3236f6096a78af423688818e3dcd867bc85$paramod$2ff4259aea7264a2fda0fc7d11293f9125ab823a\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$constmap:8c575b0f2bf4835e1c8eb675b8d3be0d09c67983$paramod$5da0f831fddd7d4b5cc43f7dab4bec9ae3a10fdb\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$constmap:8e6a848cccbb73e811258c15710416b893c52da5$paramod$945c638b35fae9961f074a41d8de3aa27ef20482\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+Creating constmapped module `$paramod$constmap:f41c52d9738385b7ce75ee4989f6e5bacdfa6190$paramod$945c638b35fae9961f074a41d8de3aa27ef20482\_90_shift_shiftx'.
+
+7.22.63. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:f41c52d9738385b7ce75ee4989f6e5bacdfa6190$paramod$945c638b35fae9961f074a41d8de3aa27ef20482\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$7639.
+    dead port 2/2 on $mux $procmux$7633.
+    dead port 2/2 on $mux $procmux$7627.
+    dead port 2/2 on $mux $procmux$7621.
+    dead port 2/2 on $mux $procmux$7615.
+    dead port 2/2 on $mux $procmux$7609.
+Removed 6 multiplexer ports.
+<suppressed ~1983 debug messages>
+
+7.22.64. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:f41c52d9738385b7ce75ee4989f6e5bacdfa6190$paramod$945c638b35fae9961f074a41d8de3aa27ef20482\_90_shift_shiftx.
+<suppressed ~2 debug messages>
+Removed 0 unused cells and 11 unused wires.
+Using template $paramod$constmap:f41c52d9738385b7ce75ee4989f6e5bacdfa6190$paramod$945c638b35fae9961f074a41d8de3aa27ef20482\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$constmap:0f6d73c107b19a5969bcabd5e287bbcbf577ee1e$paramod$35a84c2bcaee82e2fc70141fee55c05d87ec60ff\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:53dd6ada2d45a8116ef2136a4476a16275b4fd66$paramod$962bb79c2a50a422516483c1c9c06046761917ac\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$12350b8c8422a70d10b7db4eaae1202a7148b784\_90_alu for cells of type $alu.
+Using template $paramod$ec32b97001540459632a2df9accd677d3703ea0f\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010010 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3087 debug messages>
+
+7.23. Executing OPT pass (performing simple optimizations).
+
+7.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module talos_spiking_core.
+<suppressed ~4443 debug messages>
+
+7.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\talos_spiking_core'.
+Computing hashes of 6089 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 5675 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 5499 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 5413 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 5345 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+Computing hashes of 5316 cells of `\talos_spiking_core'.
+Finding duplicate cells in `\talos_spiking_core'.
+<suppressed ~2319 debug messages>
+Removed a total of 773 cells.
+
+7.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \talos_spiking_core..
+Removed 927 unused cells and 2409 unused wires.
+<suppressed ~928 debug messages>
+
+7.23.5. Finished fast OPT passes.
+
+7.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `talos_spiking_core'. Setting top module to talos_spiking_core.
+
+7.24.1. Analyzing design hierarchy..
+Top module:  \talos_spiking_core
+
+7.24.2. Analyzing design hierarchy..
+Top module:  \talos_spiking_core
+Removed 0 unused modules.
+
+7.25. Printing statistics.
+
+=== talos_spiking_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1539 wires
+     7533 wire bits
+      160 public wires
+     1520 public wire bits
+       12 ports
+       12 port bits
+     4389 cells
+      958   $_AND_
+      395   $_DFFE_PN0P_
+        2   $_DFFE_PN1P_
+      512   $_DFFE_PP_
+       24   $_DFF_PN0_
+        3   $_DFF_PN1_
+     1079   $_MUX_
+      321   $_NOT_
+      732   $_OR_
+      359   $_XOR_
+        4   $scopeinfo
+
+7.26. Executing CHECK pass (checking for obvious problems).
+Checking module talos_spiking_core...
+Found and reported 0 problems.
+
+8. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+9. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell gf180mcu_fd_sc_mcu7t5v0__dffq_1 (noninv, pins=3, area=63.66) is a direct match for cell type $_DFF_P_.
+  cell gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 (noninv, pins=4, area=74.64) is a direct match for cell type $_DFF_PN0_.
+  cell gf180mcu_fd_sc_mcu7t5v0__dffsnq_1 (noninv, pins=4, area=79.03) is a direct match for cell type $_DFF_PN1_.
+  final dff/dlatch cell mappings:
+    unmapped dff/dlatch cell: $_DFF_N_
+    \gf180mcu_fd_sc_mcu7t5v0__dffq_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    unmapped dff/dlatch cell: $_DFF_NN0_
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    \gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RN( R));
+    \gf180mcu_fd_sc_mcu7t5v0__dffsnq_1 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SETN( R));
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    unmapped dff/dlatch cell: $_DFFE_PP_
+    unmapped dff/dlatch cell: $_DFFSR_NNN_
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    unmapped dff/dlatch cell: $_DFFSR_PNN_
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    unmapped dff/dlatch cell: $_DLATCH_N_
+    unmapped dff/dlatch cell: $_DLATCH_P_
+    unmapped dff/dlatch cell: $_DLATCH_NN0_
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    unmapped dff/dlatch cell: $_DLATCH_PN0_
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+9.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+Mapping DFF/DLATCH cells in module `\talos_spiking_core':
+  mapped 419 $_DFF_PN0_ cells to \gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 cells.
+  mapped 5 $_DFF_PN1_ cells to \gf180mcu_fd_sc_mcu7t5v0__dffsnq_1 cells.
+  mapped 512 $_DFF_P_ cells to \gf180mcu_fd_sc_mcu7t5v0__dffq_1 cells.
+
+10. Executing ABC pass (technology mapping using ABC).
+
+10.1. Summary of detected clock domains:
+  5298 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+10.2. Extracting gate netlist of module `\talos_spiking_core' to `<abc-temp-dir>/input.blif'..
+======== ABC command line "source /tmp/yosys-liberty-scl-cache/yosys_merged_scl_convert_30b9d3e5_0.script"
+Parsing finished successfully.  Parsing time =     0.01 sec
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_4".
+Library "gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00" from "./build/area/gf180.lib" has 33 cells (9 skipped: 9 seq; 0 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.03 sec
+Memory =    1.62 MB. Time =     0.03 sec
+No matching clock domain found. Not extracting any FF cells.
+Replacing 41 occurrences of constant undef bits with constant zero bits
