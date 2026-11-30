@@ -1,0 +1,13 @@
+{
+  "checked": "2026-11-30",
+  "cob_repo": "https://github.com/wafer-space/chip-on-board-wire-bonded-pcbs",
+  "cob_commit": "8572b309f1fed3c847581968b0dd383083680082",
+  "cob_pcb": "run-2/1x1-cob/1x1-mezzanine.kicad_pcb",
+  "cob_connector_reference": "U101",
+  "master_repo": "https://github.com/SUD0NET/hackclub-asic",
+  "master_commit": "8dc8efe3bb06acb08e6a4c0920df8256b5ed36be",
+  "multiplexer_commit": "aab1e278ef8e10eaa78b30369438c86107d02a8b",
+  "pad_mapping": "ol2/tt_top/tt_gf_wrapper.v",
+  "submitted_talos_commit": "b2a574f727a73ff13f1305e190583736f0cb5d7d",
+  "confirmed_hackclub_module_revision": false
+}

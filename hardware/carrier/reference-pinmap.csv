@@ -1,0 +1,18 @@
+net,talos_or_mux_signal,bond_pad,reference_connector_pin,sram_pin,direction,status
+host_sck,ui[0],46,35,,host to ASIC,REFERENCE ONLY - confirm HC module revision
+host_mosi,ui[1],47,34,,host to ASIC,REFERENCE ONLY - confirm HC module revision
+host_cs_n,ui[2],48,33,,host to ASIC,REFERENCE ONLY - confirm HC module revision
+host_miso,uo[0],9,70,,ASIC to host,REFERENCE ONLY - confirm HC module revision
+irq,uo[1],10,69,,ASIC to host,REFERENCE ONLY - confirm HC module revision
+busy,uo[2],11,68,,ASIC to host,REFERENCE ONLY - confirm HC module revision
+ram_sck,uio[0],37,43,6,ASIC to SRAM,REFERENCE ONLY - confirm HC module revision
+ram_io0,uio[1],38,42,5,bidirectional,REFERENCE ONLY - confirm HC module revision
+ram_io1,uio[2],39,41,2,bidirectional,REFERENCE ONLY - confirm HC module revision
+ram_cs_n,uio[3],40,40,1,ASIC to SRAM,REFERENCE ONLY - confirm HC module revision
+ram_io2,uio[4],41,39,3,bidirectional,REFERENCE ONLY - confirm HC module revision
+ram_io3,uio[5],42,38,7,bidirectional,REFERENCE ONLY - confirm HC module revision
+core_clock,u_clk,55,26,,carrier to ASIC,REFERENCE ONLY - confirm HC module revision
+core_reset_n,u_rst_n,54,27,,host to ASIC,REFERENCE ONLY - confirm HC module revision
+project_enable,ctrl_ena,0,8,,host to ASIC,REFERENCE ONLY - confirm HC module revision
+select_increment,ctrl_sel_inc,1,7,,host to ASIC,REFERENCE ONLY - confirm HC module revision
+select_reset_n,ctrl_sel_rst_n,2,6,,host to ASIC,REFERENCE ONLY - confirm HC module revision
