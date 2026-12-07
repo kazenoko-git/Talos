@@ -62,3 +62,20 @@ The [Tiny Tapeout SKY130 template](https://github.com/TinyTapeout/tt-support-too
 The clock-gated two-lane design leaves at most 79,135 µm² for both configuration banks, host logic, and physical overhead. As an example of available macro geometry, [rSPARK's OpenRAM macro](https://github.com/ramzxc/rSPARK/blob/fe9b330140fc74efa1af3abc4e4096fdc79e948e/memory/openram/generated/tt_sram_1rw_64x128_sky130/tt_sram_1rw_64x128_sky130.lef) has 128 words of 64 bits and occupies 522.08 × 279.735 µm. Its shorter side exceeds the 4×2 height. Its capacity is enough to store the configuration in total, but its port supplies 64 bits per read and the two-lane pipeline needs 240 bits per cycle.
 
 This screen uses the synthesis commands above with the SKY130 Liberty. The existing 38-cycle result still sets a minimum clock of 38 MHz for a 1 µs step. A physical candidate needs macro dimensions, a floorplan, and SRAM and logic timing evidence at that clock.
+
+## Load an external model once
+
+The [SQI integration](../src/talos2b_load_once.v) reuses the Talos 2A quad-SPI SRAM controller. With the default divider, a 40 MHz core would give a 10 MHz SQI clock. The synchronous command ports are intended for a future host adapter.
+
+- Upload the existing 1,152-byte SNN-0x21 image with byte writes on `upload_valid && upload_ready`. Each accepted write completes on `upload_done`. Uploads change external storage and leave the resident model available.
+- Pulse `load_model` with the image base address while idle. The loader reads three sequential bursts per neuron from the graph, parameter, and initial membrane sections. It validates each row and clears the previous spike history for an in-range load. A successful load pulses `load_done` and sets `model_ready`.
+- A bad base reports `load_error=1` and preserves the previous model. An invalid row reports `load_error=2` and blocks all steps until a complete reload succeeds. Reset invalidates the model.
+- Pulse `start` with `events` while idle and `model_ready` is high. The engine remains independent of the SQI bus during a step and publishes `spikes` with `step_done`. An idle load request takes priority over a simultaneous step or upload.
+
+The pin-level SQI regression uploaded the whole image, loaded it in **19,264 core cycles** after SRAM bus initialization, and checked subsequent 38-cycle steps against the Python oracle with chip select high, the serial clock low, and the data drivers disabled. It also checked rejected addresses, a malformed final row, successful retry, and reset during a load. At an assumed 40 MHz, the one-time load is 481.6 µs and each resident step is 0.95 µs.
+
+```sh
+.venv/bin/python -m pytest -q test/test_talos2b_load_once.py test/test_talos2b_step.py test/test_spiking_engine.py test/test_spiking_system.py
+```
+
+The two-lane integration, including the uploader and SQI controller, maps to **82,154 µm²** with clock gating and **100,031 µm²** without, with configuration SRAM banks omitted. This leaves a gross ceiling of **71,959 µm²** for both SRAM banks, the host pin wrapper, and physical overhead in the 4×2 SKY130 outline. The area run uses the same SKY130 Liberty and flows as above, adds the loader and `spi_ram.v` sources, and uses `talos2b_load_once` as top. The test uses behavioral models for the on-chip banks and external SRAM. Physical macro selection, host pin integration, placement, and timing closure remain open.
