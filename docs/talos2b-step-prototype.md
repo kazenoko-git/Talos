@@ -79,3 +79,20 @@ The pin-level SQI regression uploaded the whole image, loaded it in **19,264 cor
 ```
 
 The two-lane integration, including the uploader and SQI controller, maps to **82,154 µm²** with clock gating and **100,031 µm²** without, with configuration SRAM banks omitted. This leaves a gross ceiling of **71,959 µm²** for both SRAM banks, the host pin wrapper, and physical overhead in the 4×2 SKY130 outline. The area run uses the same SKY130 Liberty and flows as above, adds the loader and `spi_ram.v` sources, and uses `talos2b_load_once` as top. The test uses behavioral models for the on-chip banks and external SRAM. Physical macro selection, host pin integration, placement, and timing closure remain open.
+
+## Tiny Tapeout SKY130 build
+
+The [Talos 2B workflow](../.github/workflows/talos2b-gds.yaml) selects the [4×2 SKY130 project](../config/talos2b/info.yaml) and a 25 ns clock. It runs the actual load-once RTL and synthesizes the configuration arrays as cells until physical SRAM banks are integrated. The earlier standard-cell area estimate already exceeds the outline. This build measures where the full implementation first exceeds the physical constraints.
+
+The [pin wrapper](../src/talos2b_project.v) uses the Talos 2A host SPI and SQI pin assignments with the following Talos 2B registers. SPI is Mode 0 with bit 7 of the header set for a read.
+
+| Address | Read | Write |
+| --- | --- | --- |
+| `00` | Status bits 0–6 report busy, model ready, upload ready, load completion, step completion, upload completion, and command error | `01` loads at the address pointer, `02` starts a step, `04` acknowledges completion flags and command errors |
+| `01–02` | Event frame, little-endian | Set the event frame |
+| `03` | Load error code | — |
+| `08–0f` | Last completed spike bitmap, little-endian | — |
+| `10–12` | External SRAM address pointer, little-endian | Set the 17-bit pointer |
+| `13` | — | Upload one byte and advance the pointer if upload-ready is set |
+
+Check upload-ready before a byte write. Reset the address pointer to the image base before loading. Load and step completion flags are sticky until acknowledged, and `uo[1]` signals any pending completion or command error. Read the spike bitmap after a step completes and before starting another step.

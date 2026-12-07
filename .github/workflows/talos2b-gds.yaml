@@ -1,0 +1,48 @@
+name: Talos 2B SKY130 GDS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/talos2b-gds.yaml'
+      - 'config/talos2b/**'
+      - 'src/talos2b*.v'
+      - 'src/lif_update.v'
+      - 'src/host_spi.v'
+      - 'src/spi_ram.v'
+      - 'test/*talos2b*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rtl:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Run load-once and Tiny Tapeout pin regressions
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+          python -m pip install -r test/requirements.txt
+          python -m pytest -q test/test_talos2b_step.py test/test_talos2b_load_once.py test/test_talos2b_project.py
+
+  gds:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Select Talos 2B and its eight-tile SKY130 configuration
+        run: |
+          cp config/talos2b/info.yaml info.yaml
+          cp config/talos2b/config.json src/config.json
+      - name: Harden full Talos 2B RTL
+        uses: TinyTapeout/tt-gds-action@c3bc88b5690120c76e1dbd802544452cd36fa40c # ttsky27a
+        with:
+          pdk: sky130A
+          tools-ref: 79afbe46fc267e44c38d2e36814ee03293078acb
