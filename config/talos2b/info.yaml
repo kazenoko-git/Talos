@@ -1,14 +1,15 @@
 project:
-  title: "Talos 2B load-once SKY130 prototype"
+  title: "Talos 2B streaming SKY130 prototype"
   author: "Ivan"
   discord: "kazenowoko"
-  description: "Two-lane programmable LIF with a resident model loaded from external SQI SRAM"
+  description: "Programmable 64-neuron LIF with burst model reads from external SQI SRAM"
   language: "Verilog"
   clock_hz: 40000000
   tiles: "4x2"
   top_module: "tt_um_kazenoko_talos2b"
   source_files:
     - "talos2b_project.v"
+    - "talos2b_stream.v"
     - "talos2b_load_once.v"
     - "talos2b_step_core.v"
     - "lif_update.v"

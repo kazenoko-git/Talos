@@ -4,7 +4,9 @@
  */
 `default_nettype none
 
-module tt_um_kazenoko_talos2b (
+module tt_um_kazenoko_talos2b #(
+    parameter STREAM_MODEL = 1'b1
+) (
     input wire [7:0] ui_in,
     output wire [7:0] uo_out,
     input wire [7:0] uio_in,
@@ -45,17 +47,30 @@ module tt_um_kazenoko_talos2b (
       .wr_en(wr_en), .address(address), .wr_data(wr_data), .rd_data(rd_data)
   );
 
-  talos2b_load_once core (
-      .clk(clk), .rst_n(reset_n),
-      .upload_valid(upload_cmd), .upload_addr(ram_addr), .upload_data(wr_data),
-      .upload_ready(upload_ready), .upload_done(upload_done),
-      .load_model(load_cmd), .model_base(ram_addr), .model_ready(model_ready),
-      .load_done(load_done), .load_error(load_error),
-      .start(step_cmd), .events(events), .busy(busy), .step_done(step_done), .spikes(spikes),
-      .inspect_row(5'd0), .inspect_membranes(),
-      .ram_sck(ram_sck), .ram_cs_n(ram_cs_n),
-      .ram_qout(ram_qout), .ram_qoe(ram_qoe), .ram_qin({uio_in[5:4], uio_in[2:1]})
-  );
+  if (STREAM_MODEL) begin : streaming
+    talos2b_stream core (
+        .clk(clk), .rst_n(reset_n),
+        .upload_valid(upload_cmd), .upload_addr(ram_addr), .upload_data(wr_data),
+        .upload_ready(upload_ready), .upload_done(upload_done),
+        .load_model(load_cmd), .model_base(ram_addr), .model_ready(model_ready),
+        .load_done(load_done), .load_error(load_error),
+        .start(step_cmd), .events(events), .busy(busy), .step_done(step_done), .spikes(spikes),
+        .ram_sck(ram_sck), .ram_cs_n(ram_cs_n),
+        .ram_qout(ram_qout), .ram_qoe(ram_qoe), .ram_qin({uio_in[5:4], uio_in[2:1]})
+    );
+  end else begin : resident
+    talos2b_load_once core (
+        .clk(clk), .rst_n(reset_n),
+        .upload_valid(upload_cmd), .upload_addr(ram_addr), .upload_data(wr_data),
+        .upload_ready(upload_ready), .upload_done(upload_done),
+        .load_model(load_cmd), .model_base(ram_addr), .model_ready(model_ready),
+        .load_done(load_done), .load_error(load_error),
+        .start(step_cmd), .events(events), .busy(busy), .step_done(step_done), .spikes(spikes),
+        .inspect_row(5'd0), .inspect_membranes(),
+        .ram_sck(ram_sck), .ram_cs_n(ram_cs_n),
+        .ram_qout(ram_qout), .ram_qoe(ram_qoe), .ram_qin({uio_in[5:4], uio_in[2:1]})
+    );
+  end
 
   always @* begin
     case (address)
