@@ -9,6 +9,7 @@ module lif_update (
     capture_base,
     capture_total,
     input wire signed [15:0] membrane,
+    base_membrane,
     bias,
     input wire signed [17:0] recurrent_current,
     input wire [15:0] threshold,
@@ -20,6 +21,7 @@ module lif_update (
     output wire signed [15:0] next_membrane
 );
   wire signed [17:0] old_v = {{2{membrane[15]}}, membrane};
+  wire signed [17:0] base_v = {{2{base_membrane[15]}}, base_membrane};
   // Round positive decay up; signed shifts already round negative decay down.
   wire [6:0] remainder_mask = (7'd1 << leak_shift) - 7'd1;
   wire round_up = !membrane[15] && |(membrane[6:0] & remainder_mask);
@@ -38,7 +40,7 @@ module lif_update (
       recurrent_bias <= recurrent_current + $signed({{2{bias[15]}}, bias});
     end
     if (capture_base) begin
-      leaked_membrane <= old_v - decay_floor;
+      leaked_membrane <= base_v - decay_floor;
       synaptic_drive  <= recurrent_bias + drive - $signed({17'd0, round_decay});
     end
     if (capture_total) total <= leaked_membrane + synaptic_drive;
