@@ -41,7 +41,7 @@ async def matches_oracle(dut):
         await tick()
         dut.start.value = 0
 
-    for signal in ("rst_n", "clk", "load", "load_neuron", "load_config",
+    for signal in ("rst_n", "clk", "invalidate_model", "load", "load_neuron", "load_config",
                    "load_membrane", "start", "events", "inspect_row"):
         getattr(dut, signal).value = 0
 
