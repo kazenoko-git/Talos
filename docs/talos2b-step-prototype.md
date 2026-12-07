@@ -96,3 +96,5 @@ The [pin wrapper](../src/talos2b_project.v) uses the Talos 2A host SPI and SQI p
 | `13` | — | Upload one byte and advance the pointer if upload-ready is set |
 
 Check upload-ready before a byte write. Reset the address pointer to the image base before loading. Load and step completion flags are sticky until acknowledged, and `uo[1]` signals any pending completion or command error. Read the spike bitmap after a step completes and before starting another step.
+
+The [first SKY130 CI run](https://github.com/kazenoko-git/Talos/actions/runs/47876564060) passed the RTL job, lint, synthesis, and floorplanning. The mapped design occupied 447,691 µm² of instance area against a usable core area of 137,006 µm². OpenROAD stopped at global placement with `GPL-0301` and 375.887% reported utilization after its pin-density area adjustment. The run retained its build logs. No Talos 2B GDS or routed timing result was generated.
