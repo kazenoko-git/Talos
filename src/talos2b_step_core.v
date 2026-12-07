@@ -8,11 +8,13 @@
 // Neuron i maps to lane i % LANES, row i / LANES.
 module talos2b_step_core #(
     parameter integer LANES = 2,
+    parameter CHECK_LOADED = 1'b1,
     localparam integer LANE_BITS = $clog2(LANES),
     localparam integer ROW_BITS = 6 - LANE_BITS
 ) (
     input wire clk,
     input wire rst_n,
+    input wire invalidate_model,
     input wire load,
     input wire [5:0] load_neuron,
     input wire [127:0] load_config,
@@ -30,7 +32,8 @@ module talos2b_step_core #(
   localparam [ROW_BITS-1:0] LAST_ROW = {ROW_BITS{1'b1}};
   localparam integer PIPE_STAGES = 6;
 
-  reg [63:0] loaded, next_spikes;
+  reg [63:0] next_spikes;
+  wire all_loaded;
   reg [15:0] frame;
   reg [ROW_BITS-1:0] read_row;
   reg reading;
@@ -58,6 +61,20 @@ module talos2b_step_core #(
     assign bad_edge[edge_index] = &load_config[70+8*edge_index+:2];
   end
 
+  // The standalone interface accepts individual rows in any order. An
+  // integration that qualifies START after a complete image can omit this map.
+  if (CHECK_LOADED) begin : track_loaded
+    reg [63:0] loaded;
+    always @(posedge clk or negedge rst_n) begin
+      if (!rst_n) loaded <= 0;
+      else if (!busy && invalidate_model) loaded <= 0;
+      else if (load_row) loaded[load_neuron] <= !load_rejected;
+    end
+    assign all_loaded = &loaded;
+  end else begin : trust_start
+    assign all_loaded = 1'b1;
+  end
+
   integer stage;
   reg [63:0] completed_spikes;
   always @* begin
@@ -67,7 +84,6 @@ module talos2b_step_core #(
 
   always @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      loaded <= 0;
       next_spikes <= 0;
       spikes <= 0;
       frame <= 0;
@@ -78,9 +94,10 @@ module talos2b_step_core #(
       done <= 0;
     end else begin
       done <= 0;
-      if (load_row) begin
-        loaded[load_neuron] <= !load_rejected;
-      end else if (!busy && start && (&loaded)) begin
+      if (!busy && invalidate_model) begin
+        next_spikes <= 0;
+        spikes <= 0;
+      end else if (!busy && !load_row && start && all_loaded) begin
         frame <= events;
         read_row <= 0;
         reading <= 1;
@@ -112,7 +129,8 @@ module talos2b_step_core #(
         .clk(clk),
         .read_enable(rst_n && (!busy || reading)),
         .read_row(bank_read_row),
-        .load_enable(rst_n && load_row && !load_rejected && load_lane == LANE_BITS'(lane)),
+        .load_enable(rst_n && load_row && !invalidate_model &&
+                     !load_rejected && load_lane == LANE_BITS'(lane)),
         .load_row(load_address),
         .load_config(compact_config),
         .load_membrane(load_membrane),
