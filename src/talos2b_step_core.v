@@ -1,0 +1,243 @@
+/*
+ * Copyright (c) 2026 Ivan
+ * SPDX-License-Identifier: Apache-2.0
+ */
+`default_nettype none
+
+// Standalone 64-neuron step engine. LANES must be 2 or 4.
+// Neuron i maps to lane i % LANES, row i / LANES.
+module talos2b_step_core #(
+    parameter integer LANES = 2,
+    localparam integer LANE_BITS = $clog2(LANES),
+    localparam integer ROW_BITS = 6 - LANE_BITS
+) (
+    input wire clk,
+    input wire rst_n,
+    input wire load,
+    input wire [5:0] load_neuron,
+    input wire [127:0] load_config,
+    input wire signed [15:0] load_membrane,
+    output wire load_rejected,
+    input wire [ROW_BITS-1:0] inspect_row,
+    output wire [LANES*16-1:0] inspect_membranes,
+    input wire start,
+    input wire [15:0] events,
+    output reg busy,
+    output reg done,
+    output reg [63:0] spikes
+);
+  localparam integer ROWS = 64 / LANES;
+  localparam [ROW_BITS-1:0] LAST_ROW = {ROW_BITS{1'b1}};
+  localparam integer PIPE_STAGES = 6;
+
+  reg [63:0] loaded, next_spikes;
+  reg [15:0] frame;
+  reg [ROW_BITS-1:0] read_row;
+  reg reading;
+  reg [PIPE_STAGES-1:0] valid;
+  reg [ROW_BITS-1:0] row_pipe [0:PIPE_STAGES-1];
+  wire [LANES-1:0] firing;
+  wire write_result = valid[PIPE_STAGES-1];
+  wire [ROW_BITS-1:0] result_row = row_pipe[PIPE_STAGES-1];
+  wire [ROW_BITS-1:0] bank_read_row = busy ? read_row : inspect_row;
+  wire load_row = load && !busy;
+  wire [LANE_BITS-1:0] load_lane = load_neuron[LANE_BITS-1:0];
+  wire [ROW_BITS-1:0] load_address = load_neuron[5:LANE_BITS];
+
+  // Low 64 bits are the original eight parameter bytes. High 64 are
+  // the original eight edge bytes. Byte zero is in the least significant bits.
+  wire [7:0] bad_edge;
+  wire [119:0] compact_config = {load_config[127:56], load_config[53:48],
+                                  load_config[42:40], load_config[38:32], load_config[31:0]};
+  wire bad_parameters = load_config[15] || load_config[15:0] == 0 ||
+                        load_config[39] || (|load_config[47:43]) ||
+                        (|load_config[55:54]) || (&load_config[53:52]);
+  assign load_rejected = load_row && (bad_parameters || (|bad_edge));
+
+  for (genvar edge_index = 0; edge_index < 8; edge_index = edge_index + 1) begin : check_edge
+    assign bad_edge[edge_index] = &load_config[70+8*edge_index+:2];
+  end
+
+  integer stage;
+  reg [63:0] completed_spikes;
+  always @* begin
+    completed_spikes = next_spikes;
+    completed_spikes[{result_row, {LANE_BITS{1'b0}}}+:LANES] = firing;
+  end
+
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      loaded <= 0;
+      next_spikes <= 0;
+      spikes <= 0;
+      frame <= 0;
+      read_row <= 0;
+      reading <= 0;
+      valid <= 0;
+      busy <= 0;
+      done <= 0;
+    end else begin
+      done <= 0;
+      if (load_row) begin
+        loaded[load_neuron] <= !load_rejected;
+      end else if (!busy && start && (&loaded)) begin
+        frame <= events;
+        read_row <= 0;
+        reading <= 1;
+        busy <= 1;
+      end
+      if (busy) begin
+        valid <= {valid[PIPE_STAGES-2:0], reading};
+        row_pipe[0] <= read_row;
+        for (stage = 1; stage < PIPE_STAGES; stage = stage + 1)
+          row_pipe[stage] <= row_pipe[stage-1];
+        if (reading) begin
+          read_row <= read_row + 1'b1;
+          if (read_row == LAST_ROW) reading <= 0;
+        end
+        if (write_result) begin
+          next_spikes <= completed_spikes;
+          if (result_row == LAST_ROW) begin
+            spikes <= completed_spikes;
+            done <= 1;
+            busy <= 0;
+          end
+        end
+      end
+    end
+  end
+
+  for (genvar lane = 0; lane < LANES; lane = lane + 1) begin : bank
+    talos2b_step_lane #(.ROWS(ROWS)) datapath (
+        .clk(clk),
+        .read_enable(rst_n && (!busy || reading)),
+        .read_row(bank_read_row),
+        .load_enable(rst_n && load_row && !load_rejected && load_lane == LANE_BITS'(lane)),
+        .load_row(load_address),
+        .load_config(compact_config),
+        .load_membrane(load_membrane),
+        .previous_spikes(spikes),
+        .frame(frame),
+        .valid(valid[4:0]),
+        .write_result(rst_n && write_result),
+        .result_row(result_row),
+        .fire(firing[lane]),
+        .inspect_membrane(inspect_membranes[lane*16+:16])
+    );
+  end
+endmodule
+
+module talos2b_step_lane #(
+    parameter integer ROWS = 32,
+    localparam integer ROW_BITS = $clog2(ROWS)
+) (
+    input wire clk,
+    input wire read_enable,
+    input wire [ROW_BITS-1:0] read_row,
+    input wire load_enable,
+    input wire [ROW_BITS-1:0] load_row,
+    input wire [119:0] load_config,
+    input wire signed [15:0] load_membrane,
+    input wire [63:0] previous_spikes,
+    input wire [15:0] frame,
+    input wire [4:0] valid,
+    input wire write_result,
+    input wire [ROW_BITS-1:0] result_row,
+    output wire fire,
+    output wire signed [15:0] inspect_membrane
+);
+  reg [119:0] config_bank [0:ROWS-1];
+  reg signed [15:0] membrane_bank [0:ROWS-1];
+  reg [119:0] config_q;
+  reg signed [15:0] membrane_q;
+  wire signed [15:0] updated;
+  wire membrane_write = load_enable || write_result;
+  wire [ROW_BITS-1:0] membrane_address = load_enable ? load_row : result_row;
+
+  // Configuration reads belong to steps and configuration writes to idle.
+  // Membranes have independent read/write addresses so updates can retire
+  // while a later row enters the pipeline.
+  always @(posedge clk) begin
+    if (load_enable) config_bank[load_row] <= load_config;
+    else if (read_enable) config_q <= config_bank[read_row];
+    if (membrane_write)
+      membrane_bank[membrane_address] <= load_enable ? load_membrane : updated;
+    if (read_enable) membrane_q <= membrane_bank[read_row];
+  end
+  assign inspect_membrane = membrane_q;
+
+  reg signed [7:0] contribution [0:7];
+  for (genvar slot = 0; slot < 8; slot = slot + 1) begin : edge_terms
+    wire [7:0] slot_data = config_q[56+8*slot+:8];
+    wire signed [7:0] gain = $signed({1'b0, config_q[38:32]});
+    always @(posedge clk) begin
+      if (valid[0]) begin
+        if (!previous_spikes[slot_data[5:0]]) contribution[slot] <= 0;
+        else case (slot_data[7:6])
+          2'd1: contribution[slot] <= gain;
+          2'd2: contribution[slot] <= -gain;
+          default: contribution[slot] <= 0;
+        endcase
+      end
+    end
+  end
+
+  // Pair sums are 9 bits, four-edge sums 10 bits, and eight-edge sums 11 bits.
+  wire signed [8:0] pair_01 = contribution[0] + contribution[1];
+  wire signed [8:0] pair_23 = contribution[2] + contribution[3];
+  wire signed [8:0] pair_45 = contribution[4] + contribution[5];
+  wire signed [8:0] pair_67 = contribution[6] + contribution[7];
+  reg signed [9:0] edges_low, edges_high;
+  wire signed [10:0] recurrent_sum = edges_low + edges_high;
+  wire signed [17:0] recurrent_current = {{7{recurrent_sum[10]}}, recurrent_sum};
+
+  // Carry the matching parameters and state alongside the recurrent reduction
+  // and through the stages of the existing LIF pipeline.
+  reg [44:0] params_select, params_sum;
+  reg signed [15:0] membrane_select, membrane_sum, membrane_base;
+  reg [9:0] input_base;
+  reg [15:0] threshold_base, threshold_total, threshold_result;
+  reg event_select, event_sum, event_base;
+  always @(posedge clk) begin
+    if (valid[0]) begin
+      params_select <= {config_q[55:46], config_q[41:39], config_q[31:0]};
+      membrane_select <= membrane_q;
+      event_select <= frame[config_q[45:42]];
+    end
+    if (valid[1]) begin
+      edges_low <= pair_01 + pair_23;
+      edges_high <= pair_45 + pair_67;
+      params_sum <= params_select;
+      membrane_sum <= membrane_select;
+      event_sum <= event_select;
+    end
+    if (valid[2]) begin
+      membrane_base <= membrane_sum;
+      input_base <= params_sum[44:35];
+      event_base <= event_sum;
+      threshold_base <= params_sum[15:0];
+    end
+    if (valid[3]) threshold_total <= threshold_base;
+    if (valid[4]) threshold_result <= threshold_total;
+  end
+
+  lif_update lif (
+      .clk(clk),
+      .capture_leak(valid[2]),
+      .capture_base(valid[3]),
+      .capture_total(valid[4]),
+      .membrane(membrane_sum),
+      .base_membrane(membrane_base),
+      .bias(params_sum[31:16]),
+      .recurrent_current(recurrent_current),
+      .threshold(threshold_result),
+      .leak_shift(params_sum[34:32]),
+      .input_gain(input_base[9:2]),
+      .input_code(input_base[1:0]),
+      .input_event(event_base),
+      .fire(fire),
+      .next_membrane(updated)
+  );
+endmodule
+
+`default_nettype wire

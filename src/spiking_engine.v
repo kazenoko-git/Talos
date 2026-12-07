@@ -95,6 +95,7 @@ module spiking_engine #(
       .capture_base(state == BASE),
       .capture_total(state == TOTAL),
       .membrane(old_membrane),
+      .base_membrane(old_membrane),
       .bias(bias),
       .recurrent_current(current),
       .threshold(threshold),
