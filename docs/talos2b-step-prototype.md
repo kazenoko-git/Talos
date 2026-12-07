@@ -48,3 +48,17 @@ yosys -p "read_verilog -sv src/lif_update.v src/talos2b_step_core.v;
 ```
 
 Omit `clockgate` for the ungated estimate and omit `blackbox` to map the configuration bits into cells. The physical design depends on obtaining shallower, wider banks or changing the architecture to use less memory bandwidth. The cycle target is demonstrated in RTL simulation. Eight-tile fit, host integration, and clock closure are still open.
+
+## SKY130 feasibility screen
+
+The [Tiny Tapeout SKY130 template](https://github.com/TinyTapeout/tt-support-tools/blob/main/tech/sky130A/tile_sizes.yaml) gives a 4×2 outline of 682.64 × 225.76 µm, or 154,113 µm² gross. This is about one third of the GF180 4×2 outline. The same RTL was synthesized with Yosys 0.62 and the typical [SKY130 HD standard-cell library](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/5d5989f675a395269150ddaa589afc99b3d52696/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib) at 1.8 V and 25 °C. The Liberty SHA-256 was `ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9`.
+
+| Mapping | Two lanes | Four lanes |
+| --- | ---: | ---: |
+| Configuration and membranes mapped to cells | 381,387 µm² | — |
+| Configuration banks omitted from cell area | 91,677 µm² | 134,331 µm² |
+| Configuration banks omitted, clock gating enabled | 74,978 µm² | — |
+
+The clock-gated two-lane design leaves at most 79,135 µm² for both configuration banks, host logic, and physical overhead. As an example of available macro geometry, [rSPARK's OpenRAM macro](https://github.com/ramzxc/rSPARK/blob/fe9b330140fc74efa1af3abc4e4096fdc79e948e/memory/openram/generated/tt_sram_1rw_64x128_sky130/tt_sram_1rw_64x128_sky130.lef) has 128 words of 64 bits and occupies 522.08 × 279.735 µm. Its shorter side exceeds the 4×2 height. Its capacity is enough to store the configuration in total, but its port supplies 64 bits per read and the two-lane pipeline needs 240 bits per cycle.
+
+This screen uses the synthesis commands above with the SKY130 Liberty. The existing 38-cycle result still sets a minimum clock of 38 MHz for a 1 µs step. A physical candidate needs macro dimensions, a floorplan, and SRAM and logic timing evidence at that clock.
