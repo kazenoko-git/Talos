@@ -146,9 +146,8 @@ module talos2b_step_lane #(
     output wire fire,
     output wire signed [15:0] inspect_membrane
 );
-  reg [119:0] config_bank [0:ROWS-1];
   reg signed [15:0] membrane_bank [0:ROWS-1];
-  reg [119:0] config_q;
+  wire [119:0] config_q;
   reg signed [15:0] membrane_q;
   wire signed [15:0] updated;
   wire membrane_write = load_enable || write_result;
@@ -157,9 +156,15 @@ module talos2b_step_lane #(
   // Configuration reads belong to steps and configuration writes to idle.
   // Membranes have independent read/write addresses so updates can retire
   // while a later row enters the pipeline.
+  talos2b_config_bank #(.ROWS(ROWS)) configuration (
+      .clk(clk),
+      .enable(load_enable || read_enable),
+      .write_enable(load_enable),
+      .address(load_enable ? load_row : read_row),
+      .data_in(load_config),
+      .data_out(config_q)
+  );
   always @(posedge clk) begin
-    if (load_enable) config_bank[load_row] <= load_config;
-    else if (read_enable) config_q <= config_bank[read_row];
     if (membrane_write)
       membrane_bank[membrane_address] <= load_enable ? load_membrane : updated;
     if (read_enable) membrane_q <= membrane_bank[read_row];
@@ -238,6 +243,28 @@ module talos2b_step_lane #(
       .fire(fire),
       .next_membrane(updated)
   );
+endmodule
+
+// Logical single-port synchronous bank. One 120-bit word per lane and
+// cycle is the interface a physical SRAM implementation must supply.
+module talos2b_config_bank #(
+    parameter integer ROWS = 32,
+    localparam integer ROW_BITS = $clog2(ROWS)
+) (
+    input wire clk,
+    input wire enable,
+    input wire write_enable,
+    input wire [ROW_BITS-1:0] address,
+    input wire [119:0] data_in,
+    output reg [119:0] data_out
+);
+  reg [119:0] words [0:ROWS-1];
+  always @(posedge clk) begin
+    if (enable) begin
+      if (write_enable) words[address] <= data_in;
+      else data_out <= words[address];
+    end
+  end
 endmodule
 
 `default_nettype wire
