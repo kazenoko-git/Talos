@@ -78,11 +78,11 @@ The pin-level SQI regression uploaded the whole image, loaded it in **19,264 cor
 .venv/bin/python -m pytest -q test/test_talos2b_load_once.py test/test_talos2b_step.py test/test_spiking_engine.py test/test_spiking_system.py
 ```
 
-The two-lane integration, including the uploader and SQI controller, maps to **82,154 µm²** with clock gating and **100,031 µm²** without, with configuration SRAM banks omitted. This leaves a gross ceiling of **71,959 µm²** for both SRAM banks, the host pin wrapper, and physical overhead in the 4×2 SKY130 outline. The area run uses the same SKY130 Liberty and flows as above, adds the loader and `spi_ram.v` sources, and uses `talos2b_load_once` as top. The test uses behavioral models for the on-chip banks and external SRAM. Physical macro selection, host pin integration, placement, and timing closure remain open.
+The two-lane integration, including the uploader and SQI controller, maps to **82,154 µm²** with clock gating and **100,031 µm²** without, with configuration SRAM banks omitted. For that load-once configuration, this left a gross ceiling of **71,959 µm²** for both SRAM banks, the host pin wrapper, and physical overhead in the 4×2 SKY130 outline. The area run uses the same SKY130 Liberty and flows as above, adds the loader and `spi_ram.v` sources, and uses `talos2b_load_once` as top. The test uses behavioral models for the on-chip banks and external SRAM. Physical macro selection, host pin integration, placement, and timing closure remain open.
 
 ## Tiny Tapeout SKY130 build
 
-The [Talos 2B workflow](../.github/workflows/talos2b-gds.yaml) selects the [4×2 SKY130 project](../config/talos2b/info.yaml) and a 25 ns clock. It runs the actual load-once RTL and synthesizes the configuration arrays as cells until physical SRAM banks are integrated. The earlier standard-cell area estimate already exceeds the outline. This build measures where the full implementation first exceeds the physical constraints.
+The [Talos 2B workflow](../.github/workflows/talos2b-gds.yaml) selects the [4×2 SKY130 project](../config/talos2b/info.yaml) and a 25 ns clock. The initial run used the load-once RTL and synthesized its configuration arrays as standard cells. The current workflow runs the streaming backend described below.
 
 The [pin wrapper](../src/talos2b_project.v) uses the Talos 2A host SPI and SQI pin assignments with the following Talos 2B registers. SPI is Mode 0 with bit 7 of the header set for a read.
 
@@ -98,3 +98,15 @@ The [pin wrapper](../src/talos2b_project.v) uses the Talos 2A host SPI and SQI p
 Check upload-ready before a byte write. Reset the address pointer to the image base before loading. Load and step completion flags are sticky until acknowledged, and `uo[1]` signals any pending completion or command error. Read the spike bitmap after a step completes and before starting another step.
 
 The [first SKY130 CI run](https://github.com/kazenoko-git/Talos/actions/runs/47876564060) passed the RTL job, lint, synthesis, and floorplanning. The mapped design occupied 447,691 µm² of instance area against a usable core area of 137,006 µm². OpenROAD stopped at global placement with `GPL-0301` and 375.887% reported utilization after its pin-density area adjustment. The run retained its build logs. No Talos 2B GDS or routed timing result was generated.
+
+## External-SRAM streaming backend
+
+The default [SKY130 pin wrapper](../src/talos2b_project.v) now selects the [streaming core](../src/talos2b_stream.v). The original load-once design remains available with `STREAM_MODEL=0` for RTL comparisons.
+
+Use [`encode_stream_model`](../software/reference/talos2b_image.py) to build the external image. It has 64 contiguous 15-byte records (960 bytes). Each record starts with a little-endian 16-bit threshold and signed 16-bit bias, followed by three little-endian bytes containing recurrent gain (bits 6–0), leak (9–7), external channel (13–10), external sign code (15–14), and external gain (23–16). The final eight bytes are the original ternary edge slots. The streaming image carries no initial membrane values.
+
+The register addresses and pins above apply to both modes. In streaming mode, command `01` selects the external image base and zeros the local membranes and spike history. Each command `02` reads the entire model in a single SQI transaction while accumulating synapses and applying LIF updates. The previous spike vector remains frozen until the new step completes. An invalid record sets error `2`, preserves the last complete spike bitmap, and requires model reselection before another step. A host upload into the selected image also requires reselection. Check the model-ready bit and error register when a step completes.
+
+The pin-level RTL regression counted **1,930 SQI clock pulses in a single transaction** and measured **5,785 core cycles** from accepted start to completion. This gives **144.625 µs at 40 MHz** with a 20 MHz peak SQI clock, including byte handshakes and the compute pipeline. It excludes host SPI commands and assumes the core and external interface can meet their clock targets. The test checked every membrane and spike over 20 steps against the software oracle. It also exercised invalid model addresses, a corrupted edge, recovery, and writing to the selected image. The retained load-once backend still completes in 38 simulated cycles.
+
+An independent Yosys 0.62 screen of the full streaming top with the same typical SKY130 HD Liberty above mapped **63,528 µm²** of standard cells, including the host wrapper, SQI controller, and 128-byte membrane bank. No configuration SRAM macro is needed for this backend.
