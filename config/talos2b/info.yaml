@@ -1,5 +1,5 @@
 project:
-  title: "Talos 2B streaming SKY130 prototype"
+  title: "Talos 2B streaming IHP SG13G2 prototype"
   author: "Ivan"
   discord: "kazenowoko"
   description: "Programmable 64-neuron LIF with burst model reads from external SQI SRAM"

@@ -80,9 +80,9 @@ The pin-level SQI regression uploaded the whole image, loaded it in **19,264 cor
 
 The two-lane integration, including the uploader and SQI controller, maps to **82,154 µm²** with clock gating and **100,031 µm²** without, with configuration SRAM banks omitted. For that load-once configuration, this left a gross ceiling of **71,959 µm²** for both SRAM banks, the host pin wrapper, and physical overhead in the 4×2 SKY130 outline. The area run uses the same SKY130 Liberty and flows as above, adds the loader and `spi_ram.v` sources, and uses `talos2b_load_once` as top. The test uses behavioral models for the on-chip banks and external SRAM. Physical macro selection, host pin integration, placement, and timing closure remain open.
 
-## Tiny Tapeout SKY130 build
+## Tiny Tapeout build and pin interface
 
-The [Talos 2B workflow](../.github/workflows/talos2b-gds.yaml) selects the [4×2 SKY130 project](../config/talos2b/info.yaml) and a 25 ns clock. The initial run used the load-once RTL and synthesized its configuration arrays as standard cells. The current workflow runs the streaming backend described below.
+The [Talos 2B workflow](../.github/workflows/talos2b-gds.yaml) selects the [4×2 IHP SG13G2 project](../config/talos2b/info.yaml) and a 25 ns clock. The [IHP tile outline](https://github.com/TinyTapeout/tt-support-tools/blob/79afbe46fc267e44c38d2e36814ee03293078acb/tech/ihp-sg13g2/tile_sizes.yaml) is 854.40 × 313.74 µm. The workflow hardens the streaming backend with the Tiny Tapeout IHP flow and runs Tiny Tapeout precheck on the resulting GDS. The first SKY130 run below used the load-once RTL and synthesized its configuration arrays as standard cells.
 
 The [pin wrapper](../src/talos2b_project.v) uses the Talos 2A host SPI and SQI pin assignments with the following Talos 2B registers. SPI is Mode 0 with bit 7 of the header set for a read.
 
@@ -101,7 +101,7 @@ The [first SKY130 CI run](https://github.com/kazenoko-git/Talos/actions/runs/478
 
 ## External-SRAM streaming backend
 
-The default [SKY130 pin wrapper](../src/talos2b_project.v) now selects the [streaming core](../src/talos2b_stream.v). The original load-once design remains available with `STREAM_MODEL=0` for RTL comparisons.
+The default [Tiny Tapeout pin wrapper](../src/talos2b_project.v) now selects the [streaming core](../src/talos2b_stream.v). The original load-once design remains available with `STREAM_MODEL=0` for RTL comparisons.
 
 Use [`encode_stream_model`](../software/reference/talos2b_image.py) to build the external image. It has 64 contiguous 15-byte records (960 bytes). Each record starts with a little-endian 16-bit threshold and signed 16-bit bias, followed by three little-endian bytes containing recurrent gain (bits 6–0), leak (9–7), external channel (13–10), external sign code (15–14), and external gain (23–16). The final eight bytes are the original ternary edge slots. The streaming image carries no initial membrane values.
 
@@ -109,4 +109,4 @@ The register addresses and pins above apply to both modes. In streaming mode, co
 
 The pin-level RTL regression counted **1,930 SQI clock pulses in a single transaction** and measured **5,785 core cycles** from accepted start to completion. This gives **144.625 µs at 40 MHz** with a 20 MHz peak SQI clock, including byte handshakes and the compute pipeline. It excludes host SPI commands and assumes the core and external interface can meet their clock targets. The test checked every membrane and spike over 20 steps against the software oracle. It also exercised invalid model addresses, a corrupted edge, recovery, and writing to the selected image. The retained load-once backend still completes in 38 simulated cycles.
 
-An independent Yosys 0.62 screen of the full streaming top with the same typical SKY130 HD Liberty above mapped **63,528 µm²** of standard cells, including the host wrapper, SQI controller, and 128-byte membrane bank. No configuration SRAM macro is needed for this backend.
+An independent Yosys 0.62 screen of the full streaming top with the same typical SKY130 HD Liberty above mapped **63,515 µm²** of standard cells, including the host wrapper, SQI controller, and 128-byte membrane bank. No configuration SRAM macro is needed for this backend.

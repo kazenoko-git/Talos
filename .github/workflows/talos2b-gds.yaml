@@ -1,4 +1,4 @@
-name: Talos 2B SKY130 GDS
+name: Talos 2B IHP SG13G2 GDS
 
 on:
   push:
@@ -11,6 +11,7 @@ on:
       - 'src/host_spi.v'
       - 'src/spi_ram.v'
       - 'test/*talos2b*'
+      - 'software/reference/talos2b_image.py'
   workflow_dispatch:
 
 permissions:
@@ -37,12 +38,23 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
-      - name: Select Talos 2B and its eight-tile SKY130 configuration
+      - name: Select Talos 2B and its eight-tile IHP configuration
         run: |
           cp config/talos2b/info.yaml info.yaml
           cp config/talos2b/config.json src/config.json
+          cp config/talos2b/info.md docs/info.md
       - name: Harden full Talos 2B RTL
-        uses: TinyTapeout/tt-gds-action@c3bc88b5690120c76e1dbd802544452cd36fa40c # ttsky27a
+        uses: TinyTapeout/tt-gds-action@c3bc88b5690120c76e1dbd802544452cd36fa40c # ttihp27a
         with:
-          pdk: sky130A
+          pdk: ihp-sg13g2
+          tools-ref: 79afbe46fc267e44c38d2e36814ee03293078acb
+
+  precheck:
+    needs: gds
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - name: Run Tiny Tapeout IHP precheck
+        uses: TinyTapeout/tt-gds-action/precheck@c3bc88b5690120c76e1dbd802544452cd36fa40c # ttihp27a
+        with:
           tools-ref: 79afbe46fc267e44c38d2e36814ee03293078acb
