@@ -165,13 +165,16 @@ module talos2b_load_once #(
   end
 
   // Every bit is replaced before COMMIT, including on retry after failure.
-  // In the single-lane build, the SQI controller presents each byte for a full
-  // cycle. Capture it on the falling edge so the record cannot change at the
-  // rising edge used by the SRAM write port.
+  // The SQI controller presents each byte for a full cycle. Capture model
+  // bytes on the falling edge for the rising-edge configuration SRAM. Capture
+  // the two membrane bytes on the rising edge for its falling-edge write port.
   wire capture_byte = state == RECEIVE && ram_done;
-  if (LANES == 1) begin : half_cycle_record
+  if (LANES == 1) begin : separate_record_edges
     always @(negedge clk) begin
-      if (capture_byte) record <= {ram_data, record[143:8]};
+      if (capture_byte && !byte_index[4]) record[127:0] <= {ram_data, record[127:8]};
+    end
+    always @(posedge clk) begin
+      if (capture_byte && byte_index[4]) record[143:128] <= {ram_data, record[143:136]};
     end
   end else begin : rising_edge_record
     always @(posedge clk) begin
