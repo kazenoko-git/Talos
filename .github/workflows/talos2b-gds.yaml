@@ -43,6 +43,26 @@ jobs:
           cp config/talos2b/info.yaml info.yaml
           cp config/talos2b/config.json src/config.json
           cp config/talos2b/info.md docs/info.md
+      - name: Stage the SRAM macro views used by the resident design
+        env:
+          IHP_SRAM_REVISION: 22f43352dd8219f9007eb659e422e0d5fe28c5fb
+        run: |
+          set -euo pipefail
+          sram=src/sram
+          upstream="https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/${IHP_SRAM_REVISION}/ihp-sg13g2/libs.ref/sg13g2_sram"
+          while IFS= read -r cell; do
+            for view in "gds/$cell.gds" "lef/$cell.lef" "cdl/$cell.cdl" \
+                "lib/${cell}_fast_1p32V_m55C.lib" "lib/${cell}_slow_1p08V_125C.lib" \
+                "lib/${cell}_typ_1p20V_25C.lib"; do
+              mkdir -p "$sram/${view%/*}"
+              curl --fail --silent --show-error --retry 3 "$upstream/$view" -o "$sram/$view"
+            done
+            mkdir -p "$sram/verilog"
+            curl --fail --silent --show-error --retry 3 "$upstream/verilog/$cell.v" \
+              | awk '/^[[:space:]]*module / { ports = 1 } /Simulation-only check/ { ports = 0 } ports; END { print "endmodule" }' \
+              > "$sram/verilog/$cell.vh"
+            grep -q "^module $cell " "$sram/verilog/$cell.vh"
+          done < <(jq -r '(.MACROS // {}) | keys[]' src/config.json)
       - name: Harden full Talos 2B RTL
         uses: TinyTapeout/tt-gds-action@c3bc88b5690120c76e1dbd802544452cd36fa40c # ttihp27a
         with:

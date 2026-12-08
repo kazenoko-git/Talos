@@ -22,23 +22,23 @@
   "MACROS": {
     "RM_IHPSG13_1P_64x64_c2_bm_bist": {
       "gds": [
-        "pdk_dir::libs.ref/sg13g2_sram/gds/RM_IHPSG13_1P_64x64_c2_bm_bist.gds"
+        "dir::sram/gds/RM_IHPSG13_1P_64x64_c2_bm_bist.gds"
       ],
       "lef": [
-        "pdk_dir::libs.ref/sg13g2_sram/lef/RM_IHPSG13_1P_64x64_c2_bm_bist.lef"
+        "dir::sram/lef/RM_IHPSG13_1P_64x64_c2_bm_bist.lef"
       ],
       "spice": [
-        "pdk_dir::libs.ref/sg13g2_sram/cdl/RM_IHPSG13_1P_64x64_c2_bm_bist.cdl"
+        "dir::sram/cdl/RM_IHPSG13_1P_64x64_c2_bm_bist.cdl"
       ],
       "lib": {
         "nom_fast_*": [
-          "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_64x64_c2_bm_bist_fast_1p32V_m55C.lib"
+          "dir::sram/lib/RM_IHPSG13_1P_64x64_c2_bm_bist_fast_1p32V_m55C.lib"
         ],
         "nom_slow_*": [
-          "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_64x64_c2_bm_bist_slow_1p08V_125C.lib"
+          "dir::sram/lib/RM_IHPSG13_1P_64x64_c2_bm_bist_slow_1p08V_125C.lib"
         ],
         "nom_typ_*": [
-          "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_64x64_c2_bm_bist_typ_1p20V_25C.lib"
+          "dir::sram/lib/RM_IHPSG13_1P_64x64_c2_bm_bist_typ_1p20V_25C.lib"
         ]
       },
       "instances": {
@@ -56,27 +56,30 @@
           ],
           "orientation": "N"
         }
-      }
+      },
+      "vh": [
+        "dir::sram/verilog/RM_IHPSG13_1P_64x64_c2_bm_bist.vh"
+      ]
     },
     "RM_IHPSG13_2P_64x22_c2_bm_bist": {
       "gds": [
-        "pdk_dir::libs.ref/sg13g2_sram/gds/RM_IHPSG13_2P_64x22_c2_bm_bist.gds"
+        "dir::sram/gds/RM_IHPSG13_2P_64x22_c2_bm_bist.gds"
       ],
       "lef": [
-        "pdk_dir::libs.ref/sg13g2_sram/lef/RM_IHPSG13_2P_64x22_c2_bm_bist.lef"
+        "dir::sram/lef/RM_IHPSG13_2P_64x22_c2_bm_bist.lef"
       ],
       "spice": [
-        "pdk_dir::libs.ref/sg13g2_sram/cdl/RM_IHPSG13_2P_64x22_c2_bm_bist.cdl"
+        "dir::sram/cdl/RM_IHPSG13_2P_64x22_c2_bm_bist.cdl"
       ],
       "lib": {
         "nom_fast_*": [
-          "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_2P_64x22_c2_bm_bist_fast_1p32V_m55C.lib"
+          "dir::sram/lib/RM_IHPSG13_2P_64x22_c2_bm_bist_fast_1p32V_m55C.lib"
         ],
         "nom_slow_*": [
-          "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_2P_64x22_c2_bm_bist_slow_1p08V_125C.lib"
+          "dir::sram/lib/RM_IHPSG13_2P_64x22_c2_bm_bist_slow_1p08V_125C.lib"
         ],
         "nom_typ_*": [
-          "pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_2P_64x22_c2_bm_bist_typ_1p20V_25C.lib"
+          "dir::sram/lib/RM_IHPSG13_2P_64x22_c2_bm_bist_typ_1p20V_25C.lib"
         ]
       },
       "instances": {
@@ -87,7 +90,10 @@
           ],
           "orientation": "N"
         }
-      }
+      },
+      "vh": [
+        "dir::sram/verilog/RM_IHPSG13_2P_64x22_c2_bm_bist.vh"
+      ]
     }
   }
 }
