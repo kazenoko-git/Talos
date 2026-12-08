@@ -8,9 +8,9 @@ define_pdn_grid -name stdcell_grid -voltage_domain CORE -starts_with POWER -pins
 
 add_pdn_stripe -grid stdcell_grid -layer Metal1 -width $::env(PDN_RAIL_WIDTH) -followpins
 # Leave room for the 12.96 µm flip-flop between adjacent strap pairs.
-# A 32 µm pitch still feeds the narrowest standard-cell channel.
+# A 40 µm pitch still feeds the narrowest standard-cell channel.
 add_pdn_stripe -grid stdcell_grid -layer Metal2 -starts_with POWER \
-    -width 0.6 -pitch 32.0 -offset 3.0 -spacing 2.0
+    -width 0.6 -pitch 40.0 -offset 3.0 -spacing 2.0
 add_pdn_stripe -grid stdcell_grid -layer TopMetal1 -starts_with POWER \
     -width $::env(PDN_VWIDTH) -pitch $::env(PDN_VPITCH) \
     -offset $::env(PDN_VOFFSET) -spacing $::env(PDN_VSPACING)
