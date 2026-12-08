@@ -4,7 +4,7 @@
  */
 `default_nettype none
 
-// Standalone 64-neuron step engine. LANES must be 2 or 4.
+// Standalone 64-neuron step engine. LANES must be 1, 2, or 4.
 // Neuron i maps to lane i % LANES, row i / LANES.
 module talos2b_step_core #(
     parameter integer LANES = 2,
@@ -44,7 +44,8 @@ module talos2b_step_core #(
   wire [ROW_BITS-1:0] result_row = row_pipe[PIPE_STAGES-1];
   wire [ROW_BITS-1:0] bank_read_row = busy ? read_row : inspect_row;
   wire load_row = load && !busy;
-  wire [LANE_BITS-1:0] load_lane = load_neuron[LANE_BITS-1:0];
+  localparam integer LANE_INDEX_WIDTH = LANES == 1 ? 1 : LANE_BITS;
+  wire [LANE_INDEX_WIDTH-1:0] load_lane = LANES == 1 ? 1'b0 : load_neuron[LANE_INDEX_WIDTH-1:0];
   wire [ROW_BITS-1:0] load_address = load_neuron[5:LANE_BITS];
 
   // Low 64 bits are the original eight parameter bytes. High 64 are
@@ -76,11 +77,8 @@ module talos2b_step_core #(
   end
 
   integer stage;
-  reg [63:0] completed_spikes;
-  always @* begin
-    completed_spikes = next_spikes;
-    completed_spikes[{result_row, {LANE_BITS{1'b0}}}+:LANES] = firing;
-  end
+  // Rows retire in order. Shift each group in and publish after the final row.
+  wire [63:0] completed_spikes = {firing, next_spikes[63:LANES]};
 
   always @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
@@ -130,7 +128,7 @@ module talos2b_step_core #(
         .read_enable(rst_n && (!busy || reading)),
         .read_row(bank_read_row),
         .load_enable(rst_n && load_row && !invalidate_model &&
-                     !load_rejected && load_lane == LANE_BITS'(lane)),
+                     !load_rejected && load_lane == LANE_INDEX_WIDTH'(lane)),
         .load_row(load_address),
         .load_config(compact_config),
         .load_membrane(load_membrane),

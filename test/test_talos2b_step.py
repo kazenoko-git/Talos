@@ -89,7 +89,7 @@ async def matches_oracle(dut):
     assert not int(dut.busy.value)
     await load_row(63, configs[63], oracle.v[63])
 
-    expected_cycles = {2: 38, 4: 22}[lanes]
+    expected_cycles = {1: 70, 2: 38, 4: 22}[lanes]
     frames = [1, 0, 1, 1, 0, 0] + [rng.randrange(1 << 16) for _ in range(250)]
     for frame in frames:
         membranes, spikes = oracle.step(frame)
@@ -134,7 +134,7 @@ async def matches_oracle(dut):
                   lanes, expected_cycles, len(frames) * 64)
 
 
-@pytest.mark.parametrize("lanes", (2, 4))
+@pytest.mark.parametrize("lanes", (1, 2, 4))
 def test_step_runner(lanes):
     runner = get_runner(os.environ.get("SIM", "icarus"))
     build = ROOT / "build" / f"talos2b_step_{lanes}"
