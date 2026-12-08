@@ -110,3 +110,29 @@ The register addresses and pins above apply to both modes. In streaming mode, co
 The pin-level RTL regression counted **1,930 SQI clock pulses in a single continuous transaction** and measured **3,867 core cycles** from accepted start to completion. This gives **96.675 µs at 40 MHz** with a 20 MHz SQI clock, including the compute pipeline. Keeping the clock running between bytes saves 1,918 core cycles per step compared with the original 5,785-cycle streaming design. It excludes host SPI commands and assumes the core and external interface can meet their clock targets. The test checked every membrane and spike over 20 steps against the software oracle. It also exercised invalid model addresses, a corrupted edge, recovery, and writing to the selected image. The retained load-once backend still completes in 38 simulated cycles.
 
 An independent Yosys 0.62 screen of the full streaming top with the same typical SKY130 HD Liberty above mapped **63,515 µm²** of standard cells, including the host wrapper, SQI controller, and 128-byte membrane bank. No configuration SRAM macro is needed for this backend.
+
+
+## IHP SRAM area screen for the 0.95 µs resident step
+
+The two-lane resident engine issues 32 pairs of 120-bit configuration reads per step. Its two synchronous banks need to deliver 240 bits per core cycle. The [passing IHP floorplan](https://github.com/kazenoko-git/Talos/actions/runs/47888313139) has an 842.88 × 306.18 µm placement core, or 258,073 µm². This screen uses the same [PDK revision](https://github.com/IHP-GmbH/IHP-Open-PDK/tree/22f43352dd8219f9007eb659e422e0d5fe28c5fb/ihp-sg13g2/libs.ref).
+
+| Macro organization | Raw footprint | Logic plus macros | Share of usable core |
+| --- | ---: | ---: | ---: |
+| Four single-port 64×64 macros, two per lane | 201,957 µm² | 413,750 µm² | 160.3% |
+| Four dual-port 64×32 macros, one lane per port | 210,484 µm² | 422,277 µm² | 163.6% |
+| Optimistic area bound allowing arbitrary aggregation of stock ports | 197,189 µm² | 408,983 µm² | 158.5% |
+
+The optimistic bound minimizes summed LEF area over stock macros with at least 32 rows and 240 combined output bits, counting both ports of dual-port macros. It ignores per-lane packing, bank placement, and routing. Four 64×64 macros alone form a 784.48 × 257.44 µm stack before spacing. They leave 56,116 µm² for logic and physical overhead. The mapped resident logic already needs 211,794 µm², including the host/SQI wrapper, loader, and membrane storage. The area shortfall rules out the existing two-lane resident implementation even before placement.
+
+The 64×64 single-port and 64×32 dual-port slow Liberty models (1.08 V, 125 °C) show maximum tabulated clock-to-data delays of 5.46 ns and 5.52 ns respectively. The largest tabulated rising-edge setup requirement for each is 0.97 ns. These macro arc values are compatible with screening a 25 ns clock. The entire SRAM-to-logic path has no placed timing result because the area screen failed.
+
+Yosys 0.71 mapped the full resident pin wrapper against the typical 1.20 V, 25 °C IHP standard-cell library. Both instantiated configuration banks were black-boxed and their measured LEF footprints were added separately. The clock-gating pass converted zero flip-flops and produced the same mapped area.
+
+```sh
+yosys -p "read_verilog -sv src/lif_update.v src/spi_ram.v src/host_spi.v src/talos2b*.v;
+  hierarchy -top tt_um_kazenoko_talos2b -chparam STREAM_MODEL 0;
+  blackbox *talos2b_config_bank*;
+  synth -flatten -noabc -top tt_um_kazenoko_talos2b;
+  dffunmap; dfflibmap -liberty $lib; abc -liberty $lib;
+  clean; stat -liberty $lib"
+```
