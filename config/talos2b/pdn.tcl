@@ -12,8 +12,11 @@ add_pdn_stripe -grid stdcell_grid -layer TopMetal1 -starts_with POWER \
     -offset $::env(PDN_VOFFSET) -spacing $::env(PDN_VSPACING)
 add_pdn_stripe -grid stdcell_grid -layer Metal5 -starts_with POWER \
     -width 1.2 -pitch 12.0 -offset 4.0 -spacing 2.0
-add_pdn_connect -grid stdcell_grid -layers {Metal1 Metal5}
+add_pdn_connect -grid stdcell_grid -layers {Metal1 TopMetal1}
 add_pdn_connect -grid stdcell_grid -layers {Metal5 TopMetal1}
 
 define_pdn_grid -macro -default -name sram_grid -starts_with POWER -halo {2 2}
+add_pdn_stripe -grid sram_grid -layer Metal5 -starts_with POWER \
+    -width 1.2 -pitch 12.0 -offset 4.0 -spacing 2.0
 add_pdn_connect -grid sram_grid -layers {Metal4 Metal5}
+add_pdn_connect -grid sram_grid -layers {Metal5 TopMetal1}
