@@ -26,6 +26,10 @@ on:
         description: "Identify which database geometry blocks a lone flip-flop"
         type: boolean
         default: false
+      placement_probe_power_shapes:
+        description: "Isolate the Metal1 rails and their Via1 connections"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -100,7 +104,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        probe: ${{ fromJSON(inputs.placement_probe_layers && '["single-no-pdn","single-no-obstructions"]' || inputs.placement_isolate_flip_flops && '["flip-flops","single","control"]' || '["full"]') }}
+        probe: ${{ fromJSON(inputs.placement_probe_power_shapes && '["single-no-m1-rails","single-no-via1"]' || inputs.placement_probe_layers && '["single-no-pdn","single-no-obstructions"]' || inputs.placement_isolate_flip_flops && '["flip-flops","single","control"]' || '["full"]') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
@@ -131,6 +135,29 @@ jobs:
           if {$probe ne "full"} {
               set block [ord::get_db_block]
               # Each probe loads a fresh ODB. Changes stay in this process.
+              if {$probe in {"single-no-m1-rails" "single-no-via1"}} {
+                  set shapes {}
+                  foreach net [$block getNets] {
+                      if {[$net getSigType] ni {POWER GROUND}} { continue }
+                      foreach wire [$net getSWires] {
+                          foreach shape [$wire getWires] {
+                              if {[$shape isVia]} {
+                                  if {$probe ne "single-no-via1"} { continue }
+                                  set via [$shape getBlockVia]
+                                  if {$via eq "NULL"} { set via [$shape getTechVia] }
+                                  set layer [[$via getBottomLayer] getName]
+                              } else {
+                                  if {$probe ne "single-no-m1-rails"} { continue }
+                                  set layer [[$shape getTechLayer] getName]
+                              }
+                              if {$layer eq "Metal1"} { lappend shapes $shape }
+                          }
+                      }
+                  }
+                  if {[llength $shapes] == 0} { error "No Metal1 shapes matched $probe" }
+                  foreach shape $shapes { odb::dbSBox_destroy $shape }
+                  puts "Diagnostic: $probe removed [llength $shapes] shapes"
+              }
               if {$probe eq "single-no-pdn"} {
                   set wires {}
                   foreach net [$block getNets] {
