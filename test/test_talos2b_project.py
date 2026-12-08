@@ -115,6 +115,15 @@ async def load_and_step_through_pins(dut):
 
         return counts, [cocotb.start_soon(watch_clock()), cocotb.start_soon(watch_select())]
 
+    if streaming:
+        membrane_bank = dut.dut.streaming.core.membranes
+    elif resident_lanes == 1 and os.environ.get("TALOS2B_IHP_SRAM_MODELS"):
+        lane = dut.dut.resident.core.resident_model.bank[0].datapath
+        macro = lane.membranes.ihp.bank.sram
+        membrane_bank = macro.i_SRAM_2P_behavioral_bm_bist.mem_arr
+    else:
+        membrane_bank = None
+
     async def run_step(frame):
         await host.write(0, 4)
         await host.write(1, frame & 0xff)
@@ -127,24 +136,25 @@ async def load_and_step_through_pins(dut):
         for monitor in monitors:
             monitor.cancel()
         assert int(dut.uio_out.value) & 0x09 == 0x08
+        committed_membranes = None
+        if membrane_bank is not None:
+            committed_membranes = [int(membrane_bank[i].value) & 0xffff for i in range(64)]
         result = int.from_bytes(bytes(await host.read(8, 8)), "little")
-        return cycles, counts, result
+        return cycles, counts, result, committed_membranes
 
     oracle = Network(neurons)
     measured = set()
     for frame in (1, 0x8000, 0, 0xffff, *(rng.randrange(65536) for _ in range(16))):
-        cycles, counts, result = await run_step(frame)
+        cycles, counts, result, committed_membranes = await run_step(frame)
         measured.add(cycles)
         membranes, spikes = oracle.step(frame)
         assert result == sum(spike << index for index, spike in enumerate(spikes))
         assert await host.read(0) == 0x16
+        if committed_membranes is not None:
+            assert committed_membranes == [membrane & 0xffff for membrane in membranes]
         if streaming:
             assert 3860 <= cycles < 3880
             assert counts == {"clocks": 1930, "bursts": 1, "clock_gaps": 0}
-            bank = dut.dut.streaming.core.membranes
-            assert [int(bank[i].value) & 0xffff for i in range(64)] == [
-                membrane & 0xffff for membrane in membranes
-            ]
         else:
             assert cycles == {1: 70, 2: 38}[resident_lanes]
             assert counts == {"clocks": 0, "bursts": 0, "clock_gaps": 0}
@@ -154,13 +164,13 @@ async def load_and_step_through_pins(dut):
         last_edge = base + len(image) - 2
         dut.u_memory.mem[last_edge].value = 0xc0
         old_spikes = result
-        _, _, result = await run_step(1)
+        _, _, result, _ = await run_step(1)
         assert result == old_spikes
         assert await host.read(0) == 0x14
         assert await host.read(3) == 2
         dut.u_memory.mem[last_edge].value = image[-2]
         assert await select_model(base) == 0x0e
-        _, _, result = await run_step(1)
+        _, _, result, _ = await run_step(1)
         _, spikes = Network(neurons).step(1)
         assert result == sum(spike << index for index, spike in enumerate(spikes))
 

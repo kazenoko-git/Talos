@@ -43,8 +43,12 @@ module talos2b_ihp_membrane_bank (
   wire read_port_enable = read_enable && !(write_enable && write_address == read_address);
   assign data_out = read_word[15:0];
 
+  // The retirement logic makes a write available after a rising edge.
+  // Commit it on the falling edge before the next rising edge retires the row.
+  // The read port stays on the rising edge to preserve the compute pipeline.
+  wire write_clk = ~clk;
   RM_IHPSG13_2P_64x22_c2_bm_bist sram (
-      .A_CLK(clk), .A_MEN(write_enable), .A_WEN(write_enable),
+      .A_CLK(write_clk), .A_MEN(write_enable), .A_WEN(write_enable),
       .A_REN(1'b0), .A_ADDR(write_address), .A_DIN({6'd0, data_in}),
       .A_DLY(1'b1), .A_DOUT(), .A_BM({22{1'b1}}),
       .A_BIST_CLK(1'b0), .A_BIST_EN(1'b0), .A_BIST_MEN(1'b0),
