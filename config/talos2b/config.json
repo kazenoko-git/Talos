@@ -1,6 +1,7 @@
 {
   "CLOCK_PORT": "clk",
   "CLOCK_PERIOD": 16,
+  "CTS_OBSTRUCTION_AWARE": true,
   "PL_TARGET_DENSITY_PCT": 84,
   "FP_SIZING": "absolute",
   "TOP_MARGIN_MULT": 1,
