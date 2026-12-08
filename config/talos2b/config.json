@@ -96,5 +96,6 @@
       ]
     }
   },
-  "PDN_CFG": "dir::pdn.tcl"
+  "PDN_CFG": "dir::pdn.tcl",
+  "SYNTH_ABC_AREA_USE_NF": true
 }
