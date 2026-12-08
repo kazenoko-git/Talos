@@ -18,6 +18,10 @@ on:
         description: "Replay detailed placement on the GDS run's pre-repair database"
         type: string
         default: ""
+      placement_isolate_flip_flops:
+        description: "Test the rejected flip-flops and a control in isolation"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -89,6 +93,10 @@ jobs:
 
   placement-replay:
     if: inputs.placement_replay_run_id != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        probe: ${{ fromJSON(inputs.placement_isolate_flip_flops && '["flip-flops","single","control"]' || '["full"]') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
@@ -109,15 +117,48 @@ jobs:
           cp "${databases[0]}" replay/pre-repair.odb
           sha256sum replay/pre-repair.odb
       - name: Legalize before design repair
+        env:
+          PROBE: ${{ matrix.probe }}
         run: |
           set -euo pipefail
           cat > replay/legalize.tcl <<'TCL'
           read_db /replay/pre-repair.odb
+          set probe $::env(PROBE)
+          if {$probe ne "full"} {
+              set block [ord::get_db_block]
+              set target [expr {$probe eq "control" ? "sg13g2_buf_1" : "sg13g2_dfrbpq_1"}]
+              set retained {}
+              set removed {}
+              foreach inst [$block getInsts] {
+                  if {[$inst isFixed]} { continue }
+                  set master [[$inst getMaster] getName]
+                  if {$master eq $target && ($probe eq "flip-flops" || [llength $retained] == 0)} {
+                      lappend retained $inst
+                  } else {
+                      lappend removed $inst
+                  }
+              }
+              if {[llength $retained] == 0} { error "No instance of $target in the saved database" }
+              foreach inst $removed { odb::dbInst_destroy $inst }
+              puts "Placement probe $probe: retained [llength $retained] movable $target instances"
+              if {$probe ne "flip-flops"} {
+                  # An unobstructed N row at the bottom of the saved floorplan.
+                  set inst [lindex $retained 0]
+                  $inst setOrient R0
+                  $inst setLocation 300000 3780
+                  puts "Single-site check for [$inst getName] at 300000, 3780 DBU"
+                  if {[catch {check_placement -verbose} reason]} {
+                      puts "Single-site check failed: $reason"
+                  } else {
+                      puts "Single-site check passed"
+                  }
+              }
+          }
           detailed_placement -max_displacement {500 100}
           check_placement -verbose
           puts "PRE_REPAIR_PLACEMENT_LEGAL"
           TCL
-          docker run --rm --network none -v "$PWD/replay:/replay:ro" \
+          docker run --rm --network none -e PROBE -v "$PWD/replay:/replay:ro" \
             --entrypoint /usr/bin/env \
             ghcr.io/librelane/librelane:3.0.17@sha256:24640bd645ae992fa22d4a3e18fde10d728763c78fb140184f9975aa6c7d3e5e \
             openroad -exit -no_splash /replay/legalize.tcl
