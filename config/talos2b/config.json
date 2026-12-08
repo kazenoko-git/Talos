@@ -45,14 +45,14 @@
         "resident.core.resident_model.bank[0].datapath.configuration.ihp.bank.config_word[0].sram": {
           "location": [
             8,
-            22
+            11
           ],
-          "orientation": "N"
+          "orientation": "FS"
         },
         "resident.core.resident_model.bank[0].datapath.configuration.ihp.bank.config_word[1].sram": {
           "location": [
             8,
-            108
+            236
           ],
           "orientation": "N"
         }
@@ -86,7 +86,7 @@
         "resident.core.resident_model.bank[0].datapath.membranes.ihp.bank.sram": {
           "location": [
             8,
-            198
+            116
           ],
           "orientation": "N"
         }
