@@ -4,7 +4,7 @@ project:
   discord: "kazenowoko"
   description: "Programmable 64-neuron LIF with on-chip model and membrane SRAM"
   language: "Verilog"
-  clock_hz: 71428571
+  clock_hz: 62500000
   tiles: "4x2"
   top_module: "tt_um_kazenoko_talos2b"
   source_files:
