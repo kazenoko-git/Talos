@@ -7,15 +7,19 @@ set_voltage_domain -name CORE -power $::env(VDD_NET) -ground $::env(GND_NET)
 define_pdn_grid -name stdcell_grid -voltage_domain CORE -starts_with POWER -pins {TopMetal1}
 
 add_pdn_stripe -grid stdcell_grid -layer Metal1 -width $::env(PDN_RAIL_WIDTH) -followpins
+# Give the cut Metal1 rails a nearby vertical feed in each placement channel.
+add_pdn_stripe -grid stdcell_grid -layer Metal2 -starts_with POWER \
+    -width 0.6 -pitch 14.0 -offset 3.0 -spacing 2.0
 add_pdn_stripe -grid stdcell_grid -layer TopMetal1 -starts_with POWER \
     -width $::env(PDN_VWIDTH) -pitch $::env(PDN_VPITCH) \
     -offset $::env(PDN_VOFFSET) -spacing $::env(PDN_VSPACING)
 add_pdn_stripe -grid stdcell_grid -layer Metal5 -starts_with POWER \
     -width 1.2 -pitch 12.0 -offset 4.0 -spacing 2.0
-add_pdn_connect -grid stdcell_grid -layers {Metal1 TopMetal1}
+add_pdn_connect -grid stdcell_grid -layers {Metal1 Metal2}
+add_pdn_connect -grid stdcell_grid -layers {Metal2 Metal5}
 add_pdn_connect -grid stdcell_grid -layers {Metal5 TopMetal1}
 
-define_pdn_grid -macro -default -name sram_grid -starts_with POWER -halo {2 2}
+define_pdn_grid -macro -default -name sram_grid -grid_over_pg_pins -starts_with POWER -halo {2 2}
 add_pdn_stripe -grid sram_grid -layer Metal5 -starts_with POWER \
     -width 1.2 -pitch 12.0 -offset 4.0 -spacing 2.0
 add_pdn_connect -grid sram_grid -layers {Metal4 Metal5}
