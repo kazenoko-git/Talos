@@ -17,7 +17,7 @@
   "FP_MACRO_HORIZONTAL_HALO": 2,
   "FP_MACRO_VERTICAL_HALO": 2,
   "PDN_MACRO_CONNECTIONS": [
-    "resident\\.core\\.resident_model\\.bank\\[0\\]\\.datapath\\..*\\.sram VPWR VGND VDD(ARRAY)?! VSS!"
+    "resident[.]core[.]resident_model[.]bank.*[.]datapath[.].*[.]sram VPWR VGND VDD(ARRAY)?! VSS!"
   ],
   "MACROS": {
     "RM_IHPSG13_1P_64x64_c2_bm_bist": {
