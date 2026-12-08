@@ -44,7 +44,7 @@ module talos2b_load_once #(
   reg [16:0] base, read_addr;
   reg [5:0] neuron;
   reg [4:0] byte_index;
-  reg [143:0] record;
+  wire [143:0] record;
   wire step_busy, load_rejected;
   wire ram_ready, ram_done;
   wire [7:0] ram_data;
@@ -170,15 +170,22 @@ module talos2b_load_once #(
   // the two membrane bytes on the rising edge for its falling-edge write port.
   wire capture_byte = state == RECEIVE && ram_done;
   if (LANES == 1) begin : separate_record_edges
+    reg [127:0] model_record;
+    reg [15:0] membrane_record;
+    assign record = {membrane_record, model_record};
+
     always @(negedge clk) begin
-      if (capture_byte && !byte_index[4]) record[127:0] <= {ram_data, record[127:8]};
+      if (capture_byte && !byte_index[4]) model_record <= {ram_data, model_record[127:8]};
     end
     always @(posedge clk) begin
-      if (capture_byte && byte_index[4]) record[143:128] <= {ram_data, record[143:136]};
+      if (capture_byte && byte_index[4]) membrane_record <= {ram_data, membrane_record[15:8]};
     end
   end else begin : rising_edge_record
+    reg [143:0] loaded_record;
+    assign record = loaded_record;
+
     always @(posedge clk) begin
-      if (capture_byte) record <= {ram_data, record[143:8]};
+      if (capture_byte) loaded_record <= {ram_data, loaded_record[143:8]};
     end
   end
 endmodule
