@@ -162,9 +162,8 @@ module talos2b_step_lane #(
     output wire fire,
     output wire signed [15:0] inspect_membrane
 );
-  reg signed [15:0] membrane_bank [0:ROWS-1];
   wire [119:0] config_q;
-  reg signed [15:0] membrane_q;
+  wire signed [15:0] membrane_q;
   wire signed [15:0] updated;
   wire membrane_write = load_enable || write_result;
   wire [ROW_BITS-1:0] membrane_address = load_enable ? load_row : result_row;
@@ -180,11 +179,15 @@ module talos2b_step_lane #(
       .data_in(load_config),
       .data_out(config_q)
   );
-  always @(posedge clk) begin
-    if (membrane_write)
-      membrane_bank[membrane_address] <= load_enable ? load_membrane : updated;
-    if (read_enable) membrane_q <= membrane_bank[read_row];
-  end
+  talos2b_membrane_bank #(.ROWS(ROWS)) membranes (
+      .clk(clk),
+      .write_enable(membrane_write),
+      .write_address(membrane_address),
+      .data_in(load_enable ? load_membrane : updated),
+      .read_enable(read_enable),
+      .read_address(read_row),
+      .data_out(membrane_q)
+  );
   assign inspect_membrane = membrane_q;
 
   reg signed [7:0] contribution [0:7];
@@ -272,13 +275,58 @@ module talos2b_config_bank #(
     input wire write_enable,
     input wire [ROW_BITS-1:0] address,
     input wire [119:0] data_in,
-    output reg [119:0] data_out
+    output wire [119:0] data_out
 );
-  reg [119:0] words [0:ROWS-1];
-  always @(posedge clk) begin
-    if (enable) begin
-      if (write_enable) words[address] <= data_in;
-      else data_out <= words[address];
+  `ifdef TALOS2B_IHP_SRAM
+  if (ROWS == 64) begin : ihp
+    talos2b_ihp_config_bank bank (
+        .clk(clk), .enable(enable), .write_enable(write_enable),
+        .address(address), .data_in(data_in), .data_out(data_out)
+    );
+  end else
+  `endif
+  if (1) begin : inferred
+    reg [119:0] read_data;
+    reg [119:0] words [0:ROWS-1];
+    assign data_out = read_data;
+    always @(posedge clk) begin
+      if (enable) begin
+        if (write_enable) words[address] <= data_in;
+        else read_data <= words[address];
+      end
+    end
+  end
+endmodule
+
+// A separate read and write port lets one state update retire per cycle.
+module talos2b_membrane_bank #(
+    parameter integer ROWS = 32,
+    localparam integer ROW_BITS = $clog2(ROWS)
+) (
+    input wire clk,
+    input wire write_enable,
+    input wire [ROW_BITS-1:0] write_address,
+    input wire [15:0] data_in,
+    input wire read_enable,
+    input wire [ROW_BITS-1:0] read_address,
+    output wire [15:0] data_out
+);
+  `ifdef TALOS2B_IHP_SRAM
+  if (ROWS == 64) begin : ihp
+    talos2b_ihp_membrane_bank bank (
+        .clk(clk), .write_enable(write_enable), .write_address(write_address),
+        .data_in(data_in), .read_enable(read_enable), .read_address(read_address),
+        .data_out(data_out)
+    );
+  end else
+  `endif
+  if (1) begin : inferred
+    reg [15:0] read_data;
+    reg [15:0] words [0:ROWS-1];
+    assign data_out = read_data;
+    always @(posedge clk) begin
+      if (write_enable) words[write_address] <= data_in;
+      if (read_enable) read_data <= words[read_address];
     end
   end
 endmodule

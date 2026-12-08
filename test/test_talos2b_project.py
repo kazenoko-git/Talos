@@ -21,12 +21,14 @@ ROOT = Path(__file__).resolve().parents[1]
 @cocotb.test()
 async def load_and_step_through_pins(dut):
     streaming = os.environ["STREAM_MODEL"] == "1"
+    resident_lanes = int(os.environ["RESIDENT_LANES"])
+    clock_period_ns = 14 if resident_lanes == 1 else 25
     dut.ena.value = 1
     dut.rst_n.value = 0
     dut.host_sck.value = 0
     dut.host_mosi.value = 0
     dut.host_cs_n.value = 1
-    cocotb.start_soon(Clock(dut.clk, 25, unit="ns").start())
+    cocotb.start_soon(Clock(dut.clk, clock_period_ns, unit="ns").start())
     await ClockCycles(dut.clk, 8)
     dut.rst_n.value = 1
     await ClockCycles(dut.clk, 150)
@@ -91,7 +93,7 @@ async def load_and_step_through_pins(dut):
         await RisingEdge(dut.dut.busy)
         accepted = get_sim_time(unit="ns")
         await FallingEdge(dut.dut.busy)
-        return (get_sim_time(unit="ns") - accepted) // 25
+        return (get_sim_time(unit="ns") - accepted) // clock_period_ns
 
     def count_bus_edges():
         counts = {"clocks": 0, "bursts": 0, "clock_gaps": 0}
@@ -144,7 +146,7 @@ async def load_and_step_through_pins(dut):
                 membrane & 0xffff for membrane in membranes
             ]
         else:
-            assert cycles == 38
+            assert cycles == {1: 70, 2: 38}[resident_lanes]
             assert counts == {"clocks": 0, "bursts": 0, "clock_gaps": 0}
 
     if streaming:
@@ -175,23 +177,35 @@ async def load_and_step_through_pins(dut):
     assert int(dut.uio_oe.value) == 0
 
 
-@pytest.mark.parametrize("streaming", (0, 1))
-def test_tt_rtl(streaming):
+@pytest.mark.parametrize(("streaming", "resident_lanes"), [(1, 2), (0, 2), (0, 1)])
+def test_tt_rtl(streaming, resident_lanes):
     runner = get_runner("icarus")
-    build = ROOT / "build" / f"talos2b_project_{streaming}"
+    build = ROOT / "build" / f"talos2b_project_{streaming}_{resident_lanes}"
     sources = [
         ROOT / "src" / name for name in (
             "talos2b_project.v", "talos2b_load_once.v", "talos2b_step_core.v",
             "talos2b_stream.v", "lif_update.v", "host_spi.v", "spi_ram.v",
         )
     ]
+    defines = {}
+    macro_dir = os.environ.get("TALOS2B_IHP_SRAM_MODELS")
+    if not streaming and resident_lanes == 1 and macro_dir:
+        defines = {"TALOS2B_IHP_SRAM": 1, "FUNCTIONAL": 1}
+        sources += [ROOT / "src/talos2b_ihp_sram.v"]
+        sources += [Path(macro_dir) / name for name in (
+            "RM_IHPSG13_1P_64x64_c2_bm_bist.v",
+            "RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+            "RM_IHPSG13_2P_64x22_c2_bm_bist.v",
+            "RM_IHPSG13_2P_core_behavioral_bm_bist_ideal.v",
+        )]
     runner.build(
         sources=[*sources, ROOT / "test/spi_sram_model.v", ROOT / "test/tb_talos2b_project.v"],
+        defines=defines,
         hdl_toplevel="tb_talos2b_project", build_dir=build, always=True,
-        parameters={"STREAM_MODEL": streaming},
+        parameters={"STREAM_MODEL": streaming, "RESIDENT_LANES": resident_lanes},
     )
     runner.test(
         hdl_toplevel="tb_talos2b_project", test_module="test_talos2b_project",
         test_dir=ROOT / "test", build_dir=build, results_xml=str(build / "results.xml"),
-        extra_env={"STREAM_MODEL": str(streaming)},
+        extra_env={"STREAM_MODEL": str(streaming), "RESIDENT_LANES": str(resident_lanes)},
     )
