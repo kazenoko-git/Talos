@@ -190,12 +190,15 @@ module talos2b_step_lane #(
   );
   assign inspect_membrane = membrane_q;
 
+  // The single lane writes state only when a valid row retires. Its pipeline
+  // can clock through bubbles without per-register feedback muxes.
+  localparam FREE_RUNNING_PIPELINE = ROWS == 64;
   reg signed [7:0] contribution [0:7];
   for (genvar slot = 0; slot < 8; slot = slot + 1) begin : edge_terms
     wire [7:0] slot_data = config_q[56+8*slot+:8];
     wire signed [7:0] gain = $signed({1'b0, config_q[38:32]});
     always @(posedge clk) begin
-      if (valid[0]) begin
+      if (FREE_RUNNING_PIPELINE || valid[0]) begin
         if (!previous_spikes[slot_data[5:0]]) contribution[slot] <= 0;
         else case (slot_data[7:6])
           2'd1: contribution[slot] <= gain;
@@ -223,33 +226,33 @@ module talos2b_step_lane #(
   reg [15:0] threshold_base, threshold_total, threshold_result;
   reg event_select, event_sum, event_base;
   always @(posedge clk) begin
-    if (valid[0]) begin
+    if (FREE_RUNNING_PIPELINE || valid[0]) begin
       params_select <= {config_q[55:46], config_q[41:39], config_q[31:0]};
       membrane_select <= membrane_q;
       event_select <= frame[config_q[45:42]];
     end
-    if (valid[1]) begin
+    if (FREE_RUNNING_PIPELINE || valid[1]) begin
       edges_low <= pair_01 + pair_23;
       edges_high <= pair_45 + pair_67;
       params_sum <= params_select;
       membrane_sum <= membrane_select;
       event_sum <= event_select;
     end
-    if (valid[2]) begin
+    if (FREE_RUNNING_PIPELINE || valid[2]) begin
       membrane_base <= membrane_sum;
       input_base <= params_sum[44:35];
       event_base <= event_sum;
       threshold_base <= params_sum[15:0];
     end
-    if (valid[3]) threshold_total <= threshold_base;
-    if (valid[4]) threshold_result <= threshold_total;
+    if (FREE_RUNNING_PIPELINE || valid[3]) threshold_total <= threshold_base;
+    if (FREE_RUNNING_PIPELINE || valid[4]) threshold_result <= threshold_total;
   end
 
   lif_update lif (
       .clk(clk),
-      .capture_leak(valid[2]),
-      .capture_base(valid[3]),
-      .capture_total(valid[4]),
+      .capture_leak(FREE_RUNNING_PIPELINE || valid[2]),
+      .capture_base(FREE_RUNNING_PIPELINE || valid[3]),
+      .capture_total(FREE_RUNNING_PIPELINE || valid[4]),
       .membrane(membrane_sum),
       .base_membrane(membrane_base),
       .bias(params_sum[31:16]),
