@@ -44,14 +44,14 @@
       "instances": {
         "resident.core.resident_model.bank[0].datapath.configuration.ihp.bank.config_word[0].sram": {
           "location": [
-            31,
+            8,
             22
           ],
           "orientation": "N"
         },
         "resident.core.resident_model.bank[0].datapath.configuration.ihp.bank.config_word[1].sram": {
           "location": [
-            31,
+            8,
             108
           ],
           "orientation": "N"
@@ -85,7 +85,7 @@
       "instances": {
         "resident.core.resident_model.bank[0].datapath.membranes.ihp.bank.sram": {
           "location": [
-            31,
+            8,
             198
           ],
           "orientation": "N"
@@ -95,5 +95,6 @@
         "dir::sram/verilog/RM_IHPSG13_2P_64x22_c2_bm_bist.vh"
       ]
     }
-  }
+  },
+  "PDN_CFG": "dir::pdn.tcl"
 }
