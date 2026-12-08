@@ -108,7 +108,8 @@ endmodule
 
 // 23LC1024 SQI. Command, address, and data are all four bits wide after EQIO.
 module sqi_ram #(
-    parameter integer HALF_PERIOD = 2
+    parameter integer HALF_PERIOD = 2,
+    parameter CONTINUOUS_READ = 0
 ) (
     input wire clk,
     rst_n,
@@ -136,6 +137,9 @@ module sqi_ram #(
   reg [DIV_WIDTH-1:0] divider;
   reg [3:0] first_nibble;
   wire quad = startup == RESET_IO || startup == READY;
+  // Continuous reads sample req_more at each byte boundary. The other
+  // clients still latch it with req_valid and request each byte individually.
+  wire continue_read = CONTINUOUS_READ && startup == READY && reading && req_more;
   assign req_ready = startup == READY && !active;
   assign sio_out = quad ? transmit[39:36] : {3'b111, transmit[39]};
   // Release after the low address nibble. The read has two dummy clocks.
@@ -207,8 +211,12 @@ module sqi_ram #(
         end else begin
           ram_sck <= 0;
           if (remaining == (quad ? 1 : 0)) begin
-            active   <= 0;
-            ram_cs_n <= !more;
+            if (continue_read) begin
+              remaining <= 2;
+            end else begin
+              active <= 0;
+              ram_cs_n <= CONTINUOUS_READ && reading ? 1'b1 : !more;
+            end
             if (startup == READY) done <= 1;
             else startup <= startup + 1'b1;
           end else begin

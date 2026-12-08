@@ -94,11 +94,16 @@ async def load_and_step_through_pins(dut):
         return (get_sim_time(unit="ns") - accepted) // 25
 
     def count_bus_edges():
-        counts = {"clocks": 0, "bursts": 0}
+        counts = {"clocks": 0, "bursts": 0, "clock_gaps": 0}
 
         async def watch_clock():
+            previous_edge = None
             while True:
                 await RisingEdge(dut.u_memory.sck)
+                edge = get_sim_time(unit="ns")
+                if previous_edge is not None and edge - previous_edge != 50:
+                    counts["clock_gaps"] += 1
+                previous_edge = edge
                 counts["clocks"] += 1
 
         async def watch_select():
@@ -132,15 +137,15 @@ async def load_and_step_through_pins(dut):
         assert result == sum(spike << index for index, spike in enumerate(spikes))
         assert await host.read(0) == 0x16
         if streaming:
-            assert 3840 <= cycles < 6000
-            assert counts == {"clocks": 1930, "bursts": 1}
+            assert 3860 <= cycles < 3880
+            assert counts == {"clocks": 1930, "bursts": 1, "clock_gaps": 0}
             bank = dut.dut.streaming.core.membranes
             assert [int(bank[i].value) & 0xffff for i in range(64)] == [
                 membrane & 0xffff for membrane in membranes
             ]
         else:
             assert cycles == 38
-            assert counts == {"clocks": 0, "bursts": 0}
+            assert counts == {"clocks": 0, "bursts": 0, "clock_gaps": 0}
 
     if streaming:
         # A corrupt edge near the end aborts the burst and hides partial state.

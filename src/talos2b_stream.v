@@ -62,11 +62,11 @@ module talos2b_stream #(
                                      (edge_byte && (&ram_data[7:6])));
   wire finish_record = receive_byte && last_edge && !bad_record;
 
-  sqi_ram #(.HALF_PERIOD(RAM_HALF_PERIOD)) external_memory (
+  sqi_ram #(.HALF_PERIOD(RAM_HALF_PERIOD), .CONTINUOUS_READ(1)) external_memory (
       .clk(clk), .rst_n(rst_n), .cancel(bad_record),
       .req_valid(state == REQUEST || upload_accepted),
       .req_write(upload_accepted),
-      .req_more(state == REQUEST && !(last_neuron && last_edge)),
+      .req_more(state == RECEIVE && !(last_neuron && last_edge)),
       .req_addr(upload_accepted ? upload_addr : base),
       .req_data(upload_accepted ? upload_data : 8'd0),
       .req_ready(ram_ready), .done(ram_done), .read_data(ram_data),
@@ -90,7 +90,7 @@ module talos2b_stream #(
   wire [63:0] completed_spikes = {fire, next_spikes[63:1]};
 
   // The next record arrives while the previous record drains through LIF.
-  // Each edge uses one lookup and one signed add, spread over the gaps between bytes.
+  // Each edge uses one lookup and one signed add, pipelined across consecutive SQI bytes.
   lif_update lif (
       .clk(clk),
       .capture_leak(update_pipe[1]), .capture_base(update_pipe[2]),
@@ -193,10 +193,9 @@ module talos2b_stream #(
           end else if (last_edge) begin
             byte_index <= 0;
             neuron <= neuron + 1'b1;
-            state <= last_neuron ? DRAIN : REQUEST;
+            if (last_neuron) state <= DRAIN;
           end else begin
             byte_index <= byte_index + 1'b1;
-            state <= REQUEST;
           end
         end
         DRAIN: if (retire) begin
