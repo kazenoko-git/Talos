@@ -56,7 +56,16 @@ module talos2b_step_core #(
   wire bad_parameters = load_config[15] || load_config[15:0] == 0 ||
                         load_config[39] || (|load_config[47:43]) ||
                         (|load_config[55:54]) || (&load_config[53:52]);
-  assign load_rejected = load_row && (bad_parameters || (|bad_edge));
+  `ifdef TALOS2B_COMPACT_MODEL
+  wire bad_compact_row = LANES == 1 &&
+      ((|load_config[15:8]) || load_config[31:24] != {8{load_config[23]}} ||
+       (|load_config[38:36]) || (|load_config[63:59]) ||
+       (|{load_config[127:126], load_config[119:118],
+          load_config[111:110], load_config[103:102]}));
+  `else
+  wire bad_compact_row = 1'b0;
+  `endif
+  assign load_rejected = load_row && (bad_parameters || (|bad_edge) || bad_compact_row);
 
   for (genvar edge_index = 0; edge_index < 8; edge_index = edge_index + 1) begin : check_edge
     assign bad_edge[edge_index] = &load_config[70+8*edge_index+:2];

@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 async def load_and_step_through_pins(dut):
     streaming = os.environ["STREAM_MODEL"] == "1"
     resident_lanes = int(os.environ["RESIDENT_LANES"])
+    compact = os.environ.get("COMPACT_MODEL") == "1"
     clock_period_ns = 14 if resident_lanes == 1 else 25
     dut.ena.value = 1
     dut.rst_n.value = 0
@@ -39,18 +40,25 @@ async def load_and_step_through_pins(dut):
     await host.write(0, 4)
 
     rng = random.Random(17)
+    edges_per_neuron = 4 if compact else 8
     neurons = [
         Neuron(
-            edges=tuple((rng.randrange(64), rng.choice((-1, 0, 1))) for _ in range(8)),
-            threshold=rng.randrange(1, 180), gain=rng.randrange(128), leak=rng.randrange(8),
-            bias=rng.randrange(-250, 200), channel=rng.randrange(16),
-            input_sign=rng.choice((-1, 0, 1)), input_gain=rng.randrange(256),
+            edges=tuple((rng.randrange(64), rng.choice((-1, 0, 1))) for _ in range(edges_per_neuron)),
+            threshold=rng.randrange(1, 256 if compact else 180),
+            gain=rng.randrange(16 if compact else 128), leak=rng.randrange(8),
+            bias=rng.randrange(-128, 128) if compact else rng.randrange(-250, 200),
+            channel=rng.randrange(16), input_sign=rng.choice((-1, 0, 1)),
+            input_gain=rng.randrange(8 if compact else 256),
         )
         for _ in range(64)
     ]
     # Force observable excitatory and inhibitory recurrence across the last row.
-    neurons[0] = Neuron(((63, 1),) * 8, threshold=100, gain=127, leak=0, input_gain=150)
-    neurons[1] = Neuron(((63, -1),) * 8, threshold=200, gain=127, leak=0, input_gain=0)
+    gain = 15 if compact else 127
+    neurons[0] = Neuron(((63, 1),) * edges_per_neuron,
+                        threshold=25 if compact else 100, gain=gain, leak=0,
+                        input_gain=7 if compact else 150)
+    neurons[1] = Neuron(((63, -1),) * edges_per_neuron,
+                        threshold=200, gain=gain, leak=0, input_gain=0)
     neurons[63] = Neuron((), threshold=1, leak=0, input_gain=2)
     image = encode_stream_model(neurons) if streaming else encode(neurons, 8)
     base = 131072 - len(image)
@@ -85,6 +93,14 @@ async def load_and_step_through_pins(dut):
     assert await host.read(0) == 0x24
     assert await select_model(base + 1) == 0x0c
     assert await host.read(3) == 1
+    if compact:
+        # Each value is legal in a full model but exceeds a compact field.
+        unsupported = {4: 0x40, 513: 1, 515: 1, 516: 16, 519: 8}
+        for offset, value in unsupported.items():
+            dut.u_memory.mem[base + offset].value = value
+            assert await select_model(base) == 0x0c
+            assert await host.read(3) == 2
+            dut.u_memory.mem[base + offset].value = image[offset]
     assert await select_model(base) == 0x0e
     assert await host.read(3) == 0
     await host.write(0, 4)
@@ -187,10 +203,11 @@ async def load_and_step_through_pins(dut):
     assert int(dut.uio_oe.value) == 0
 
 
-@pytest.mark.parametrize(("streaming", "resident_lanes"), [(1, 2), (0, 2), (0, 1)])
-def test_tt_rtl(streaming, resident_lanes):
+@pytest.mark.parametrize(("streaming", "resident_lanes", "compact"),
+                         [(1, 2, False), (0, 2, False), (0, 1, False), (0, 1, True)])
+def test_tt_rtl(streaming, resident_lanes, compact):
     runner = get_runner("icarus")
-    build = ROOT / "build" / f"talos2b_project_{streaming}_{resident_lanes}"
+    build = ROOT / "build" / f"talos2b_project_{streaming}_{resident_lanes}_{int(compact)}"
     sources = [
         ROOT / "src" / name for name in (
             "talos2b_project.v", "talos2b_load_once.v", "talos2b_step_core.v",
@@ -199,8 +216,12 @@ def test_tt_rtl(streaming, resident_lanes):
     ]
     defines = {}
     macro_dir = os.environ.get("TALOS2B_IHP_SRAM_MODELS")
+    if compact and not macro_dir:
+        pytest.skip("The compact variant requires the IHP functional SRAM models")
     if not streaming and resident_lanes == 1 and macro_dir:
         defines = {"TALOS2B_IHP_SRAM": 1, "FUNCTIONAL": 1}
+        if compact:
+            defines["TALOS2B_COMPACT_MODEL"] = 1
         sources += [ROOT / "src/talos2b_ihp_sram.v"]
         sources += [Path(macro_dir) / name for name in (
             "RM_IHPSG13_1P_64x64_c2_bm_bist.v",
@@ -217,5 +238,8 @@ def test_tt_rtl(streaming, resident_lanes):
     runner.test(
         hdl_toplevel="tb_talos2b_project", test_module="test_talos2b_project",
         test_dir=ROOT / "test", build_dir=build, results_xml=str(build / "results.xml"),
-        extra_env={"STREAM_MODEL": str(streaming), "RESIDENT_LANES": str(resident_lanes)},
+        extra_env={
+            "STREAM_MODEL": str(streaming), "RESIDENT_LANES": str(resident_lanes),
+            "COMPACT_MODEL": str(int(compact)),
+        },
     )

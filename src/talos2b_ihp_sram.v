@@ -12,11 +12,23 @@ module talos2b_ihp_config_bank (
     input wire [119:0] data_in,
     output wire [119:0] data_out
 );
+  `ifdef TALOS2B_COMPACT_MODEL
+  localparam integer WORDS_PER_ROW = 1;
+  wire [63:0] read_word;
+  // Model fields keep their original meaning. Expand and sign-extend them on read.
+  wire [63:0] write_word = {data_in[87:56], data_in[50:48], data_in[47:39],
+                            data_in[35:32], data_in[23:16], data_in[7:0]};
+  assign data_out = {32'd0, read_word[63:32], 5'd0, read_word[31:29],
+                     read_word[28:20], 3'd0, read_word[19:16],
+                     {8{read_word[15]}}, read_word[15:8], 8'd0, read_word[7:0]};
+  `else
+  localparam integer WORDS_PER_ROW = 2;
   wire [127:0] read_word;
   wire [127:0] write_word = {8'd0, data_in};
   assign data_out = read_word[119:0];
+  `endif
 
-  for (genvar word = 0; word < 2; word = word + 1) begin : config_word
+  for (genvar word = 0; word < WORDS_PER_ROW; word = word + 1) begin : config_word
     RM_IHPSG13_1P_64x64_c2_bm_bist sram (
         .A_CLK(clk), .A_MEN(enable), .A_WEN(write_enable),
         .A_REN(enable && !write_enable), .A_ADDR(address),
