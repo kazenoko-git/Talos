@@ -13,12 +13,18 @@ on:
       - 'test/*talos2b*'
       - 'software/reference/talos2b_image.py'
   workflow_dispatch:
+    inputs:
+      placement_replay_run_id:
+        description: "Replay detailed placement on the GDS run's pre-repair database"
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
   rtl:
+    if: inputs.placement_replay_run_id == ''
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
@@ -34,6 +40,7 @@ jobs:
           python -m pytest -q test/test_talos2b_step.py test/test_talos2b_load_once.py test/test_talos2b_project.py
 
   gds:
+    if: inputs.placement_replay_run_id == ''
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     steps:
@@ -79,3 +86,38 @@ jobs:
         uses: TinyTapeout/tt-gds-action/precheck@c3bc88b5690120c76e1dbd802544452cd36fa40c # ttihp27a
         with:
           tools-ref: 79afbe46fc267e44c38d2e36814ee03293078acb
+
+  placement-replay:
+    if: inputs.placement_replay_run_id != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    permissions:
+      actions: read
+    steps:
+      - name: Download the saved global placement database
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.placement_replay_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          mkdir replay
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name GDS_logs --dir replay
+          shopt -s nullglob
+          databases=(replay/runs/wokwi/*-openroad-globalplacement/tt_um_kazenoko_talos2b.odb)
+          [[ "${#databases[@]}" == 1 ]]
+          cp "${databases[0]}" replay/pre-repair.odb
+          sha256sum replay/pre-repair.odb
+      - name: Legalize before design repair
+        run: |
+          set -euo pipefail
+          cat > replay/legalize.tcl <<'TCL'
+          read_db /replay/pre-repair.odb
+          detailed_placement -max_displacement {500 100}
+          check_placement -verbose
+          puts "PRE_REPAIR_PLACEMENT_LEGAL"
+          TCL
+          docker run --rm --network none -v "$PWD/replay:/replay:ro" \
+            --entrypoint /usr/bin/env \
+            ghcr.io/librelane/librelane:3.0.17@sha256:24640bd645ae992fa22d4a3e18fde10d728763c78fb140184f9975aa6c7d3e5e \
+            openroad -exit -no_splash /replay/legalize.tcl
