@@ -5,8 +5,13 @@
 `default_nettype none
 
 module tt_um_kazenoko_talos2b #(
+`ifdef TALOS2B_IHP_SRAM
+    parameter STREAM_MODEL = 1'b0,
+    parameter integer RESIDENT_LANES = 1
+`else
     parameter STREAM_MODEL = 1'b1,
     parameter integer RESIDENT_LANES = 2
+`endif
 ) (
     input wire [7:0] ui_in,
     output wire [7:0] uo_out,
