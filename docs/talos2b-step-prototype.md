@@ -136,3 +136,18 @@ yosys -p "read_verilog -sv src/lif_update.v src/spi_ram.v src/host_spi.v src/tal
   dffunmap; dfflibmap -liberty $lib; abc -liberty $lib;
   clean; stat -liberty $lib"
 ```
+
+## Single-lane IHP resident redesign
+
+The single lane reads a 120-bit configuration row from two single-port 64×64 IHP SRAMs. A separate dual-port 64×22 IHP SRAM supplies the old membrane and accepts an updated membrane each cycle. Keeping state in this macro removes the 64×16 inferred flip-flop array. The lane processes 64 neurons in 70 cycles including pipeline fill and drain. The pin regression with IHP functional models and a 14 ns simulation clock measured a 980 ns step, from accepted start to completion, after the external model was loaded once. Host SPI transfer time is excluded.
+
+The slow-corner synthesis mapped the full pin top to 86,303 µm² of logic and 140,362 µm² of SRAM. The total of 226,666 µm² is 87.8% of the 258,073 µm² core. The three LEF outlines can stack in a raw rectangle 784.48 × 203.59 µm inside the 842.88 × 306.18 µm core. The 31,407 µm² area difference still needs to cover placement, routing, power rails, and clock distribution. The functional models do not establish timing at a 14 ns period.
+
+The build defaults still select the external streaming core. To simulate the resident macro candidate, use the pinned PDK's `ihp-sg13g2/libs.ref/sg13g2_sram/verilog` folder with the pin tests. The test selects one lane and enables `TALOS2B_IHP_SRAM` and the PDK's `FUNCTIONAL` define.
+
+```sh
+TALOS2B_IHP_SRAM_MODELS=/path/to/pinned/pdk/ihp-sg13g2/libs.ref/sg13g2_sram/verilog \
+  python -m pytest -q test/test_talos2b_project.py
+```
+
+To reproduce the synthesis area, use the previous Yosys command with `read_liberty -lib $one $two` before reading RTL. Here `one` and `two` are the slow 1.08 V, 125 °C Liberty files for `RM_IHPSG13_1P_64x64_c2_bm_bist` and `RM_IHPSG13_2P_64x22_c2_bm_bist`. Use `read_verilog -D TALOS2B_IHP_SRAM -sv`, add `-chparam RESIDENT_LANES 1` to hierarchy, and remove the `blackbox` command. Map logic against the same slow-corner standard-cell library and pass all three Liberty files to `stat`.
