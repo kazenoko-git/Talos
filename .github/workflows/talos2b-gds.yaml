@@ -22,6 +22,10 @@ on:
         description: "Test the rejected flip-flops and a control in isolation"
         type: boolean
         default: false
+      placement_probe_layers:
+        description: "Identify which database geometry blocks a lone flip-flop"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -96,7 +100,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        probe: ${{ fromJSON(inputs.placement_isolate_flip_flops && '["flip-flops","single","control"]' || '["full"]') }}
+        probe: ${{ fromJSON(inputs.placement_probe_layers && '["single-no-pdn","single-no-obstructions"]' || inputs.placement_isolate_flip_flops && '["flip-flops","single","control"]' || '["full"]') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
@@ -126,6 +130,21 @@ jobs:
           set probe $::env(PROBE)
           if {$probe ne "full"} {
               set block [ord::get_db_block]
+              # Each probe loads a fresh ODB. Changes stay in this process.
+              if {$probe eq "single-no-pdn"} {
+                  set wires {}
+                  foreach net [$block getNets] {
+                      if {[$net getSigType] ni {POWER GROUND}} { continue }
+                      foreach wire [$net getSWires] { lappend wires $wire }
+                  }
+                  foreach wire $wires { odb::dbSWire_destroy $wire }
+                  puts "Diagnostic: removed [llength $wires] power and ground special wires"
+              }
+              if {$probe eq "single-no-obstructions"} {
+                  set obstructions [$block getObstructions]
+                  puts "Diagnostic: removed [llength $obstructions] block routing obstructions"
+                  foreach obstruction $obstructions { odb::dbObstruction_destroy $obstruction }
+              }
               set target [expr {$probe eq "control" ? "sg13g2_buf_1" : "sg13g2_dfrbpq_1"}]
               set retained {}
               set removed {}
