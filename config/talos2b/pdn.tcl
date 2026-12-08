@@ -7,9 +7,10 @@ set_voltage_domain -name CORE -power $::env(VDD_NET) -ground $::env(GND_NET)
 define_pdn_grid -name stdcell_grid -voltage_domain CORE -starts_with POWER -pins {TopMetal1}
 
 add_pdn_stripe -grid stdcell_grid -layer Metal1 -width $::env(PDN_RAIL_WIDTH) -followpins
-# Give the cut Metal1 rails a nearby vertical feed in each placement channel.
+# Leave room for the 12.96 µm flip-flop between adjacent strap pairs.
+# A 32 µm pitch still feeds the narrowest standard-cell channel.
 add_pdn_stripe -grid stdcell_grid -layer Metal2 -starts_with POWER \
-    -width 0.6 -pitch 14.0 -offset 3.0 -spacing 2.0
+    -width 0.6 -pitch 32.0 -offset 3.0 -spacing 2.0
 add_pdn_stripe -grid stdcell_grid -layer TopMetal1 -starts_with POWER \
     -width $::env(PDN_VWIDTH) -pitch $::env(PDN_VPITCH) \
     -offset $::env(PDN_VOFFSET) -spacing $::env(PDN_VSPACING)
