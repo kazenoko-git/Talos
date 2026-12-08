@@ -125,6 +125,7 @@ module talos2b_step_core #(
   for (genvar lane = 0; lane < LANES; lane = lane + 1) begin : bank
     talos2b_step_lane #(.ROWS(ROWS)) datapath (
         .clk(clk),
+        .rst_n(rst_n),
         .read_enable(rst_n && (!busy || reading)),
         .read_row(bank_read_row),
         .load_enable(rst_n && load_row && !invalidate_model &&
@@ -148,6 +149,7 @@ module talos2b_step_lane #(
     localparam integer ROW_BITS = $clog2(ROWS)
 ) (
     input wire clk,
+    input wire rst_n,
     input wire read_enable,
     input wire [ROW_BITS-1:0] read_row,
     input wire load_enable,
@@ -173,6 +175,7 @@ module talos2b_step_lane #(
   // while a later row enters the pipeline.
   talos2b_config_bank #(.ROWS(ROWS)) configuration (
       .clk(clk),
+      .rst_n(rst_n),
       .enable(load_enable || read_enable),
       .write_enable(load_enable),
       .address(load_enable ? load_row : read_row),
@@ -278,6 +281,7 @@ module talos2b_config_bank #(
     localparam integer ROW_BITS = $clog2(ROWS)
 ) (
     input wire clk,
+    input wire rst_n,
     input wire enable,
     input wire write_enable,
     input wire [ROW_BITS-1:0] address,
@@ -287,7 +291,7 @@ module talos2b_config_bank #(
   `ifdef TALOS2B_IHP_SRAM
   if (ROWS == 64) begin : ihp
     talos2b_ihp_config_bank bank (
-        .clk(clk), .enable(enable), .write_enable(write_enable),
+        .clk(clk), .rst_n(rst_n), .enable(enable), .write_enable(write_enable),
         .address(address), .data_in(data_in), .data_out(data_out)
     );
   end else

@@ -6,6 +6,7 @@
 
 module talos2b_ihp_config_bank (
     input wire clk,
+    input wire rst_n,
     input wire enable,
     input wire write_enable,
     input wire [5:0] address,
@@ -16,10 +17,25 @@ module talos2b_ihp_config_bank (
   wire [127:0] write_word = {8'd0, data_in};
   assign data_out = read_word[119:0];
 
+  // Present one shared command half a cycle before both macros capture it.
+  // Clear the enables asynchronously so reset cancels a staged command.
+  reg [5:0] address_q;
+  reg read_q, write_q;
+  always @(negedge clk) address_q <= address;
+  always @(negedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      read_q <= 0;
+      write_q <= 0;
+    end else begin
+      read_q <= enable && !write_enable;
+      write_q <= enable && write_enable;
+    end
+  end
+
   for (genvar word = 0; word < 2; word = word + 1) begin : config_word
     RM_IHPSG13_1P_64x64_c2_bm_bist sram (
-        .A_CLK(clk), .A_MEN(enable), .A_WEN(write_enable),
-        .A_REN(enable && !write_enable), .A_ADDR(address),
+        .A_CLK(clk), .A_MEN(read_q || write_q), .A_WEN(write_q),
+        .A_REN(read_q), .A_ADDR(address_q),
         .A_DIN(write_word[64*word+:64]), .A_DLY(1'b1),
         .A_DOUT(read_word[64*word+:64]), .A_BM({64{1'b1}}),
         .A_BIST_CLK(1'b0), .A_BIST_EN(1'b0), .A_BIST_MEN(1'b0),
