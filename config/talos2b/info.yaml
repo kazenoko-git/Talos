@@ -1,8 +1,8 @@
 project:
-  title: "Talos 2B resident IHP SG13G2 prototype"
+  title: "Talos 2B compact resident IHP SG13G2 prototype"
   author: "Ivan"
   discord: "kazenowoko"
-  description: "Programmable 64-neuron LIF with on-chip model and membrane SRAM"
+  description: "Programmable 64-neuron LIF with four edges per neuron and on-chip SRAM"
   language: "Verilog"
   clock_hz: 62500000
   tiles: "4x2"

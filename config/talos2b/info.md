@@ -18,3 +18,25 @@ See the source repository for the packed image encoder and RTL testbench.
 ## External hardware
 
 A sequential-mode SQI SRAM compatible with the 23LC1024 command set and the Tiny Tapeout board's digital I/O levels, plus a Mode 0 SPI host.
+
+### Compact resident model
+
+The compact IHP build uses one 512-byte model SRAM and a separate membrane
+SRAM. It retains 64 neurons and signed 16-bit membrane state. Load the same
+SNN-0x21 image used by the full resident build, with unused edge slots set to
+zero-weight. Only the first four slots may have nonzero weights.
+
+| Field | Supported range |
+| --- | --- |
+| Threshold | 1 to 255 |
+| Bias | −128 to 127 |
+| Recurrent gain | 0 to 15 |
+| Leak shift | 0 to 7 |
+| External channel | 0 to 15 |
+| External sign | −1, 0, or +1 |
+| External gain | 0 to 7 |
+
+The loader reports error 2 for a row outside these limits. It checks the
+ranges before narrowing the stored values. The compute step still takes 70
+cycles in RTL simulation. At the 16 ns implementation target, this would
+be 1.12 µs per step after the model is loaded.

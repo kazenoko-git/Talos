@@ -49,6 +49,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y iverilog
           python -m pip install -r test/requirements.txt
+          if jq -e '(.VERILOG_DEFINES // []) | index("TALOS2B_COMPACT_MODEL") != null' config/talos2b/config.json >/dev/null; then
+            export TALOS2B_IHP_SRAM_MODELS="$RUNNER_TEMP/ihp-sram-models"
+            mkdir -p "$TALOS2B_IHP_SRAM_MODELS"
+            verilog="https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/22f43352dd8219f9007eb659e422e0d5fe28c5fb/ihp-sg13g2/libs.ref/sg13g2_sram/verilog"
+            for model in RM_IHPSG13_1P_64x64_c2_bm_bist RM_IHPSG13_1P_core_behavioral_bm_bist \
+                RM_IHPSG13_2P_64x22_c2_bm_bist RM_IHPSG13_2P_core_behavioral_bm_bist_ideal; do
+              curl --fail --silent --show-error --retry 3 "$verilog/$model.v" -o "$TALOS2B_IHP_SRAM_MODELS/$model.v"
+            done
+          fi
           python -m pytest -q test/test_talos2b_step.py test/test_talos2b_load_once.py test/test_talos2b_project.py
 
   gds:

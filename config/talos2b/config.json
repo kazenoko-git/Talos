@@ -15,7 +15,8 @@
   "MAGIC_DEF_LABELS": 0,
   "MAGIC_WRITE_LEF_PINONLY": 1,
   "VERILOG_DEFINES": [
-    "TALOS2B_IHP_SRAM"
+    "TALOS2B_IHP_SRAM",
+    "TALOS2B_COMPACT_MODEL"
   ],
   "FP_MACRO_HORIZONTAL_HALO": 2,
   "FP_MACRO_VERTICAL_HALO": 2,
@@ -49,13 +50,6 @@
           "location": [
             8,
             18.9
-          ],
-          "orientation": "N"
-        },
-        "resident.core.resident_model.bank[0].datapath.configuration.ihp.bank.config_word[1].sram": {
-          "location": [
-            8,
-            236
           ],
           "orientation": "N"
         }
