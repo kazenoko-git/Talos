@@ -193,29 +193,31 @@ module talos2b_step_lane #(
   // The single lane writes state only when a valid row retires. Its pipeline
   // can clock through bubbles without per-register feedback muxes.
   localparam FREE_RUNNING_PIPELINE = ROWS == 64;
-  reg signed [7:0] contribution [0:7];
+  // All eight edges share one gain. Reduce their active signs first.
+  reg signed [1:0] edge_sign [0:7];
   for (genvar slot = 0; slot < 8; slot = slot + 1) begin : edge_terms
     wire [7:0] slot_data = config_q[56+8*slot+:8];
-    wire signed [7:0] gain = $signed({1'b0, config_q[38:32]});
     always @(posedge clk) begin
       if (FREE_RUNNING_PIPELINE || valid[0]) begin
-        if (!previous_spikes[slot_data[5:0]]) contribution[slot] <= 0;
+        if (!previous_spikes[slot_data[5:0]]) edge_sign[slot] <= 0;
         else case (slot_data[7:6])
-          2'd1: contribution[slot] <= gain;
-          2'd2: contribution[slot] <= -gain;
-          default: contribution[slot] <= 0;
+          2'd1: edge_sign[slot] <= 2'sd1;
+          2'd2: edge_sign[slot] <= -2'sd1;
+          default: edge_sign[slot] <= 0;
         endcase
       end
     end
   end
 
-  // Pair sums are 9 bits, four-edge sums 10 bits, and eight-edge sums 11 bits.
-  wire signed [8:0] pair_01 = contribution[0] + contribution[1];
-  wire signed [8:0] pair_23 = contribution[2] + contribution[3];
-  wire signed [8:0] pair_45 = contribution[4] + contribution[5];
-  wire signed [8:0] pair_67 = contribution[6] + contribution[7];
-  reg signed [9:0] edges_low, edges_high;
-  wire signed [10:0] recurrent_sum = edges_low + edges_high;
+  wire signed [2:0] pair_01 = edge_sign[0] + edge_sign[1];
+  wire signed [2:0] pair_23 = edge_sign[2] + edge_sign[3];
+  wire signed [2:0] pair_45 = edge_sign[4] + edge_sign[5];
+  wire signed [2:0] pair_67 = edge_sign[6] + edge_sign[7];
+  reg signed [3:0] edges_low, edges_high;
+  reg [6:0] gain_select, gain_sum;
+  wire signed [4:0] net_edges = edges_low + edges_high;
+  // ±8 edges at gain 127 fit in a signed 11-bit current.
+  wire signed [10:0] recurrent_sum = net_edges * $signed({1'b0, gain_sum});
   wire signed [17:0] recurrent_current = {{7{recurrent_sum[10]}}, recurrent_sum};
 
   // Carry the matching parameters and state alongside the recurrent reduction
@@ -227,6 +229,7 @@ module talos2b_step_lane #(
   reg event_select, event_sum, event_base;
   always @(posedge clk) begin
     if (FREE_RUNNING_PIPELINE || valid[0]) begin
+      gain_select <= config_q[38:32];
       params_select <= {config_q[55:46], config_q[41:39], config_q[31:0]};
       membrane_select <= membrane_q;
       event_select <= frame[config_q[45:42]];
@@ -234,6 +237,7 @@ module talos2b_step_lane #(
     if (FREE_RUNNING_PIPELINE || valid[1]) begin
       edges_low <= pair_01 + pair_23;
       edges_high <= pair_45 + pair_67;
+      gain_sum <= gain_select;
       params_sum <= params_select;
       membrane_sum <= membrane_select;
       event_sum <= event_select;
