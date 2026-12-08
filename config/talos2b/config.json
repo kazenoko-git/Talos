@@ -3,10 +3,6 @@
   "CLOCK_PERIOD": 16,
   "CTS_SINK_CLUSTERING_SIZE": 24,
   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 72,
-  "CTS_CLK_BUFFER_LIST": [
-    "sg13g2_buf_4",
-    "sg13g2_buf_2"
-  ],
   "PL_TARGET_DENSITY_PCT": 84,
   "FP_SIZING": "absolute",
   "TOP_MARGIN_MULT": 1,
