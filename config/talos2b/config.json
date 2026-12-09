@@ -8,7 +8,14 @@
   "GRT_ANTENNA_REPAIR_MARGIN": 50,
   "GRT_ANTENNA_REPAIR_ITERS": 5,
   "GRT_ANTENNA_REPAIR_DIODE_ONLY": true,
-  "DRT_ANTENNA_REPAIR_ITERS": 0,
+  "DRT_ANTENNA_REPAIR_ITERS": 2,
+  "DRT_ANTENNA_REPAIR_DIODE_ONLY": true,
+  "ERROR_ON_MAGIC_DRC": false,
+  "KLAYOUT_DRC_DEFINES": {
+    "no_recommended": "true",
+    "run_mode": "deep",
+    "precheck_drc": "true"
+  },
   "FP_SIZING": "absolute",
   "TOP_MARGIN_MULT": 1,
   "BOTTOM_MARGIN_MULT": 1,
