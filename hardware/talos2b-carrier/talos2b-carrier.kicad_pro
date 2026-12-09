@@ -1,0 +1,60 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {
+        "board_outline_line_width": 0.1,
+        "copper_line_width": 0.2
+      },
+      "rules": {
+        "min_clearance": 0.1,
+        "min_copper_edge_clearance": 0.3,
+        "min_track_width": 0.1,
+        "min_via_annular_width": 0.1,
+        "min_via_diameter": 0.45,
+        "min_via_drill": 0.25
+      }
+    }
+  },
+  "meta": {
+    "filename": "talos2b-carrier.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.2,
+        "via_diameter": 0.55,
+        "via_drill": 0.3
+      },
+      {
+        "name": "Power",
+        "clearance": 0.2,
+        "track_width": 0.4,
+        "via_diameter": 0.65,
+        "via_drill": 0.3
+      },
+      {
+        "name": "USB_Diff",
+        "clearance": 0.2,
+        "track_width": 0.22,
+        "via_diameter": 0.55,
+        "via_drill": 0.3
+      },
+      {
+        "name": "SQI",
+        "clearance": 0.16,
+        "track_width": 0.2,
+        "via_diameter": 0.55,
+        "via_drill": 0.3
+      }
+    ]
+  },
+  "sheets": [
+    [
+      "talos2b-carrier",
+      "Root"
+    ]
+  ]
+}
