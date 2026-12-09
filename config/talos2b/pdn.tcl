@@ -8,8 +8,8 @@ define_pdn_grid -name stdcell_grid -voltage_domain CORE -starts_with POWER -pins
 
 add_pdn_stripe -grid stdcell_grid -layer Metal1 -width $::env(PDN_RAIL_WIDTH) -followpins
 # Leave room for the 12.96 µm flip-flop between adjacent strap pairs.
-# A 40 µm pitch still feeds the narrowest standard-cell channel.
-add_pdn_stripe -grid stdcell_grid -layer Metal2 -starts_with POWER \
+# Use Metal4 so vertical PDN straps stay off Metal2 over standard-cell pins.
+add_pdn_stripe -grid stdcell_grid -layer Metal4 -starts_with POWER \
     -width 0.6 -pitch 40.0 -offset 3.0 -spacing 2.0
 add_pdn_stripe -grid stdcell_grid -layer TopMetal1 -starts_with POWER \
     -width $::env(PDN_VWIDTH) -pitch $::env(PDN_VPITCH) \
@@ -17,8 +17,8 @@ add_pdn_stripe -grid stdcell_grid -layer TopMetal1 -starts_with POWER \
 # 24 µm pitch halves Metal5 congestion while hitting the middle channel (y=103.78/106.98).
 add_pdn_stripe -grid stdcell_grid -layer Metal5 -starts_with POWER \
     -width 1.2 -pitch 24.0 -offset 4.0 -spacing 2.0
-add_pdn_connect -grid stdcell_grid -layers {Metal1 Metal2}
-add_pdn_connect -grid stdcell_grid -layers {Metal2 Metal5}
+add_pdn_connect -grid stdcell_grid -layers {Metal1 Metal4}
+add_pdn_connect -grid stdcell_grid -layers {Metal4 Metal5}
 add_pdn_connect -grid stdcell_grid -layers {Metal5 TopMetal1}
 
 # Keep the standard-cell power grid clear of the SRAM signal-pin edges.
