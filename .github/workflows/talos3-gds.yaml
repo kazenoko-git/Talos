@@ -32,7 +32,7 @@ jobs:
 
   gds:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v6
       - name: Select Talos 3 CMOS5L configuration and PDN script
