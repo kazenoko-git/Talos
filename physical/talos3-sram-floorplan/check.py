@@ -87,29 +87,36 @@ def stripes_for_stack(instance, stride):
     return result
 
 
+def extract_metal_nets(layout, top, carrier=False):
+    extractor = db.LayoutToNetlist(top.name, layout.dbu)
+    metal_ids = (8, 10, 30, 50, 126) if carrier else (8, 10, 30, 50)
+    metals = {}
+    for layer in metal_ids:
+        metal = db.Region(top.begin_shapes_rec(layout.layer(layer, 0)))
+        extractor.register(metal, f"M{layer}")
+        extractor.connect(metal)
+        metals[layer] = metal
+    for via_id, lower, upper in zip((19, 29, 49, 125), metal_ids, metal_ids[1:]):
+        via = db.Region(top.begin_shapes_rec(layout.layer(via_id, 0)))
+        extractor.register(via, f"V{via_id}")
+        extractor.connect(via, metals[lower])
+        extractor.connect(via, metals[upper])
+    extractor.extract_netlist()
+
+    def net_at(point, layer=50):
+        net = extractor.probe_net(metals[layer], point)
+        assert net is not None, f"No extracted metal at {point} on GDS layer {layer}"
+        return net.cluster_id
+
+    return net_at
+
+
 def verify_streamed_gds(gds, stripes, placements, pins):
     layout = db.Layout()
     layout.read(str(gds))
     top = layout.cell(TOP)
     assert sum(1 for _ in top.each_inst()) == 8
-    extractor = db.LayoutToNetlist(TOP, layout.dbu)
-    metals = []
-    for layer in (8, 10, 30, 50):
-        metal = db.Region(top.begin_shapes_rec(layout.layer(layer, 0)))
-        extractor.register(metal, f"M{layer}")
-        extractor.connect(metal)
-        metals.append(metal)
-    for layer, lower, upper in zip((19, 29, 49), metals, metals[1:]):
-        via = db.Region(top.begin_shapes_rec(layout.layer(layer, 0)))
-        extractor.register(via, f"V{layer}")
-        extractor.connect(via, lower)
-        extractor.connect(via, upper)
-    extractor.extract_netlist()
-
-    def net_at(point):
-        net = extractor.probe_net(metals[-1], point)
-        assert net is not None, f"No extracted metal at {point}"
-        return net.cluster_id
+    net_at = extract_metal_nets(layout, top)
 
     expected = {
         key: {net_at(db.Point(r.center().x, CORE.top - 500)) for r in rects}
