@@ -35,3 +35,28 @@ With the four typical/fast SRAM Liberty files, that power log, and the generated
 python physical/talos3-sram-floorplan/estimate_ir.py "$talos_liberties" \
   "$talos_power_log" "$talos_inputs/results/talos3_sram_floorplan.lef"
 ```
+
+## Row-local feed model with a shared backbone
+
+The analysis wrapper adds two 48 µm TopMetal1 backbones outside the tile. VPWR runs up the left side and VGND runs up the right. Each row has one 12 µm horizontal bar from each backbone, with 3 µm between the bars and three TopVia1 cuts per bar-to-stripe crossing. Separate sides keep the supplies from crossing on TopMetal1. The positions model a candidate carrier layout. The gate is represented by the previously simulated fully-on resistance. The maximum-resistance plus temperature-margin case keeps the original 45.8 mA simultaneous 60 MHz bank load.
+
+| Case | Busy-cycle current | Worst loss | Voltage at worst SRAM load from 1.2 V |
+|---|---:|---:|---:|
+| Typical, 48 µm backbones fed at center | 25.44–28.87 mA | 21.35–24.25 mV | 1.176–1.179 V |
+| High current, 48 µm backbones fed at center | 45.80 mA | 59.03 mV | 1.141 V |
+| High current, 48 µm backbones fed at one end | 45.80 mA | 64.67 mV | 1.135 V |
+| High current, 24 µm backbones fed at one end | 45.80 mA | 72.97 mV | 1.127 V |
+
+The 59.03 mV case includes 11.91 mV through the gate, 2.66 mV through both shared backbones, 40.47 mV through the horizontal bars, and 3.98 mV through the vias and local Metal4. An independent ngspice DC solve of the emitted 96-load resistor network found 59.025 mV at the same worst point, membrane SRAM row 0. The original one-pair model gave 278.4 mV under the same load. The comparison leaves approximately 61 mV to the SRAM library's 1.08 V slow characterization point at a nominal 1.2 V source. This is the remaining budget for effects outside the DC model.
+
+The streamed carrier wrapper has 576 backplane-to-tile via cuts. GDS extraction found separate source rails, no supply-to-signal shorts, and continuity to all 1,128 SRAM power-pad rectangles. The IHP CMOS5L minimum DRC reported zero markers. The wrapper is intended for analysis and keeps TopMetal1 outside the tile submission.
+
+As a sensitivity check, the same rectangular 4 ns and 2 ns SRAM pulse assumptions as above give 109 mV and 185 mV in the purely resistive center-fed model, respectively. The 2 ns case would exceed the nominal voltage budget before including other losses. Actual dynamic droop needs SRAM current time profiles, decoupling, gate and package parasitics, and the assigned carrier's geometry. Neither the carrier fit in the assigned shuttle slot nor the final rail voltage and EM limits are verified.
+
+To reproduce the wrapper and the hot center-fed SPICE deck, first generate the tile using [the floorplan instructions](README.md), then use the same SRAM Liberty directory and OpenSTA log as above.
+
+```sh
+python physical/talos3-sram-floorplan/check_row_feeds.py "$talos_inputs" \
+  "$talos_inputs/results" "$talos_liberties" "$talos_power_log" "$talos_inputs/row-feeds"
+ngspice -b "$talos_inputs/row-feeds/row-feed-hot.cir"
+```
