@@ -60,3 +60,37 @@ python physical/talos3-sram-floorplan/check_row_feeds.py "$talos_inputs" \
   "$talos_inputs/results" "$talos_liberties" "$talos_power_log" "$talos_inputs/row-feeds"
 ngspice -b "$talos_inputs/row-feeds/row-feed-hot.cir"
 ```
+
+## Actual Tiny Tapeout CMOS5L carrier and transient RC margin
+
+The public `tt-multiplexer` CMOS5L layout rules (`46f6f953`) already provide distributed TopMetal1 straps across every 8×4 block:
+
+- **Unswitched rails (`vdpwr` and `vgnd`):** 9 horizontal 12 µm TopMetal1 pairs on a 79.38 µm pitch extending to both 30 µm core rings (`offset = 64.38 µm` from core origin, `row0_y = 427.14 µm`). Each `vgnd` bar crosses all 24 exported 2.10 µm Metal4 `VGND` stripes (`26` `TopVia1` cuts per crossing).
+- **Switched `VPWR` (`ModulePowerStrapper`):** `tt_pg_1v5_hp_4` connects from `vdpwr` (`52` cuts per 12 µm crossing on its `3.75 µm` `VPWR` Metal4 rail) through the PMOS switch array (`GPWR`, `3.75 µm`) into **8 horizontal 27 µm TopMetal1 straps** centered between the global pairs (`y = 77.49 + 79.38·k` µm, `124` cuts at `GPWR` and `62` cuts per 2.10 µm Metal4 `VPWR` stripe).
+
+Exact nodal MNA solves (`physical/talos3-sram-floorplan/check_tt_carrier.py`) over all four orientation/PG-placement combinations (`PG=left`/`right` × `N`/`FS`) and Backward-Euler RC transient runs (0.1 ns step, stdcell `sg13cmos5l_decap_8` capacitance density `47.98 fF / 12.70 µm² = 3.78 fF/µm²` from PSP103 gate-oxide parameters):
+
+| Case | Frequency | Decap (`C_decap`) | Worst loss | Min local rail (`1.2 V`) | Location |
+|---|---:|---:|---:|---:|---|
+| Typical DC (`act=0.25–0.5`, 25.44–28.87 mA) | 60 MHz | — | 13.75–15.59 mV | 1.184–1.186 V | bank 0 config |
+| Stress DC (`PG=left`, `N`/`FS`, 45.82 mA) | 60 MHz | — | 36.13–36.54 mV | 1.1635–1.1639 V | bank 0 config |
+| Stress DC (`PG=right`, `N`/`FS`, 45.82 mA) | 60 MHz | — | 35.08–35.47 mV | 1.1645–1.1649 V | bank 0 membrane |
+| Stress DC (`PG=left`, `N`, 30.54 mA) | 40 MHz | — | 24.36 mV | 1.1756 V | bank 0 config |
+| Transient 4 ns pulse, 4-bank sync (`PG=left`, `N`) | 60 MHz | 0.00–1.50 nF | 71.56–71.97 mV | 1.1280–1.1284 V | bank 0 config |
+| Transient 4 ns pulse, 2+2 stagger (`PG=left`, `N`) | 60 MHz | 0.00–1.50 nF | 59.66–60.19 mV | 1.1398–1.1403 V | bank 0 config |
+| Transient 2 ns pulse, 4-bank sync (`PG=left`, `N`) | 60 MHz | 0.00 nF | 122.97 mV | 1.0770 V | bank 0 config |
+| Transient 2 ns pulse, 4-bank sync (`PG=left`, `N`) | 60 MHz | 1.50 nF | 115.03 mV | 1.0850 V | bank 0 config |
+| Transient 2 ns pulse, 2+2 stagger (`PG=left`, `N`) | 60 MHz | 0.00–1.50 nF | 94.14–99.41 mV | 1.1006–1.1059 V | bank 0 config |
+| Transient 2 ns pulse, 2+2 stagger (`PG=left`, `N`) | 40 MHz | 0.00–1.50 nF | 87.73–92.42 mV | 1.1076–1.1123 V | bank 0 config |
+| Transient 2 ns pulse, 4-bank sync (`PG=right`, `N`) | 60 MHz | 0.00–1.50 nF | 99.12–103.11 mV | 1.0969–1.1009 V | bank 0 membrane |
+
+Key takeaways for Talos 3 RTL and floorplanning:
+
+1. **The actual TT carrier solves the DC problem.** The 8× 27 µm switched `VPWR` straps and 9× 12 µm double-ended `VGND` bars cut worst-case 60 MHz hot-corner DC loss from 278 mV (one-pair model) and 59.0–64.7 mV (synthetic 4-bar backbone) to **35.1–36.5 mV** (**83.5 mV** static headroom above 1.08 V).
+2. **`PG=left` transient margin motivates 2+2 bank staggering or 40–50 MHz operation plus decap.** Because the `config` SRAM column (`35.8 pC`/access) sits on the right side (`x ≥ 896.64 µm`), a `PG=left` slot feeds heavy config current farther across the straps (`72 mV` at 4 ns, `123 mV` at 2 ns synchronous). Because the carrier grid resistance is low (`~0.4–0.6 Ω`), on-chip decap (`0.75–1.50 nF`, occupying `200k–400k µm²` of free row space) recharges within ~1 ns; pairing ~0.75–1.5 nF decap with **2+2 bank staggering** or running at 40 MHz keeps even the aggressive 2 ns corner pulse at **87.7–99.4 mV** (`Vmin = 1.101–1.112 V`), well clear of 1.08 V.
+
+Reproduce without external tools:
+
+```sh
+python3 physical/talos3-sram-floorplan/check_tt_carrier.py
+```
