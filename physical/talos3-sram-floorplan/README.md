@@ -40,3 +40,39 @@ python physical/talos3-sram-floorplan/check.py "$talos_inputs" "$talos_inputs/re
 ```
 
 For DRC, use `ihp-sg13cmos5l/libs.tech/klayout/tech/drc/ihp-sg13cmos5l.drc` from the same IHP checkout with its symlinks resolved. Pass the output GDS as `input`, a report path as `report`, `run_mode=deep`, `precheck_drc=true`, and `no_recommended=true`.
+
+## Carrier model and OpenROAD diagnosis
+
+The public CMOS5L carrier flow uses horizontal TopMetal1 power bars and connects them to the project pins with vias. Its settings use 12 µm bars and 3 µm spacing. The model uses one such pair across the tile and three 0.42 µm TopVia1 cuts per Metal4 stripe, for 144 cuts. The bars are positioned at tile-local y = 460 µm and 475 µm for this test. The model starts at the switched digital supply after the power gate and at carrier ground. The project's assigned slot, actual carrier strap locations, power-gate resistance, and source voltages are outside this model. [CMOS5L carrier configuration](https://github.com/TinyTapeout/tt-multiplexer/blob/46f6f9530a80e9509f66f59709de7b90f38f6ea2/ol2/tt_top/build.py) · [Carrier power routing](https://github.com/TinyTapeout/tt-multiplexer/blob/46f6f9530a80e9509f66f59709de7b90f38f6ea2/ol2/tt_top/pdn.tcl) · [Power-gate connections](https://github.com/TinyTapeout/tt-multiplexer/blob/46f6f9530a80e9509f66f59709de7b90f38f6ea2/ol2/tt_top/odb_power.py)
+
+| Check | Result |
+|---|---|
+| Extracted carrier GDS | Both source rails reach all 48 tile stripes and all 1,128 SRAM supply-pad rectangles. No rail-to-rail or rail-to-signal shorts. |
+| Injected faults | Detected an open to the membrane stack and a wrong-polarity via that shorts the rails. |
+| IHP CMOS5L minimum DRC on the carrier model | Zero markers. |
+| OpenROAD with the original macro LEFs and tile DEF | Both rails fail with `PSM-0069`. |
+| OpenROAD after adding the carrier bars, with all TopVia1 cuts omitted | Both rails still fail with `PSM-0069`. |
+| OpenROAD with carrier bars and TopVia1 cuts | Both rails pass with the original macro LEFs. |
+
+In the standalone tile, the exported Metal4 fingers are intended to be joined by the carrier grid. OpenROAD sees the disconnected tile-side conductors as a failed power network. A LEF also omits the SRAM's internal metal, so a LEF-based pass cannot establish continuity to every macro pad shape. The carrier experiment isolates the missing strap-to-stripe connection, and extraction of the complete GDS independently checks the connections through the SRAMs.
+
+Run the carrier check after the tile-only check above.
+
+```sh
+python physical/talos3-sram-floorplan/check_carrier.py \
+  "$talos_inputs" "$talos_inputs/results" "$talos_inputs/carrier/talos3_carrier_power_model.gds"
+```
+
+For the OpenROAD check, use the original SRAM LEFs and the technology and standard-cell LEFs from `ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lef` in the same PDK revision.
+
+```sh
+TALOS_TECH_LEF="$talos_cmos_lef/sg13cmos5l_tech.lef" \
+TALOS_STDCELL_LEF="$talos_cmos_lef/sg13cmos5l_stdcell.lef" \
+TALOS_SRAM_LEFS="$talos_inputs/RM_*.lef" \
+TALOS_POWER_DEF="$talos_inputs/carrier/openroad_carrier.def" \
+  openroad -exit physical/talos3-sram-floorplan/check_openroad.tcl
+```
+
+Set `talos_cmos_lef` to that CMOS5L LEF directory. To reproduce the baseline failure, select `results/talos3_sram_floorplan.def` instead.
+
+The carrier GDS is an analysis wrapper. TopMetal1 belongs to the carrier and must stay outside the tile submission GDS. Actual carrier assembly, current capacity, IR drop, LVS, and final precheck still require the completed design and shuttle integration.
