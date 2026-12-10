@@ -53,10 +53,12 @@ def populate_carrier(layout, top, tile, stripes, fault=None):
         top.shapes(layout.layer(125, 0)).insert(db.Box(point, point).enlarged(CUT_HALF))
 
 
-def verify_carrier(layout, top, inputs, stripes, pins, verbose=False):
+def verify_carrier(layout, top, inputs, stripes, pins, verbose=False, sources=None):
     tile = layout.cell(TOP)
     net_at = extract_metal_nets(layout, top, carrier=True)
-    source = {net: net_at(db.Point(LEFT + 5000, y), 126) for net, y in RAILS.items()}
+    if sources is None:
+        sources = {net: db.Point(LEFT + 5000, y) for net, y in RAILS.items()}
+    source = {net: net_at(point, 126) for net, point in sources.items()}
     assert source["VPWR"] != source["VGND"], "Carrier VPWR and VGND short"
     signals = {net_at(point) for point in pins}
     assert len(signals) == len(pins), "Signal terminals shorted"
