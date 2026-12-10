@@ -1,0 +1,53 @@
+name: Talos 3 IHP CMOS5L GDS
+
+on:
+  push:
+    branches: [talos-3]
+    paths-ignore: ['reports/**', '**/*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: talos3-gds-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rtl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Run Talos 3 oracle, core RTL, and 4-protocol regressions
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+          python3 test/talos3/test_oracle.py
+          python3 test/talos3/run_core_tests.py
+          python3 test/talos3/run_protocol_tests.py
+
+  gds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - name: Select Talos 3 CMOS5L configuration and PDN script
+        run: |
+          cp config/talos3/config.json src/config.json
+          cp config/talos3/pdn.tcl src/pdn.tcl
+      - name: Build Talos 3 CMOS5L GDS with LibreLane
+        uses: TinyTapeout/tt-gds-action@ttihp27a
+        with:
+          pdk: ihp-sg13cmos5l
+
+  precheck:
+    needs: gds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Run Tiny Tapeout IHP CMOS5L precheck
+        uses: TinyTapeout/tt-gds-action/precheck@ttihp27a
