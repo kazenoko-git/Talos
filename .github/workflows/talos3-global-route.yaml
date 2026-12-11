@@ -31,6 +31,7 @@ jobs:
           ./tt/tt_tool.py --create-user-config --pdk ihp-sg13cmos5l
       - name: Run LibreLane through global routing
         run: |
+          mkdir -p runs/wokwi
           python -m librelane --docker-no-tty --dockerized \
             --pdk ihp-sg13cmos5l --run-tag wokwi --force-run-dir runs/wokwi \
             --hide-progress-bar --to OpenROAD.GlobalRouting src/config_merged.json
