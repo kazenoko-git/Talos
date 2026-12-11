@@ -11,6 +11,11 @@ permissions:
 
 jobs:
   global-route:
+    name: Global routing (${{ matrix.density }}% density)
+    strategy:
+      fail-fast: false
+      matrix:
+        density: [60, 50, 45]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -24,9 +29,19 @@ jobs:
         with:
           python-version: '3.11'
       - name: Prepare the Talos 3 CMOS5L configuration
+        env:
+          PLACEMENT_DENSITY: ${{ matrix.density }}
         run: |
           python -m pip install -r tt/requirements.txt librelane==3.1.0rc1
-          cp config/talos3/config.json src/config.json
+          python - <<'PYTHON'
+          import json
+          import os
+          from pathlib import Path
+
+          config = json.loads(Path("config/talos3/config.json").read_text())
+          config["PL_TARGET_DENSITY_PCT"] = int(os.environ["PLACEMENT_DENSITY"])
+          Path("src/config.json").write_text(json.dumps(config, indent=2) + "\n")
+          PYTHON
           cp config/talos3/pdn.tcl src/pdn.tcl
           ./tt/tt_tool.py --create-user-config --pdk ihp-sg13cmos5l
       - name: Run LibreLane through global routing
@@ -49,8 +64,9 @@ jobs:
         if: success() || failure()
         uses: actions/upload-artifact@v6
         with:
-          name: talos3-global-routing
+          name: talos3-global-routing-${{ matrix.density }}
           path: |
             congestion.txt
             runs/wokwi/resolved.json
             runs/wokwi/*-openroad-globalrouting/
+            runs/wokwi/*-openroad-stamidpnr*/
