@@ -1,0 +1,55 @@
+name: Talos 3 Global Routing
+
+on:
+  push:
+    branches: [talos-3]
+    paths: ['.github/workflows/talos3-global-route.yaml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  global-route:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: TinyTapeout/tt-support-tools
+          ref: 4c2418b9e3834948c58325f974bb539f057e31a4
+          path: tt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Prepare the Talos 3 CMOS5L configuration
+        run: |
+          python -m pip install -r tt/requirements.txt librelane==3.1.0rc1
+          cp config/talos3/config.json src/config.json
+          cp config/talos3/pdn.tcl src/pdn.tcl
+          ./tt/tt_tool.py --create-user-config --pdk ihp-sg13cmos5l
+      - name: Run LibreLane through global routing
+        run: |
+          python -m librelane --docker-no-tty --dockerized \
+            --pdk ihp-sg13cmos5l --run-tag wokwi --force-run-dir runs/wokwi \
+            --hide-progress-bar --to OpenROAD.GlobalRouting src/config_merged.json
+      - name: Publish the congestion summary
+        run: |
+          log=(runs/wokwi/*-openroad-globalrouting/openroad-globalrouting.log)
+          grep -A 12 'Final congestion report' "${log[0]}" > congestion.txt
+          {
+            echo '### Global routing congestion'
+            echo '~~~text'
+            cat congestion.txt
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload global routing evidence
+        if: success() || failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: talos3-global-routing
+          path: |
+            congestion.txt
+            runs/wokwi/resolved.json
+            runs/wokwi/*-openroad-globalrouting/

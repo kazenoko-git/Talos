@@ -3,7 +3,7 @@ name: Talos 3 IHP CMOS5L GDS
 on:
   push:
     branches: [talos-3]
-    paths-ignore: ['reports/**', '**/*.md']
+    paths-ignore: ['reports/**', '**/*.md', '.github/workflows/talos3-global-route.yaml']
   workflow_dispatch:
 
 permissions:
