@@ -11,11 +11,7 @@ permissions:
 
 jobs:
   global-route:
-    name: Global routing (hold margin ${{ matrix.hold_margin }} ns)
-    strategy:
-      fail-fast: false
-      matrix:
-        hold_margin: ['0.10', '0.05', '0.00']
+    name: Global routing with Metal1 signals
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -29,17 +25,15 @@ jobs:
         with:
           python-version: '3.11'
       - name: Prepare the Talos 3 CMOS5L configuration
-        env:
-          HOLD_MARGIN: ${{ matrix.hold_margin }}
         run: |
           python -m pip install -r tt/requirements.txt librelane==3.1.0rc1
           python - <<'PYTHON'
           import json
-          import os
           from pathlib import Path
 
           config = json.loads(Path("config/talos3/config.json").read_text())
-          config["PL_RESIZER_HOLD_SLACK_MARGIN"] = float(os.environ["HOLD_MARGIN"])
+          config["RT_MIN_LAYER"] = "Metal1"
+          config["RT_CLOCK_MIN_LAYER"] = "Metal2"
           Path("src/config.json").write_text(json.dumps(config, indent=2) + "\n")
           PYTHON
           cp config/talos3/pdn.tcl src/pdn.tcl
@@ -64,7 +58,7 @@ jobs:
         if: success() || failure()
         uses: actions/upload-artifact@v6
         with:
-          name: talos3-global-routing-hold-${{ matrix.hold_margin }}
+          name: talos3-global-routing-metal1
           path: |
             congestion.txt
             runs/wokwi/resolved.json
